@@ -1,0 +1,2047 @@
+#!/usr/bin/env python3
+"""Generate a self-contained bilingual index.html for GitHub Pages from telugu_books_catalog.json."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent
+JSON_IN = PROJECT_DIR / "telugu_books_catalog.json"
+HTML_OUT = PROJECT_DIR / "index.html"
+
+
+def build_compact_payload(books: list[dict]) -> dict:
+    """Pack books into a compact JSON payload to keep index.html fast and lightweight."""
+    cat_counts = Counter((b["category"], b["category_en"]) for b in books)
+    # Sort categories by book count descending
+    categories = [
+        {"te": te, "en": en, "count": cnt}
+        for (te, en), cnt in cat_counts.most_common()
+    ]
+    cat_to_idx = {c["te"]: i for i, c in enumerate(categories)}
+
+    # Compact tuple per book:
+    # [catalog_no, cat_idx, telugu_title, english_title, pages, size_mb, drive_id]
+    rows = [
+        [
+            b["catalog_no"],
+            cat_to_idx[b["category"]],
+            b["telugu_title"],
+            b["english_title"],
+            b["pages"],
+            b["size_mb"],
+            b["drive_id"],
+        ]
+        for b in books
+    ]
+    return {
+        "total": len(books),
+        "categories": categories,
+        "books": rows,
+    }
+
+
+def safe_inline_json(obj: object) -> str:
+    """Serialize JSON safely for embedding inside a <script> tag."""
+    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా</title>
+  <meta name="description" content="Searchable bilingual catalog of 3,446 free Telugu books with instant in-browser reading via Google Drive. Sourced from Free Gurukul (www.freegurukul.org).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --bg-subtle: #f3ece2;
+      --surface: #ffffff;
+      --surface-hover: #fffcf8;
+      --border: #e6dacb;
+      --border-strong: #d4c3ae;
+      --text: #1f1915;
+      --text-muted: #5c5047;
+      --text-soft: #786a5e;
+      --accent: #a63a17;
+      --accent-hover: #892e10;
+      --accent-soft: #fdf0ea;
+      --accent-border: #f0c9b8;
+      --gold: #8c5a12;
+      --gold-soft: #fbf4e4;
+      --focus: #a63a17;
+      --shadow-sm: 0 1px 2px rgba(31, 25, 21, 0.05);
+      --shadow-md: 0 6px 20px rgba(31, 25, 21, 0.08);
+      --shadow-lg: 0 24px 64px rgba(20, 14, 10, 0.28);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      --font-telugu: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-display: 'Noto Serif Telugu', 'Plus Jakarta Sans', Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html[lang="te"] body {
+      font-family: var(--font-telugu);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 2px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(180deg, #fffdf9 0%, #faf6f0 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0 18px;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(166, 58, 23, 0.25);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      line-height: 1.3;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .brand-text p {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-telugu);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Intro & Source Attribution Banner */
+    .intro-band {
+      background: var(--bg);
+      padding: 14px 0 6px;
+    }
+
+    .intro-card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    .intro-card .intro-source {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Sticky Controls Bar */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0 12px;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1.8fr) minmax(180px, 1fr) minmax(170px, 0.85fr);
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 42px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 0.98rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-soft);
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(166, 58, 23, 0.14);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--text-soft);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .clear-search.visible {
+      display: grid;
+    }
+
+    .clear-search:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .control-select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--surface);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .control-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(166, 58, 23, 0.14);
+    }
+
+    /* Quick category chips */
+    .quick-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 0 2px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: var(--font-telugu);
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .chip.chip-saved {
+      border-color: #e2cfa8;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .chip.chip-saved:hover {
+      border-color: var(--gold);
+      background: #f6e7c6;
+      color: #6b4209;
+    }
+
+    .chip.chip-saved[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 18px 0 48px;
+    }
+
+    .results-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .results-count strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .reset-filters-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--font-telugu);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .reset-filters-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .reset-filters-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    /* Book Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    /* Defer rendering only for cards strictly below the initial viewport */
+    .book-card.deferred-card {
+      content-visibility: auto;
+      contain-intrinsic-size: auto none auto 176px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-badge {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: var(--font-telugu);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      max-width: 78%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      text-align: left;
+    }
+
+    .cat-badge:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .catalog-num {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .card-top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-icon {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-subtle);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-bookmark[aria-pressed="true"] {
+      background: var(--gold-soft);
+      border-color: #dec48e;
+      color: var(--gold);
+    }
+
+    .btn-bookmark[aria-pressed="true"] svg {
+      fill: currentColor;
+    }
+
+    .btn-share-card {
+      height: auto;
+      width: 38px;
+      border-color: var(--border-strong);
+    }
+
+    .btn-share-card.copied,
+    .btn-modal-action.copied {
+      background: #ecf7ef;
+      border-color: #9ed4ad;
+      color: #1f6b3a;
+    }
+
+    .btn-modal-action {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-modal-action:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-soft);
+    }
+
+    .btn-modal-action.btn-bookmark[aria-pressed="true"] {
+      background: var(--gold-soft);
+      border-color: #dec48e;
+      color: var(--gold);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px);
+      background: #1f1915;
+      color: #fff;
+      font-family: var(--font-telugu);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(20, 14, 10, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      z-index: 30;
+      transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.14s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .card-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-primary {
+      margin: 0;
+      font-family: var(--font-telugu);
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .title-secondary {
+      margin: 0;
+      font-family: var(--font-telugu);
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--bg-subtle);
+    }
+
+    .book-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-read {
+      flex: 1;
+      appearance: none;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-telugu);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.14s ease;
+    }
+
+    .btn-read:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-drive {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-drive:hover {
+      background: var(--bg-subtle);
+      border-color: var(--text-soft);
+      color: var(--text);
+    }
+
+    /* Load more */
+    .load-more-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn-load-more {
+      appearance: none;
+      border: 1.5px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--font-telugu);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-load-more:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 1.2rem;
+    }
+
+    /* Native Modal Dialog (per Modern Web Guidance) */
+    dialog.preview-modal {
+      width: min(96vw, 1040px);
+      height: min(92vh, 860px);
+      max-width: 1040px;
+      max-height: 92vh;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    dialog.preview-modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.preview-modal:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.preview-modal::backdrop {
+      background: rgba(20, 14, 10, 0.62);
+      backdrop-filter: blur(3px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      background: #fffdf9;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .modal-title-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .modal-title-group h1 {
+      margin: 0;
+      font-family: var(--font-telugu);
+      font-size: 1.08rem;
+      line-height: 1.4;
+      color: var(--text);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .modal-subtitle {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      align-items: center;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-close-form {
+      margin: 0;
+    }
+
+    .btn-modal-close {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .btn-modal-close:hover {
+      background: var(--bg-subtle);
+    }
+
+    .modal-body {
+      position: relative;
+      flex: 1;
+      background: #2b2623;
+      min-height: 0;
+    }
+
+    .preview-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #f3ece2;
+      font-family: var(--font-telugu);
+      font-size: 0.95rem;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .preview-loading.hidden {
+      opacity: 0;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .preview-iframe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: transparent;
+    }
+
+    .modal-footer {
+      padding: 9px 18px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .footer-inner p {
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .controls-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-wrap {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        padding: 0 14px;
+      }
+      .controls-grid {
+        grid-template-columns: 1fr;
+      }
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+      dialog.preview-modal {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 100dvh;
+        border-radius: 0;
+      }
+      .modal-header {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">తె</div>
+        <div class="brand-text">
+          <h1 id="siteTitle">Free Telugu Books Catalog</h1>
+          <p id="siteSubtitle">3,446 classic &amp; spiritual Telugu books — read instantly in your browser</p>
+        </div>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button type="button" class="lang-btn" id="langEnBtn" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" id="langTeBtn" data-lang="te" aria-pressed="false">తెలుగు</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro-band" aria-label="About this catalog">
+    <div class="container">
+      <div class="intro-card">
+        <p id="introSummary"></p>
+        <p id="introSource" class="intro-source"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls-bar" aria-label="Search and filter catalog">
+    <div class="container">
+      <div class="controls-grid">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Search Telugu or English title, or catalog #..."
+            aria-label="Search books"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Clear search">&times;</button>
+        </div>
+
+        <select id="categorySelect" class="control-select" aria-label="Filter by category"></select>
+
+        <select id="sortSelect" class="control-select" aria-label="Sort books"></select>
+      </div>
+
+      <div id="quickChips" class="quick-chips" role="group" aria-label="Popular categories"></div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <div class="results-meta">
+        <div id="resultsCount" class="results-count" aria-live="polite"></div>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
+      </div>
+
+      <div id="booksGrid" class="books-grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <h2 id="emptyTitle">No matching books found</h2>
+        <p id="emptyHint">Try a shorter keyword, switch between Telugu and English spelling, or clear the category filter.</p>
+      </div>
+
+      <div id="loadMoreWrap" class="load-more-wrap" hidden>
+        <button type="button" id="loadMoreBtn" class="btn-load-more"></button>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="previewDialog" class="preview-modal" closedby="any" aria-labelledby="previewTitle">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <h1 id="previewTitle">Book Preview</h1>
+        <div id="previewMeta" class="modal-subtitle"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="modalBookmarkBtn" class="btn-modal-action btn-bookmark" aria-pressed="false"></button>
+        <button type="button" id="modalShareBtn" class="btn-modal-action"></button>
+        <a id="modalDriveLink" class="btn-drive" href="#" target="_blank" rel="noopener noreferrer"></a>
+        <form method="dialog" class="modal-close-form">
+          <button type="submit" id="modalCloseBtn" class="btn-modal-close" autofocus aria-label="Close preview">&times;</button>
+        </form>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="previewLoading" class="preview-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="previewLoadingText">Loading book preview from Google Drive...</span>
+      </div>
+      <iframe
+        id="previewIframe"
+        class="preview-iframe"
+        title="Book PDF Preview"
+        allow="autoplay"
+        referrerpolicy="no-referrer"
+      ></iframe>
+    </div>
+    <div class="modal-footer">
+      <span id="modalHint">Reading inside your browser — no download needed.</span>
+      <a id="modalFooterDriveLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCredit"></p>
+      <p id="footerDisclaimer"></p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="catalog-data" type="application/json">__CATALOG_JSON__</script>
+  <script>
+    (() => {
+      const DATA = JSON.parse(document.getElementById('catalog-data').textContent);
+      const CATEGORIES = DATA.categories;
+      const PAGE_SIZE = 60;
+
+      // Precompute normalized search strings for instant, forgiving Telugu + English matching
+      const BOOKS = DATA.books.map((row) => {
+        const [no, catIdx, te, en, pages, sizeMb, driveId] = row;
+        const cat = CATEGORIES[catIdx];
+        // Split CamelCase / hyphenated English titles so "hanuman chalisa" matches "HanumanChalisa"
+        const enSpaced = en
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/[-_]+/g, ' ')
+          .toLowerCase();
+        const enCompact = en.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+        const searchBlob = `${no} ${te.toLowerCase()} ${en.toLowerCase()} ${enSpaced} ${enCompact} ${cat.te.toLowerCase()} ${cat.en.toLowerCase()}`;
+        return {
+          no,
+          catIdx,
+          te,
+          en,
+          pages,
+          sizeMb,
+          driveId,
+          searchBlob,
+        };
+      });
+
+      const STRINGS = {
+        en: {
+          pageTitle: 'Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా',
+          siteTitle: 'Free Telugu Books Catalog',
+          siteSubtitle: (n) => `${n.toLocaleString()} free Telugu books — search & read instantly in your browser`,
+          introSummary: (n, cats) =>
+            `Explore <strong>${n.toLocaleString()} free Telugu books</strong> across <strong>${cats} categories</strong> — spanning epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry &amp; songs (Shatakalu, Kavyalu, Keerthanas, Stories), biographies, history, science, children's books, and social awareness.`,
+          introSource:
+            'Search by Telugu or English title, filter by topic, and click <strong>Read Now</strong> to read any book directly in your browser without downloading. Book links are curated and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org) in their <em>3500 Free Telugu Books (V5.0)</em> catalog — no PDFs are hosted on this site.',
+          searchPlaceholder: 'Search Telugu or English title, or catalog #...',
+          allCategories: (n) => `All Categories (${n.toLocaleString()})`,
+          quickAll: 'All Books',
+          savedChip: (n) => `★ Reading List (${n})`,
+          saveBook: 'Save to Reading List',
+          savedBook: 'Saved in Reading List',
+          saveShort: 'Save',
+          savedShort: 'Saved',
+          copyLink: 'Copy Link',
+          copyLinkTitle: 'Copy direct link to this book',
+          copiedShort: 'Copied!',
+          toastCopied: (no) => `Direct link copied for book #${no}`,
+          toastSaved: (no) => `Saved book #${no} to your Reading List`,
+          toastRemoved: (no) => `Removed book #${no} from your Reading List`,
+          emptySavedTitle: 'Your Reading List is empty',
+          emptySavedHint: 'Click the bookmark icon on any book card to save it here for quick reading later.',
+          backToTop: 'Back to top',
+          sortOptions: {
+            'no-asc': 'Sort: Catalog # (1 → 3495)',
+            'no-desc': 'Sort: Catalog # (3495 → 1)',
+            'pages-desc': 'Sort: Pages (Most first)',
+            'pages-asc': 'Sort: Pages (Fewest first)',
+            'size-asc': 'Sort: Size (Smallest first)',
+            'size-desc': 'Sort: Size (Largest first)',
+          },
+          showingCount: (shown, filtered, total) =>
+            filtered === total
+              ? `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> books`
+              : `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${filtered.toLocaleString()}</strong> matching books (${total.toLocaleString()} total)`,
+          resetFilters: 'Reset filters',
+          pagesLabel: (p) => `${p.toLocaleString()} pages`,
+          sizeLabel: (s) => `${s} MB`,
+          readBtn: 'Read Now',
+          driveBtn: 'Drive',
+          openInDrive: 'Open in Drive ↗',
+          loadMore: (rem) => `Load More Books (${rem.toLocaleString()} remaining)`,
+          emptyTitle: 'No matching books found',
+          emptyHint: 'Try a shorter keyword, search in Telugu or English, or clear the category filter.',
+          loadingPreview: 'Loading book preview from Google Drive...',
+          modalHint: 'Reading inside your browser — no download required.',
+          modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
+          closeLabel: 'Close preview',
+          footerCredit: 'Independent searchable web index of the <em>3500 Free Telugu Books (V5.0)</em> catalog compiled by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org, NGO Regd. No: 315/2018).',
+          footerDisclaimer: 'No PDF files are hosted on this site. All links open files directly on Google Drive; book copyrights remain with their respective authors, publishers, or the public domain.',
+        },
+        te: {
+          pageTitle: 'ఉచిత తెలుగు పుస్తకాల జాబితా — Free Telugu Books Catalog',
+          siteTitle: 'ఉచిత తెలుగు పుస్తకాల జాబితా',
+          siteSubtitle: (n) => `${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు — డౌన్‌లోడ్ లేకుండా బ్రౌజర్‌లోనే చదవండి`,
+          introSummary: (n, cats) =>
+            `<strong>${cats} విభాగాలలో ${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలను</strong> ఇక్కడ వెదకండి — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కీర్తనలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన.`,
+          introSource:
+            'తెలుగు లేదా ఇంగ్లీష్ పేరుతో వెదకి, <strong>చదవండి</strong> పై క్లిక్ చేసి డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లోనే చదవండి. ఈ పుస్తకాల లింకులు <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితా నుండి సేకరించబడ్డాయి — ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు.',
+          searchPlaceholder: 'తెలుగు లేదా ఇంగ్లీష్ పేరు, లేదా నంబర్ వెదకండి...',
+          allCategories: (n) => `అన్ని విభాగాలు (${n.toLocaleString()})`,
+          quickAll: 'అన్ని పుస్తకాలు',
+          savedChip: (n) => `★ నా పుస్తకాలు (${n})`,
+          saveBook: 'నా జాబితాలో సేవ్ చేయి',
+          savedBook: 'నా జాబితాలో సేవ్ చేయబడింది',
+          saveShort: 'సేవ్',
+          savedShort: 'సేవ్ అయింది',
+          copyLink: 'లింక్ కాపీ',
+          copyLinkTitle: 'ఈ పుస్తకం డైరెక్ట్ లింక్ కాపీ చేయి',
+          copiedShort: 'కాపీ అయింది!',
+          toastCopied: (no) => `పుస్తకం #${no} డైరెక్ట్ లింక్ కాపీ అయింది`,
+          toastSaved: (no) => `పుస్తకం #${no} నా పుస్తకాల జాబితాలో చేర్చబడింది`,
+          toastRemoved: (no) => `పుస్తకం #${no} నా పుస్తకాల జాబితా నుండి తొలగించబడింది`,
+          emptySavedTitle: 'మీ పుస్తకాల జాబితా ఖాళీగా ఉంది',
+          emptySavedHint: 'తర్వాత సులభంగా చదవడానికి ఏదైనా పుస్తకం పై ఉన్న బుక్‌మార్క్ గుర్తును క్లిక్ చేయండి.',
+          backToTop: 'పైకి వెళ్ళు',
+          sortOptions: {
+            'no-asc': 'క్రమం: సంఖ్య (1 → 3495)',
+            'no-desc': 'క్రమం: సంఖ్య (3495 → 1)',
+            'pages-desc': 'క్రమం: పేజీలు (ఎక్కువ నుండి)',
+            'pages-asc': 'క్రమం: పేజీలు (తక్కువ నుండి)',
+            'size-asc': 'క్రమం: సైజు (చిన్నది ముందు)',
+            'size-desc': 'క్రమం: సైజు (పెద్దది ముందు)',
+          },
+          showingCount: (shown, filtered, total) =>
+            filtered === total
+              ? `మొత్తం <strong>${total.toLocaleString()}</strong> పుస్తకాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి`
+              : `సరిపోలిన <strong>${filtered.toLocaleString()}</strong> పుస్తకాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి (మొత్తం ${total.toLocaleString()})`,
+          resetFilters: 'ఫిల్టర్లు తొలగించు',
+          pagesLabel: (p) => `${p.toLocaleString()} పేజీలు`,
+          sizeLabel: (s) => `${s} MB`,
+          readBtn: 'చదవండి',
+          driveBtn: 'డ్రైవ్',
+          openInDrive: 'Google Drive లో తెరవండి ↗',
+          loadMore: (rem) => `మరిన్ని పుస్తకాలు చూపించు (ఇంకా ${rem.toLocaleString()})`,
+          emptyTitle: 'సరిపోయే పుస్తకాలు కనుగొనబడలేదు',
+          emptyHint: 'మరొక పదంతో వెదకండి లేదా విభాగం ఫిల్టర్‌ను తొలగించండి.',
+          loadingPreview: 'Google Drive నుండి పుస్తకం లోడ్ అవుతోంది...',
+          modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
+          modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
+          closeLabel: 'మూసివేయి',
+          footerCredit: '<a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org, NGO Regd. No: 315/2018) రూపొందించిన <em>3500 ఉచిత తెలుగు పుస్తకాలు (V5.0)</em> జాబితాకు ఇది ఒక స్వతంత్ర వెబ్ సూచిక.',
+          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు. అన్ని లింకులు నేరుగా Google Drive లోని ఫైళ్లను తెరుస్తాయి; పుస్తకాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి.',
+        },
+      };
+
+      const STORAGE_LANG_KEY = 'telugu_catalog_lang';
+      const STORAGE_BOOKMARKS_KEY = 'telugu_catalog_bookmarks';
+
+      function loadBookmarks() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS_KEY) || '[]');
+          if (Array.isArray(raw)) return new Set(raw.map(Number).filter(Number.isFinite));
+        } catch (_) {}
+        return new Set();
+      }
+
+      function persistBookmarks() {
+        try {
+          localStorage.setItem(STORAGE_BOOKMARKS_KEY, JSON.stringify([...state.bookmarks]));
+        } catch (_) {}
+      }
+
+      function slugify(str) {
+        return str
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+      }
+
+      const CAT_SLUGS = CATEGORIES.map((c) => slugify(c.en));
+
+      function resolveCategoryParam(val) {
+        if (!val || val === 'all') return 'all';
+        if (/^\d+$/.test(val)) {
+          const idx = Number(val);
+          if (idx >= 0 && idx < CATEGORIES.length) return String(idx);
+        }
+        const low = val.trim().toLowerCase();
+        const slug = slugify(low);
+        const bySlug = CAT_SLUGS.indexOf(slug);
+        if (bySlug !== -1) return String(bySlug);
+        const byTe = CATEGORIES.findIndex((c) => c.te.toLowerCase() === low);
+        if (byTe !== -1) return String(byTe);
+        return 'all';
+      }
+
+      const state = {
+        lang: (() => {
+          try {
+            return localStorage.getItem(STORAGE_LANG_KEY) === 'te' ? 'te' : 'en';
+          } catch (_) {
+            return 'en';
+          }
+        })(),
+        query: '',
+        category: 'all',
+        savedOnly: false,
+        sort: 'no-asc',
+        visibleCount: PAGE_SIZE,
+        filtered: BOOKS,
+        activeBook: null,
+        bookmarks: loadBookmarks(),
+      };
+
+      // DOM refs
+      const el = {
+        siteTitle: document.getElementById('siteTitle'),
+        siteSubtitle: document.getElementById('siteSubtitle'),
+        introSummary: document.getElementById('introSummary'),
+        introSource: document.getElementById('introSource'),
+        langEnBtn: document.getElementById('langEnBtn'),
+        langTeBtn: document.getElementById('langTeBtn'),
+        searchInput: document.getElementById('searchInput'),
+        clearSearchBtn: document.getElementById('clearSearchBtn'),
+        categorySelect: document.getElementById('categorySelect'),
+        sortSelect: document.getElementById('sortSelect'),
+        quickChips: document.getElementById('quickChips'),
+        resultsCount: document.getElementById('resultsCount'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        booksGrid: document.getElementById('booksGrid'),
+        emptyState: document.getElementById('emptyState'),
+        emptyTitle: document.getElementById('emptyTitle'),
+        emptyHint: document.getElementById('emptyHint'),
+        loadMoreWrap: document.getElementById('loadMoreWrap'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        previewDialog: document.getElementById('previewDialog'),
+        previewTitle: document.getElementById('previewTitle'),
+        previewMeta: document.getElementById('previewMeta'),
+        modalBookmarkBtn: document.getElementById('modalBookmarkBtn'),
+        modalShareBtn: document.getElementById('modalShareBtn'),
+        modalDriveLink: document.getElementById('modalDriveLink'),
+        modalFooterDriveLink: document.getElementById('modalFooterDriveLink'),
+        modalCloseBtn: document.getElementById('modalCloseBtn'),
+        previewLoading: document.getElementById('previewLoading'),
+        previewLoadingText: document.getElementById('previewLoadingText'),
+        previewIframe: document.getElementById('previewIframe'),
+        modalHint: document.getElementById('modalHint'),
+        footerCredit: document.getElementById('footerCredit'),
+        footerDisclaimer: document.getElementById('footerDisclaimer'),
+        backToTopBtn: document.getElementById('backToTopBtn'),
+        toast: document.getElementById('toast'),
+      };
+
+      const BOOKMARK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+      const SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove('visible');
+        }, 2400);
+      }
+
+      function buildBookShareUrl(bookNo) {
+        try {
+          const u = new URL(window.location.href);
+          u.search = '';
+          u.hash = '';
+          u.searchParams.set('book', String(bookNo));
+          if (state.lang === 'te') u.searchParams.set('lang', 'te');
+          return u.toString();
+        } catch (_) {
+          return `?book=${bookNo}`;
+        }
+      }
+
+      function syncUrl() {
+        try {
+          const u = new URL(window.location.href);
+          u.search = '';
+          if (state.lang === 'te') u.searchParams.set('lang', 'te');
+          if (state.savedOnly) u.searchParams.set('saved', '1');
+          if (state.category !== 'all') u.searchParams.set('cat', CAT_SLUGS[Number(state.category)]);
+          if (state.query.trim()) u.searchParams.set('q', state.query.trim());
+          if (state.sort !== 'no-asc') u.searchParams.set('sort', state.sort);
+          if (state.activeBook && el.previewDialog.open) {
+            u.searchParams.set('book', String(state.activeBook.no));
+          }
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+
+      async function copyTextToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {}
+        }
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function catLabel(catIdx) {
+        const c = CATEGORIES[catIdx];
+        return state.lang === 'te' ? c.te : `${c.en} (${c.te})`;
+      }
+
+      function catShortLabel(catIdx) {
+        const c = CATEGORIES[catIdx];
+        return state.lang === 'te' ? c.te : c.en;
+      }
+
+      function populateControls() {
+        const t = STRINGS[state.lang];
+        document.documentElement.lang = state.lang;
+        document.title = t.pageTitle;
+        el.siteTitle.textContent = t.siteTitle;
+        el.siteSubtitle.textContent = t.siteSubtitle(BOOKS.length);
+        el.introSummary.innerHTML = t.introSummary(BOOKS.length, CATEGORIES.length);
+        el.introSource.innerHTML = t.introSource;
+        el.searchInput.placeholder = t.searchPlaceholder;
+        el.resetFiltersBtn.textContent = t.resetFilters;
+        el.emptyTitle.textContent = t.emptyTitle;
+        el.emptyHint.textContent = t.emptyHint;
+        el.previewLoadingText.textContent = t.loadingPreview;
+        el.modalHint.textContent = t.modalHint;
+        el.modalDriveLink.textContent = t.openInDrive;
+        el.modalFooterDriveLink.textContent = t.modalFallback;
+        el.modalCloseBtn.setAttribute('aria-label', t.closeLabel);
+        el.backToTopBtn.setAttribute('aria-label', t.backToTop);
+        el.backToTopBtn.title = t.backToTop;
+        el.footerCredit.innerHTML = t.footerCredit;
+        el.footerDisclaimer.textContent = t.footerDisclaimer;
+
+        el.langEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
+        el.langTeBtn.setAttribute('aria-pressed', String(state.lang === 'te'));
+
+        // Category dropdown
+        const prevCat = state.category;
+        el.categorySelect.innerHTML = '';
+        const allOpt = document.createElement('option');
+        allOpt.value = 'all';
+        allOpt.textContent = t.allCategories(BOOKS.length);
+        el.categorySelect.appendChild(allOpt);
+        CATEGORIES.forEach((c, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx);
+          opt.textContent =
+            state.lang === 'te'
+              ? `${c.te} (${c.count})`
+              : `${c.en} — ${c.te} (${c.count})`;
+          el.categorySelect.appendChild(opt);
+        });
+        el.categorySelect.value = prevCat;
+
+        // Sort dropdown
+        const prevSort = state.sort;
+        el.sortSelect.innerHTML = '';
+        Object.entries(t.sortOptions).forEach(([val, label]) => {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = label;
+          el.sortSelect.appendChild(opt);
+        });
+        el.sortSelect.value = prevSort;
+
+        // Popular category chips (All + Reading List + top 10 categories)
+        el.quickChips.innerHTML = '';
+        const allChip = document.createElement('button');
+        allChip.type = 'button';
+        allChip.className = 'chip';
+        allChip.dataset.cat = 'all';
+        allChip.textContent = t.quickAll;
+        allChip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === 'all'));
+        el.quickChips.appendChild(allChip);
+
+        const savedChip = document.createElement('button');
+        savedChip.type = 'button';
+        savedChip.id = 'savedChip';
+        savedChip.className = 'chip chip-saved';
+        savedChip.dataset.savedToggle = '1';
+        savedChip.textContent = t.savedChip(state.bookmarks.size);
+        savedChip.setAttribute('aria-pressed', String(state.savedOnly));
+        el.quickChips.appendChild(savedChip);
+
+        CATEGORIES.slice(0, 10).forEach((c, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.dataset.cat = String(idx);
+          chip.textContent = state.lang === 'te' ? `${c.te} (${c.count})` : `${c.en} (${c.count})`;
+          chip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === String(idx)));
+          el.quickChips.appendChild(chip);
+        });
+
+        // Update open modal header if a book is currently open
+        if (state.activeBook && el.previewDialog.open) {
+          updateModalMeta(state.activeBook);
+        }
+      }
+
+      function applyFilterAndSort(resetPage = true) {
+        const q = state.query.trim().toLowerCase();
+        const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+        const catFilter = state.category === 'all' ? null : Number(state.category);
+
+        let list = BOOKS.filter((b) => {
+          if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
+          if (catFilter !== null && b.catIdx !== catFilter) return false;
+          if (tokens.length > 0) {
+            for (let i = 0; i < tokens.length; i++) {
+              if (!b.searchBlob.includes(tokens[i])) return false;
+            }
+          }
+          return true;
+        });
+
+        const sorted = list.slice();
+        switch (state.sort) {
+          case 'no-asc':
+            sorted.sort((a, b) => a.no - b.no);
+            break;
+          case 'no-desc':
+            sorted.sort((a, b) => b.no - a.no);
+            break;
+          case 'pages-desc':
+            sorted.sort((a, b) => b.pages - a.pages || a.no - b.no);
+            break;
+          case 'pages-asc':
+            sorted.sort((a, b) => a.pages - b.pages || a.no - b.no);
+            break;
+          case 'size-asc':
+            sorted.sort((a, b) => a.sizeMb - b.sizeMb || a.no - b.no);
+            break;
+          case 'size-desc':
+            sorted.sort((a, b) => b.sizeMb - a.sizeMb || a.no - b.no);
+            break;
+        }
+
+        state.filtered = sorted;
+        if (resetPage) state.visibleCount = PAGE_SIZE;
+        renderBooks();
+        syncUrl();
+      }
+
+      function createBookCard(book, index) {
+        const t = STRINGS[state.lang];
+        const card = document.createElement('article');
+        // Only defer cards strictly below initial viewport fold (index >= 12)
+        card.className = index >= 12 ? 'book-card deferred-card' : 'book-card';
+
+        const primaryTitle = state.lang === 'te' ? book.te : book.te;
+        const secondaryTitle = book.en;
+        const driveViewUrl = `https://drive.google.com/file/d/${book.driveId}/view`;
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const catBtn = document.createElement('button');
+        catBtn.type = 'button';
+        catBtn.className = 'cat-badge';
+        catBtn.dataset.catFilter = String(book.catIdx);
+        catBtn.textContent = catShortLabel(book.catIdx);
+        catBtn.title = catLabel(book.catIdx);
+
+        const numSpan = document.createElement('span');
+        numSpan.className = 'catalog-num';
+        numSpan.textContent = `#${book.no}`;
+
+        const isSaved = state.bookmarks.has(book.no);
+        const bmBtn = document.createElement('button');
+        bmBtn.type = 'button';
+        bmBtn.className = 'btn-icon btn-bookmark';
+        bmBtn.dataset.bookmarkNo = String(book.no);
+        bmBtn.setAttribute('aria-pressed', String(isSaved));
+        bmBtn.setAttribute('aria-label', isSaved ? t.savedBook : t.saveBook);
+        bmBtn.title = isSaved ? t.savedBook : t.saveBook;
+        bmBtn.innerHTML = BOOKMARK_SVG;
+
+        const topRight = document.createElement('div');
+        topRight.className = 'card-top-right';
+        topRight.append(numSpan, bmBtn);
+
+        top.append(catBtn, topRight);
+
+        const titles = document.createElement('div');
+        titles.className = 'card-titles';
+
+        const h2 = document.createElement('h2');
+        h2.className = 'title-primary';
+        h2.textContent = primaryTitle;
+
+        const pSub = document.createElement('p');
+        pSub.className = 'title-secondary';
+        pSub.textContent = secondaryTitle;
+
+        titles.append(h2, pSub);
+
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+
+        const stats = document.createElement('div');
+        stats.className = 'book-stats';
+        stats.innerHTML =
+          `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
+          `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const readBtn = document.createElement('button');
+        readBtn.type = 'button';
+        readBtn.className = 'btn-read';
+        readBtn.dataset.previewNo = String(book.no);
+        readBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>${t.readBtn}`;
+
+        const driveLink = document.createElement('a');
+        driveLink.className = 'btn-drive';
+        driveLink.href = driveViewUrl;
+        driveLink.target = '_blank';
+        driveLink.rel = 'noopener noreferrer';
+        driveLink.innerHTML = `${t.driveBtn} <span aria-hidden="true">↗</span>`;
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button';
+        shareBtn.className = 'btn-icon btn-share-card';
+        shareBtn.dataset.shareNo = String(book.no);
+        shareBtn.setAttribute('aria-label', t.copyLinkTitle);
+        shareBtn.title = t.copyLinkTitle;
+        shareBtn.innerHTML = SHARE_SVG;
+
+        actions.append(readBtn, driveLink, shareBtn);
+        footer.append(stats, actions);
+        card.append(top, titles, footer);
+        return card;
+      }
+
+      function renderBooks() {
+        const t = STRINGS[state.lang];
+        const totalFiltered = state.filtered.length;
+        const shown = Math.min(state.visibleCount, totalFiltered);
+
+        el.resultsCount.innerHTML = t.showingCount(shown, totalFiltered, BOOKS.length);
+        const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all';
+        el.resetFiltersBtn.classList.toggle('visible', hasFilters);
+        el.clearSearchBtn.classList.toggle('visible', state.query !== '');
+
+        // Sync chip pressed state & saved badge count
+        const savedChip = document.getElementById('savedChip');
+        if (savedChip) {
+          savedChip.textContent = t.savedChip(state.bookmarks.size);
+          savedChip.setAttribute('aria-pressed', String(state.savedOnly));
+        }
+        el.quickChips.querySelectorAll('.chip[data-cat]').forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(!state.savedOnly && chip.dataset.cat === state.category));
+        });
+
+        el.booksGrid.innerHTML = '';
+        if (totalFiltered === 0) {
+          const isEmptySaved = state.savedOnly && state.bookmarks.size === 0 && !state.query.trim() && state.category === 'all';
+          el.emptyTitle.textContent = isEmptySaved ? t.emptySavedTitle : t.emptyTitle;
+          el.emptyHint.textContent = isEmptySaved ? t.emptySavedHint : t.emptyHint;
+          el.emptyState.hidden = false;
+          el.loadMoreWrap.hidden = true;
+          return;
+        }
+
+        el.emptyState.hidden = true;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < shown; i++) {
+          frag.appendChild(createBookCard(state.filtered[i], i));
+        }
+        el.booksGrid.appendChild(frag);
+
+        const remaining = totalFiltered - shown;
+        if (remaining > 0) {
+          el.loadMoreWrap.hidden = false;
+          el.loadMoreBtn.textContent = t.loadMore(remaining);
+        } else {
+          el.loadMoreWrap.hidden = true;
+        }
+      }
+
+      function updateModalMeta(book) {
+        const t = STRINGS[state.lang];
+        const driveViewUrl = `https://drive.google.com/file/d/${book.driveId}/view`;
+        el.previewTitle.textContent = `${book.te} — ${book.en}`;
+        el.previewMeta.textContent = `#${book.no}  •  ${catShortLabel(book.catIdx)}  •  ${t.pagesLabel(book.pages)}  •  ${t.sizeLabel(book.sizeMb)}`;
+        el.modalDriveLink.href = driveViewUrl;
+        el.modalFooterDriveLink.href = driveViewUrl;
+
+        const isSaved = state.bookmarks.has(book.no);
+        el.modalBookmarkBtn.setAttribute('aria-pressed', String(isSaved));
+        el.modalBookmarkBtn.innerHTML = `${BOOKMARK_SVG}<span>${isSaved ? t.savedShort : t.saveShort}</span>`;
+        el.modalBookmarkBtn.title = isSaved ? t.savedBook : t.saveBook;
+
+        el.modalShareBtn.classList.remove('copied');
+        el.modalShareBtn.innerHTML = `${SHARE_SVG}<span>${t.copyLink}</span>`;
+        el.modalShareBtn.title = t.copyLinkTitle;
+      }
+
+      const BOOK_BY_NO = new Map(BOOKS.map((b) => [b.no, b]));
+
+      function toggleBookmark(bookNo) {
+        const t = STRINGS[state.lang];
+        const adding = !state.bookmarks.has(bookNo);
+        if (adding) {
+          state.bookmarks.add(bookNo);
+          showToast(t.toastSaved(bookNo));
+        } else {
+          state.bookmarks.delete(bookNo);
+          showToast(t.toastRemoved(bookNo));
+        }
+        persistBookmarks();
+
+        // Update saved chip count
+        const savedChip = document.getElementById('savedChip');
+        if (savedChip) savedChip.textContent = t.savedChip(state.bookmarks.size);
+
+        // Update modal bookmark button if open for this book
+        if (state.activeBook && state.activeBook.no === bookNo && el.previewDialog.open) {
+          updateModalMeta(state.activeBook);
+        }
+
+        // If viewing Reading List, re-filter immediately; otherwise just update matching card button
+        if (state.savedOnly) {
+          applyFilterAndSort(false);
+        } else {
+          const cardBtn = el.booksGrid.querySelector(`[data-bookmark-no="${bookNo}"]`);
+          if (cardBtn) {
+            cardBtn.setAttribute('aria-pressed', String(adding));
+            cardBtn.setAttribute('aria-label', adding ? t.savedBook : t.saveBook);
+            cardBtn.title = adding ? t.savedBook : t.saveBook;
+          }
+        }
+      }
+
+      async function handleCopyBookLink(bookNo, triggerBtn, isModalBtn = false) {
+        const t = STRINGS[state.lang];
+        const url = buildBookShareUrl(bookNo);
+        await copyTextToClipboard(url);
+        showToast(t.toastCopied(bookNo));
+        if (triggerBtn) {
+          triggerBtn.classList.add('copied');
+          triggerBtn.innerHTML = isModalBtn ? `${CHECK_SVG}<span>${t.copiedShort}</span>` : CHECK_SVG;
+          setTimeout(() => {
+            triggerBtn.classList.remove('copied');
+            triggerBtn.innerHTML = isModalBtn ? `${SHARE_SVG}<span>${t.copyLink}</span>` : SHARE_SVG;
+          }, 1800);
+        }
+      }
+
+      function openPreview(book) {
+        state.activeBook = book;
+        updateModalMeta(book);
+        el.previewLoading.classList.remove('hidden');
+        el.previewIframe.src = `https://drive.google.com/file/d/${book.driveId}/preview`;
+        el.previewDialog.showModal();
+        syncUrl();
+      }
+
+      // Event Listeners
+      el.previewIframe.addEventListener('load', () => {
+        if (el.previewIframe.src && el.previewIframe.src !== 'about:blank') {
+          el.previewLoading.classList.add('hidden');
+        }
+      });
+
+      el.previewDialog.addEventListener('close', () => {
+        el.previewDialog.returnValue = '';
+        el.previewIframe.src = 'about:blank';
+        state.activeBook = null;
+        syncUrl();
+      });
+
+      el.modalBookmarkBtn.addEventListener('click', () => {
+        if (state.activeBook) toggleBookmark(state.activeBook.no);
+      });
+
+      el.modalShareBtn.addEventListener('click', () => {
+        if (state.activeBook) handleCopyBookLink(state.activeBook.no, el.modalShareBtn, true);
+      });
+
+      // Safari fallback for <dialog closedby="any"> light-dismiss (per Modern Web Guidance)
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        el.previewDialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = isOutside(e, el.previewDialog);
+        });
+        el.previewDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && isOutside(e, el.previewDialog)) {
+            el.previewDialog.close();
+          }
+        });
+      }
+
+      // Delegated clicks on book cards (Read Now, Bookmark, Copy Link, Category badge)
+      el.booksGrid.addEventListener('click', (e) => {
+        const bmBtn = e.target.closest('[data-bookmark-no]');
+        if (bmBtn) {
+          toggleBookmark(Number(bmBtn.dataset.bookmarkNo));
+          return;
+        }
+        const shareBtn = e.target.closest('[data-share-no]');
+        if (shareBtn) {
+          handleCopyBookLink(Number(shareBtn.dataset.shareNo), shareBtn, false);
+          return;
+        }
+        const readBtn = e.target.closest('[data-preview-no]');
+        if (readBtn) {
+          const book = BOOK_BY_NO.get(Number(readBtn.dataset.previewNo));
+          if (book) openPreview(book);
+          return;
+        }
+        const catBtn = e.target.closest('[data-cat-filter]');
+        if (catBtn) {
+          state.savedOnly = false;
+          state.category = catBtn.dataset.catFilter;
+          el.categorySelect.value = state.category;
+          applyFilterAndSort(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      // Language toggle
+      [el.langEnBtn, el.langTeBtn].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.lang;
+          if (next === state.lang) return;
+          state.lang = next;
+          try { localStorage.setItem(STORAGE_LANG_KEY, next); } catch (_) {}
+          populateControls();
+          renderBooks();
+          syncUrl();
+        });
+      });
+
+      // Instant search
+      let searchTimer = null;
+      el.searchInput.addEventListener('input', () => {
+        state.query = el.searchInput.value;
+        el.clearSearchBtn.classList.toggle('visible', state.query !== '');
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => applyFilterAndSort(true), 60);
+      });
+
+      el.clearSearchBtn.addEventListener('click', () => {
+        state.query = '';
+        el.searchInput.value = '';
+        el.searchInput.focus();
+        applyFilterAndSort(true);
+      });
+
+      // Category & Sort selects
+      el.categorySelect.addEventListener('change', () => {
+        state.category = el.categorySelect.value;
+        applyFilterAndSort(true);
+      });
+
+      el.sortSelect.addEventListener('change', () => {
+        state.sort = el.sortSelect.value;
+        applyFilterAndSort(true);
+      });
+
+      // Quick category chips & Reading List toggle
+      el.quickChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        if (chip.dataset.savedToggle) {
+          state.savedOnly = !state.savedOnly;
+          if (state.savedOnly) {
+            state.category = 'all';
+            el.categorySelect.value = 'all';
+          }
+          applyFilterAndSort(true);
+          return;
+        }
+        state.savedOnly = false;
+        state.category = chip.dataset.cat;
+        el.categorySelect.value = state.category;
+        applyFilterAndSort(true);
+      });
+
+      // Reset filters
+      el.resetFiltersBtn.addEventListener('click', () => {
+        state.query = '';
+        state.category = 'all';
+        state.savedOnly = false;
+        el.searchInput.value = '';
+        el.categorySelect.value = 'all';
+        applyFilterAndSort(true);
+      });
+
+      // Back to top button
+      window.addEventListener('scroll', () => {
+        el.backToTopBtn.classList.toggle('visible', window.scrollY > 500);
+      }, { passive: true });
+
+      el.backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Load more
+      el.loadMoreBtn.addEventListener('click', () => {
+        const prevShown = state.visibleCount;
+        state.visibleCount = Math.min(state.visibleCount + PAGE_SIZE, state.filtered.length);
+        const t = STRINGS[state.lang];
+        const frag = document.createDocumentFragment();
+        for (let i = prevShown; i < state.visibleCount; i++) {
+          frag.appendChild(createBookCard(state.filtered[i], i));
+        }
+        el.booksGrid.appendChild(frag);
+        el.resultsCount.innerHTML = t.showingCount(state.visibleCount, state.filtered.length, BOOKS.length);
+        const remaining = state.filtered.length - state.visibleCount;
+        if (remaining > 0) {
+          el.loadMoreBtn.textContent = t.loadMore(remaining);
+        } else {
+          el.loadMoreWrap.hidden = true;
+        }
+      });
+
+      // Parse initial URL query params (?book=, ?cat=, ?q=, ?sort=, ?lang=, ?saved=)
+      const initialParams = new URLSearchParams(window.location.search);
+      const langParam = initialParams.get('lang');
+      if (langParam === 'te' || langParam === 'en') {
+        state.lang = langParam;
+      }
+      if (initialParams.get('saved') === '1') {
+        state.savedOnly = true;
+      }
+      const catParam = initialParams.get('cat');
+      if (catParam) {
+        state.category = resolveCategoryParam(catParam);
+      }
+      const qParam = initialParams.get('q');
+      if (qParam) {
+        state.query = qParam;
+        el.searchInput.value = qParam;
+      }
+      const sortParam = initialParams.get('sort');
+      if (sortParam && Object.prototype.hasOwnProperty.call(STRINGS.en.sortOptions, sortParam)) {
+        state.sort = sortParam;
+      }
+
+      // Initialize
+      populateControls();
+      applyFilterAndSort(true);
+
+      // Auto-open book preview modal if ?book=<catalog_no> is present
+      const bookParam = initialParams.get('book');
+      if (bookParam && /^\d+$/.test(bookParam)) {
+        const targetBook = BOOK_BY_NO.get(Number(bookParam));
+        if (targetBook) {
+          openPreview(targetBook);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    if not JSON_IN.exists():
+        raise FileNotFoundError(f"Catalog JSON not found at {JSON_IN}. Run parse_catalog.py first.")
+
+    with JSON_IN.open("r", encoding="utf-8") as f:
+        books = json.load(f)
+
+    payload = build_compact_payload(books)
+    inline_json = safe_inline_json(payload)
+    html = HTML_TEMPLATE.replace("__CATALOG_JSON__", inline_json)
+
+    with HTML_OUT.open("w", encoding="utf-8") as f:
+        f.write(html)
+
+    print(f"Built {HTML_OUT.name}: {HTML_OUT.stat().st_size:,} bytes ({len(books):,} books, {len(payload['categories'])} categories)")
+
+
+if __name__ == "__main__":
+    main()
