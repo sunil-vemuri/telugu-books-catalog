@@ -13,6 +13,9 @@ DESC_IN = PROJECT_DIR / "book_descriptions.json"
 COVERS_IN = PROJECT_DIR / "real_covers.json"
 HTML_OUT = PROJECT_DIR / "index.html"
 
+# Confirmed HTTP 404 (deleted/missing) on Free Gurukul's Google Drive during full archival verification
+DEAD_DRIVE_NOS = {1131, 1330, 1331, 1332, 1333, 1334, 1335, 1380}
+
 
 def build_compact_payload(
     books: list[dict], descriptions: dict[str, dict], covers: dict[str, str]
@@ -72,7 +75,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా</title>
-  <meta name="description" content="Searchable bilingual catalog of 3,446 free Telugu books with instant in-browser reading via Google Drive. Sourced from Free Gurukul (www.freegurukul.org).">
+  <meta name="description" content="Searchable bilingual catalog of 3,438 free Telugu books across 34 categories — epics, scriptures, philosophy, poetry, biographies, and children's books — readable instantly in your browser via Google Drive.">
+  <meta name="theme-color" content="#a63a17">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b8431b'/%3E%3Cstop offset='1' stop-color='%237e260b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23fff8ef'%3E%E0%B0%A4%E0%B1%86%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Free Telugu Books Catalog">
+  <meta property="og:title" content="Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా">
+  <meta property="og:description" content="Explore 3,438 free Telugu books across 34 categories — Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Upanishads, Puranas, Shatakalu, poetry, and children's books. Read directly in your browser without downloading.">
+  <meta property="og:url" content="https://sunil-vemuri.github.io/telugu-books-catalog/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా">
+  <meta name="twitter:description" content="Searchable bilingual catalog of 3,438 free Telugu books across 34 categories with instant in-browser reading via Google Drive.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -416,6 +429,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: #fff;
     }
 
+    .chip.chip-parent-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
     .chip.chip-saved {
       border-color: #e2cfa8;
       background: var(--gold-soft);
@@ -592,6 +612,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .cover-title {
       position: relative;
       z-index: 1;
+      max-width: 100%;
+      max-height: 3.15rem;
       font-family: var(--font-display);
       font-size: 0.72rem;
       font-weight: 600;
@@ -601,6 +623,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      overflow-wrap: anywhere;
       word-break: break-word;
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
     }
@@ -1170,20 +1193,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .site-footer {
       background: var(--bg-subtle);
       border-top: 1px solid var(--border);
-      padding: 24px 0;
+      padding: 26px 0 30px;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      line-height: 1.6;
     }
 
     .footer-inner {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       text-align: center;
+      max-width: 860px;
+      margin: 0 auto;
     }
 
     .footer-inner p {
       margin: 0;
+    }
+
+    .footer-creator {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.81rem;
+      color: var(--text-soft);
     }
 
     /* Responsive */
@@ -1230,7 +1266,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="brand-mark" aria-hidden="true">తె</div>
         <div class="brand-text">
           <h1 id="siteTitle">Free Telugu Books Catalog</h1>
-          <p id="siteSubtitle">3,446 classic &amp; spiritual Telugu books — read instantly in your browser</p>
+          <p id="siteSubtitle">3,438 classic &amp; spiritual Telugu books — read instantly in your browser</p>
         </div>
       </div>
       <div class="lang-toggle" role="group" aria-label="Language toggle">
@@ -1334,8 +1370,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <footer class="site-footer">
     <div class="container footer-inner">
+      <p id="footerCreator" class="footer-creator"></p>
       <p id="footerCredit"></p>
-      <p id="footerDisclaimer"></p>
+      <p id="footerDisclaimer" class="footer-disclaimer"></p>
     </div>
   </footer>
 
@@ -1398,7 +1435,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           introSummary: (n, cats) =>
             `Explore <strong>${n.toLocaleString()} free Telugu books</strong> across <strong>${cats} categories</strong> — spanning epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry &amp; songs (Shatakalu, Kavyalu, Keerthanas, Stories), biographies, history, science, children's books, and social awareness.`,
           introSource:
-            'Search by Telugu or English title, filter by topic, and click <strong>Read Now</strong> to read any book directly in your browser without downloading. Book links are curated and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org) in their <em>3500 Free Telugu Books (V5.0)</em> catalog — no PDFs are hosted on this site.',
+            'Search by Telugu or English title, author, or topic, and click <strong>Read Now</strong> to read any book directly in your browser without downloading. Book links are curated and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org) in their <em>3500 Free Telugu Books (V5.0)</em> catalog — no PDFs are hosted on this site.',
           searchPlaceholder: 'Search Telugu or English title, or catalog #...',
           allCategories: (n) => `All Categories (${n.toLocaleString()})`,
           quickAll: 'All Books',
@@ -1441,8 +1478,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalHint: 'Reading inside your browser — no download required.',
           modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
           closeLabel: 'Close preview',
-          footerCredit: 'Independent searchable web index of the <em>3500 Free Telugu Books (V5.0)</em> catalog compiled by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org, NGO Regd. No: 315/2018).',
-          footerDisclaimer: 'No PDF files are hosted on this site. All links open files directly on Google Drive; book copyrights remain with their respective authors, publishers, or the public domain.',
+          footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
+          footerCredit: '<strong>Source Catalog:</strong> Independent searchable web index of the <em>3500 Free Telugu Books (V5.0)</em> catalog compiled and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org, NGO Regd. No: 315/2018).',
+          footerDisclaimer: 'No PDF files are hosted on this site. All links open files directly on Google Drive; copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
         },
         te: {
           pageTitle: 'ఉచిత తెలుగు పుస్తకాల జాబితా — Free Telugu Books Catalog',
@@ -1451,7 +1489,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           introSummary: (n, cats) =>
             `<strong>${cats} విభాగాలలో ${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలను</strong> ఇక్కడ వెదకండి — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కీర్తనలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన.`,
           introSource:
-            'తెలుగు లేదా ఇంగ్లీష్ పేరుతో వెదకి, <strong>చదవండి</strong> పై క్లిక్ చేసి డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లోనే చదవండి. ఈ పుస్తకాల లింకులు <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితా నుండి సేకరించబడ్డాయి — ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు.',
+            'తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, <strong>చదవండి</strong> పై క్లిక్ చేసి డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లోనే చదవండి. ఈ పుస్తకాల లింకులు <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితా నుండి సేకరించబడ్డాయి — ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు.',
           searchPlaceholder: 'తెలుగు లేదా ఇంగ్లీష్ పేరు, లేదా నంబర్ వెదకండి...',
           allCategories: (n) => `అన్ని విభాగాలు (${n.toLocaleString()})`,
           quickAll: 'అన్ని పుస్తకాలు',
@@ -1494,8 +1532,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
           modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
           closeLabel: 'మూసివేయి',
-          footerCredit: '<a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org, NGO Regd. No: 315/2018) రూపొందించిన <em>3500 ఉచిత తెలుగు పుస్తకాలు (V5.0)</em> జాబితాకు ఇది ఒక స్వతంత్ర వెబ్ సూచిక.',
-          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు. అన్ని లింకులు నేరుగా Google Drive లోని ఫైళ్లను తెరుస్తాయి; పుస్తకాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి.',
+          footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
+          footerCredit: '<strong>మూల జాబితా:</strong> <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org, NGO Regd. No: 315/2018) రూపొందించిన <em>3500 ఉచిత తెలుగు పుస్తకాలు (V5.0)</em> జాబితాకు ఇది ఒక స్వతంత్ర వెబ్ సూచిక.',
+          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు. అన్ని లింకులు నేరుగా Google Drive లోని ఫైళ్లను తెరుస్తాయి; పుస్తకాలు మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
         },
       };
 
@@ -1525,13 +1564,77 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const CAT_SLUGS = CATEGORIES.map((c) => slugify(c.en));
 
+      const CATEGORY_GROUPS = [
+        {
+          id: 'epics',
+          en: 'Epics & Scriptures',
+          te: 'ఇతిహాసాలు & పురాణాలు',
+          cats: ['Ramayana', 'Bhagavatam', 'Bhagavad Gita', 'Mahabharata', 'Puranas', 'Gitas'],
+        },
+        {
+          id: 'yoga',
+          en: 'Yoga & Spiritual Paths',
+          te: 'యోగ & సాధన',
+          cats: ['Jnana Yoga', 'Bhakti Yoga', 'Karma Yoga', 'Raja Yoga'],
+        },
+        {
+          id: 'vedas',
+          en: 'Vedas & Classical Knowledge',
+          te: 'వేదాలు & శాస్త్రాలు',
+          cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma'],
+        },
+        {
+          id: 'literature',
+          en: 'Literature, Poetry & Music',
+          te: 'సాహిత్యం, కవిత్వం & సంగీతం',
+          cats: ['Poets', 'Stories', 'Keerthanas (Devotional Songs)', 'Shatakalu (Century Verses)', 'Songs & Lyrics', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
+        },
+        {
+          id: 'saints',
+          en: 'Saints, Deities & Biographies',
+          te: 'గురువులు, దేవతలు & జీవిత చరిత్రలు',
+          cats: ['Gurus', 'Biographies', 'Deities', 'Devotees'],
+        },
+        {
+          id: 'society',
+          en: 'Society, History & Learning',
+          te: 'సమాజం, చరిత్ర & విజ్ఞానం',
+          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Children'],
+        },
+      ];
+
+      const GROUP_BY_ID = new Map();
+      const CAT_TO_GROUP = new Map();
+      CATEGORY_GROUPS.forEach((g) => {
+        const indices = [];
+        let total = 0;
+        g.cats.forEach((name) => {
+          const idx = CATEGORIES.findIndex((c) => c.en === name);
+          if (idx !== -1) {
+            indices.push(idx);
+            total += CATEGORIES[idx].count;
+            CAT_TO_GROUP.set(idx, g.id);
+          }
+        });
+        g.indices = indices;
+        g.indexSet = new Set(indices);
+        g.count = total;
+        GROUP_BY_ID.set(g.id, g);
+      });
+
       function resolveCategoryParam(val) {
         if (!val || val === 'all') return 'all';
-        if (/^\d+$/.test(val)) {
-          const idx = Number(val);
+        const trimmed = val.trim();
+        const low = trimmed.toLowerCase();
+        if (low.startsWith('group:')) {
+          const gid = low.slice(6);
+          if (GROUP_BY_ID.has(gid)) return `group:${gid}`;
+        }
+        if (GROUP_BY_ID.has(low)) return `group:${low}`;
+        if (/^\d+$/.test(trimmed)) {
+          const idx = Number(trimmed);
           if (idx >= 0 && idx < CATEGORIES.length) return String(idx);
         }
-        const low = val.trim().toLowerCase();
         const slug = slugify(low);
         const bySlug = CAT_SLUGS.indexOf(slug);
         if (bySlug !== -1) return String(bySlug);
@@ -1592,6 +1695,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         previewLoadingText: document.getElementById('previewLoadingText'),
         previewIframe: document.getElementById('previewIframe'),
         modalHint: document.getElementById('modalHint'),
+        footerCreator: document.getElementById('footerCreator'),
         footerCredit: document.getElementById('footerCredit'),
         footerDisclaimer: document.getElementById('footerDisclaimer'),
         backToTopBtn: document.getElementById('backToTopBtn'),
@@ -1684,7 +1788,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           u.search = '';
           if (state.lang === 'te') u.searchParams.set('lang', 'te');
           if (state.savedOnly) u.searchParams.set('saved', '1');
-          if (state.category !== 'all') u.searchParams.set('cat', CAT_SLUGS[Number(state.category)]);
+          if (state.category !== 'all') {
+            if (state.category.startsWith('group:')) {
+              u.searchParams.set('cat', state.category.slice(6));
+            } else {
+              u.searchParams.set('cat', CAT_SLUGS[Number(state.category)]);
+            }
+          }
           if (state.query.trim()) u.searchParams.set('q', state.query.trim());
           if (state.sort !== 'no-asc') u.searchParams.set('sort', state.sort);
           if (state.activeBook && el.previewDialog.open) {
@@ -1746,27 +1856,52 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.modalCloseBtn.setAttribute('aria-label', t.closeLabel);
         el.backToTopBtn.setAttribute('aria-label', t.backToTop);
         el.backToTopBtn.title = t.backToTop;
+        el.footerCreator.innerHTML = t.footerCreator;
         el.footerCredit.innerHTML = t.footerCredit;
-        el.footerDisclaimer.textContent = t.footerDisclaimer;
+        el.footerDisclaimer.innerHTML = t.footerDisclaimer;
 
         el.langEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
         el.langTeBtn.setAttribute('aria-pressed', String(state.lang === 'te'));
 
-        // Category dropdown
+        // Category dropdown grouped into 6 thematic clusters, sorted alphabetically per language
         const prevCat = state.category;
         el.categorySelect.innerHTML = '';
         const allOpt = document.createElement('option');
         allOpt.value = 'all';
         allOpt.textContent = t.allCategories(BOOKS.length);
         el.categorySelect.appendChild(allOpt);
-        CATEGORIES.forEach((c, idx) => {
-          const opt = document.createElement('option');
-          opt.value = String(idx);
-          opt.textContent =
+
+        const locale = state.lang === 'te' ? 'te' : 'en';
+        CATEGORY_GROUPS.forEach((g) => {
+          const og = document.createElement('optgroup');
+          og.label = state.lang === 'te' ? `${g.te} (${g.count})` : `${g.en} (${g.count})`;
+
+          const grpOpt = document.createElement('option');
+          grpOpt.value = `group:${g.id}`;
+          grpOpt.textContent =
             state.lang === 'te'
-              ? `${c.te} (${c.count})`
-              : `${c.en} — ${c.te} (${c.count})`;
-          el.categorySelect.appendChild(opt);
+              ? `అన్ని ${g.te} (${g.count})`
+              : `All ${g.en} (${g.count})`;
+          og.appendChild(grpOpt);
+
+          const sortedIndices = g.indices.slice().sort((a, b) => {
+            const nameA = state.lang === 'te' ? CATEGORIES[a].te : CATEGORIES[a].en;
+            const nameB = state.lang === 'te' ? CATEGORIES[b].te : CATEGORIES[b].en;
+            return nameA.localeCompare(nameB, locale);
+          });
+
+          sortedIndices.forEach((idx) => {
+            const c = CATEGORIES[idx];
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent =
+              state.lang === 'te'
+                ? `${c.te} (${c.count})`
+                : `${c.en} — ${c.te} (${c.count})`;
+            og.appendChild(opt);
+          });
+
+          el.categorySelect.appendChild(og);
         });
         el.categorySelect.value = prevCat;
 
@@ -1781,7 +1916,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
         el.sortSelect.value = prevSort;
 
-        // Popular category chips (All + Reading List + top 10 categories)
+        // Thematic cluster chips (All + Reading List + 6 clusters)
         el.quickChips.innerHTML = '';
         const allChip = document.createElement('button');
         allChip.type = 'button';
@@ -1800,13 +1935,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         el.quickChips.appendChild(savedChip);
 
-        CATEGORIES.slice(0, 10).forEach((c, idx) => {
+        CATEGORY_GROUPS.forEach((g) => {
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'chip';
-          chip.dataset.cat = String(idx);
-          chip.textContent = state.lang === 'te' ? `${c.te} (${c.count})` : `${c.en} (${c.count})`;
-          chip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === String(idx)));
+          chip.dataset.cat = `group:${g.id}`;
+          chip.dataset.groupId = g.id;
+          chip.textContent = state.lang === 'te' ? `${g.te} (${g.count})` : `${g.en} (${g.count})`;
+          chip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === `group:${g.id}`));
           el.quickChips.appendChild(chip);
         });
 
@@ -1819,10 +1955,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function applyFilterAndSort(resetPage = true) {
         const q = state.query.trim().toLowerCase();
         const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
-        const catFilter = state.category === 'all' ? null : Number(state.category);
+        let catFilter = null;
+        let groupFilterSet = null;
+        if (state.category !== 'all') {
+          if (state.category.startsWith('group:')) {
+            const g = GROUP_BY_ID.get(state.category.slice(6));
+            if (g) groupFilterSet = g.indexSet;
+          } else {
+            catFilter = Number(state.category);
+          }
+        }
 
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
+          if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
           if (catFilter !== null && b.catIdx !== catFilter) return false;
           if (tokens.length > 0) {
             for (let i = 0; i < tokens.length; i++) {
@@ -2037,8 +2183,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           savedChip.textContent = t.savedChip(state.bookmarks.size);
           savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         }
+        const activeChildGroupId =
+          !state.savedOnly && state.category !== 'all' && !state.category.startsWith('group:')
+            ? CAT_TO_GROUP.get(Number(state.category))
+            : null;
         el.quickChips.querySelectorAll('.chip[data-cat]').forEach((chip) => {
-          chip.setAttribute('aria-pressed', String(!state.savedOnly && chip.dataset.cat === state.category));
+          const isExact = !state.savedOnly && chip.dataset.cat === state.category;
+          chip.setAttribute('aria-pressed', String(isExact));
+          chip.classList.toggle(
+            'chip-parent-active',
+            !isExact && Boolean(activeChildGroupId && chip.dataset.groupId === activeChildGroupId)
+          );
         });
 
         el.booksGrid.innerHTML = '';
@@ -2372,7 +2527,10 @@ def main() -> None:
         raise FileNotFoundError(f"Catalog JSON not found at {JSON_IN}. Run parse_catalog.py first.")
 
     with JSON_IN.open("r", encoding="utf-8") as f:
-        books = json.load(f)
+        all_books = json.load(f)
+
+    books = [b for b in all_books if b["catalog_no"] not in DEAD_DRIVE_NOS]
+    skipped_dead = len(all_books) - len(books)
 
     descriptions: dict[str, dict] = {}
     if DESC_IN.exists():
@@ -2393,7 +2551,7 @@ def main() -> None:
 
     print(
         f"Built {HTML_OUT.name}: {HTML_OUT.stat().st_size:,} bytes "
-        f"({len(books):,} books, {len(payload['categories'])} categories, "
+        f"({len(books):,} books, {skipped_dead} dead links excluded, {len(payload['categories'])} categories, "
         f"{len(descriptions)} descriptions, {len(covers)} real covers)"
     )
 
