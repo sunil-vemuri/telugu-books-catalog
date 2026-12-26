@@ -9,10 +9,14 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent
 JSON_IN = PROJECT_DIR / "telugu_books_catalog.json"
+DESC_IN = PROJECT_DIR / "book_descriptions.json"
+COVERS_IN = PROJECT_DIR / "real_covers.json"
 HTML_OUT = PROJECT_DIR / "index.html"
 
 
-def build_compact_payload(books: list[dict]) -> dict:
+def build_compact_payload(
+    books: list[dict], descriptions: dict[str, dict], covers: dict[str, str]
+) -> dict:
     """Pack books into a compact JSON payload to keep index.html fast and lightweight."""
     cat_counts = Counter((b["category"], b["category_en"]) for b in books)
     # Sort categories by book count descending
@@ -36,10 +40,23 @@ def build_compact_payload(books: list[dict]) -> dict:
         ]
         for b in books
     ]
+    # Compact map of grounded descriptions keyed by catalog_no:
+    # [author_en, author_te, year, desc_en, desc_te]
+    desc_compact = {}
+    for no_str, d in descriptions.items():
+        desc_compact[str(no_str)] = [
+            d.get("author_en", ""),
+            d.get("author_te", ""),
+            d.get("year", ""),
+            d.get("desc_en", ""),
+            d.get("desc_te", ""),
+        ]
     return {
         "total": len(books),
         "categories": categories,
         "books": rows,
+        "descriptions": desc_compact,
+        "covers": covers,
     }
 
 
@@ -598,6 +615,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex-shrink: 0;
     }
 
+    .book-cover.has-real-cover {
+      padding: 0;
+    }
+
+    .book-cover.has-real-cover::before {
+      border-color: rgba(255, 255, 255, 0.18);
+      z-index: 2;
+    }
+
+    .book-cover.has-real-cover::after {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.24) 0px, rgba(0, 0, 0, 0.14) 5px, rgba(255, 255, 255, 0.18) 7px, transparent 12px);
+      z-index: 2;
+    }
+
+    .cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      z-index: 1;
+    }
+
     .card-content {
       flex: 1;
       min-width: 0;
@@ -809,6 +851,39 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--text-muted);
       line-height: 1.42;
       overflow-wrap: anywhere;
+    }
+
+    .book-author {
+      margin: 2px 0 0;
+      font-family: var(--font-telugu);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-desc {
+      margin: 4px 0 0;
+      font-family: var(--font-telugu);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .modal-desc {
+      margin: 6px 0 0;
+      font-family: var(--font-telugu);
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.5;
     }
 
     .card-footer {
@@ -1227,6 +1302,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="modal-title-group">
         <h1 id="previewTitle">Book Preview</h1>
         <div id="previewMeta" class="modal-subtitle"></div>
+        <p id="previewDesc" class="modal-desc" hidden></p>
       </div>
       <div class="modal-actions">
         <button type="button" id="modalBookmarkBtn" class="btn-modal-action btn-bookmark" aria-pressed="false"></button>
@@ -1276,19 +1352,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     (() => {
       const DATA = JSON.parse(document.getElementById('catalog-data').textContent);
       const CATEGORIES = DATA.categories;
+      const DESCRIPTIONS = DATA.descriptions || {};
+      const REAL_COVERS = DATA.covers || {};
       const PAGE_SIZE = 60;
 
       // Precompute normalized search strings for instant, forgiving Telugu + English matching
       const BOOKS = DATA.books.map((row) => {
         const [no, catIdx, te, en, pages, sizeMb, driveId] = row;
         const cat = CATEGORIES[catIdx];
+        const meta = DESCRIPTIONS[String(no)] || null;
+        const authorEn = meta ? meta[0] : '';
+        const authorTe = meta ? meta[1] : '';
+        const year = meta ? meta[2] : '';
+        const descEn = meta ? meta[3] : '';
+        const descTe = meta ? meta[4] : '';
         // Split CamelCase / hyphenated English titles so "hanuman chalisa" matches "HanumanChalisa"
         const enSpaced = en
           .replace(/([a-z])([A-Z])/g, '$1 $2')
           .replace(/[-_]+/g, ' ')
           .toLowerCase();
         const enCompact = en.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-        const searchBlob = `${no} ${te.toLowerCase()} ${en.toLowerCase()} ${enSpaced} ${enCompact} ${cat.te.toLowerCase()} ${cat.en.toLowerCase()}`;
+        const searchBlob = `${no} ${te.toLowerCase()} ${en.toLowerCase()} ${enSpaced} ${enCompact} ${cat.te.toLowerCase()} ${cat.en.toLowerCase()} ${authorEn.toLowerCase()} ${authorTe.toLowerCase()} ${descEn.toLowerCase()} ${descTe.toLowerCase()} ${year}`;
         return {
           no,
           catIdx,
@@ -1297,6 +1381,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           pages,
           sizeMb,
           driveId,
+          authorEn,
+          authorTe,
+          year,
+          descEn,
+          descTe,
           searchBlob,
         };
       });
@@ -1493,6 +1582,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         previewDialog: document.getElementById('previewDialog'),
         previewTitle: document.getElementById('previewTitle'),
         previewMeta: document.getElementById('previewMeta'),
+        previewDesc: document.getElementById('previewDesc'),
         modalBookmarkBtn: document.getElementById('modalBookmarkBtn'),
         modalShareBtn: document.getElementById('modalShareBtn'),
         modalDriveLink: document.getElementById('modalDriveLink'),
@@ -1806,6 +1896,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         coverBtn.append(coverIcon, coverTitle, coverRule);
 
+        const realCoverSrc = REAL_COVERS[String(book.no)];
+        if (realCoverSrc) {
+          coverBtn.classList.add('has-real-cover');
+          const img = document.createElement('img');
+          img.className = 'cover-img';
+          img.src = realCoverSrc;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', () => {
+            img.remove();
+            coverBtn.classList.remove('has-real-cover');
+          });
+          coverBtn.append(img);
+        }
+
         const content = document.createElement('div');
         content.className = 'card-content';
 
@@ -1851,6 +1957,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         pSub.textContent = secondaryTitle;
 
         titles.append(h2, pSub);
+
+        const authorText = state.lang === 'te' ? (book.authorTe || book.authorEn) : (book.authorEn || book.authorTe);
+        if (authorText) {
+          const pAuth = document.createElement('p');
+          pAuth.className = 'book-author';
+          pAuth.textContent = book.year ? `${authorText} · ${book.year}` : authorText;
+          pAuth.title = pAuth.textContent;
+          titles.append(pAuth);
+        }
+
+        const descText = state.lang === 'te' ? (book.descTe || book.descEn) : (book.descEn || book.descTe);
+        if (descText) {
+          const pDesc = document.createElement('p');
+          pDesc.className = 'book-desc';
+          pDesc.textContent = descText;
+          pDesc.title = descText;
+          titles.append(pDesc);
+        }
 
         const footer = document.createElement('div');
         footer.className = 'card-footer';
@@ -1947,7 +2071,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const t = STRINGS[state.lang];
         const driveViewUrl = `https://drive.google.com/file/d/${book.driveId}/view`;
         el.previewTitle.textContent = `${book.te} — ${book.en}`;
-        el.previewMeta.textContent = `#${book.no}  •  ${catShortLabel(book.catIdx)}  •  ${t.pagesLabel(book.pages)}  •  ${t.sizeLabel(book.sizeMb)}`;
+        const authorText = state.lang === 'te' ? (book.authorTe || book.authorEn) : (book.authorEn || book.authorTe);
+        const metaParts = [
+          `#${book.no}`,
+          catShortLabel(book.catIdx),
+          ...(authorText ? [book.year ? `${authorText} (${book.year})` : authorText] : []),
+          t.pagesLabel(book.pages),
+          t.sizeLabel(book.sizeMb),
+        ];
+        el.previewMeta.textContent = metaParts.join('  •  ');
+        const descText = state.lang === 'te' ? (book.descTe || book.descEn) : (book.descEn || book.descTe);
+        if (descText) {
+          el.previewDesc.textContent = descText;
+          el.previewDesc.hidden = false;
+        } else {
+          el.previewDesc.textContent = '';
+          el.previewDesc.hidden = true;
+        }
         el.modalDriveLink.href = driveViewUrl;
         el.modalFooterDriveLink.href = driveViewUrl;
 
@@ -2234,14 +2374,28 @@ def main() -> None:
     with JSON_IN.open("r", encoding="utf-8") as f:
         books = json.load(f)
 
-    payload = build_compact_payload(books)
+    descriptions: dict[str, dict] = {}
+    if DESC_IN.exists():
+        with DESC_IN.open("r", encoding="utf-8") as f:
+            descriptions = json.load(f)
+
+    covers: dict[str, str] = {}
+    if COVERS_IN.exists():
+        with COVERS_IN.open("r", encoding="utf-8") as f:
+            covers = json.load(f)
+
+    payload = build_compact_payload(books, descriptions, covers)
     inline_json = safe_inline_json(payload)
     html = HTML_TEMPLATE.replace("__CATALOG_JSON__", inline_json)
 
     with HTML_OUT.open("w", encoding="utf-8") as f:
         f.write(html)
 
-    print(f"Built {HTML_OUT.name}: {HTML_OUT.stat().st_size:,} bytes ({len(books):,} books, {len(payload['categories'])} categories)")
+    print(
+        f"Built {HTML_OUT.name}: {HTML_OUT.stat().st_size:,} bytes "
+        f"({len(books):,} books, {len(payload['categories'])} categories, "
+        f"{len(descriptions)} descriptions, {len(covers)} real covers)"
+    )
 
 
 if __name__ == "__main__":
