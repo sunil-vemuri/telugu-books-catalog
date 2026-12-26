@@ -687,16 +687,86 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .sub-chips .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: calc(0.83rem * var(--text-scale));
       min-block-size: 34px;
       padding: 5px 13px;
       background: var(--bg);
     }
 
+    .sub-chip-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--cat-color, var(--accent)) 13%, transparent);
+      color: var(--cat-color, var(--accent));
+      flex-shrink: 0;
+    }
+
     .sub-chips .chip[aria-pressed="true"] {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+    }
+
+    .sub-chips .chip[aria-pressed="true"] .sub-chip-icon {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* 1-sentence bilingual orientation guide for the selected sub-category */
+    .category-note {
+      margin-top: 10px;
+      padding: 11px 15px;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .category-note-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--cat-color, var(--accent));
+      color: #fdf6ea;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .category-note-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .category-note-body {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .category-note-title {
+      margin: 0 0 2px;
+      font-family: var(--font-display);
+      font-size: calc(0.92rem * var(--text-scale));
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .category-note-text {
+      margin: 0;
+      font-family: var(--font-telugu);
+      font-size: calc(0.86rem * var(--text-scale));
+      line-height: 1.5;
+      color: var(--text-muted);
     }
 
     .chip:hover {
@@ -1750,6 +1820,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div id="collectionsGrid" class="collections-grid"></div>
         <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
+        <div id="categoryNote" class="category-note" hidden></div>
       </div>
 
       <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
@@ -1900,11 +1971,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           collectionCount: (n) => `${n.toLocaleString()} books`,
           booksHeading: 'Book Catalog Results',
           textSizeLabel: 'Text size',
-          searchLabel: 'Search books by title, author, topic, or catalog number',
+          searchLabel: 'Search books by title, author, publisher, or topic',
           categoryLabel: 'Filter by category',
           sortLabel: 'Sort books',
           subCatsLabel: 'Sub-categories',
-          searchPlaceholder: 'Search title, author, publisher, topic, or #...',
+          searchPlaceholder: 'Search title, author, publisher, or topic...',
           allCategories: (n) => `All Categories (${n.toLocaleString()})`,
           quickAll: 'All Books',
           savedChip: (n) => `Reading List (${n})`,
@@ -1922,23 +1993,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           copyLink: 'Copy Link',
           copyLinkTitle: 'Copy direct link to this book',
           copiedShort: 'Copied!',
-          toastCopied: (no) => `Direct link copied for book #${no}`,
-          toastSaved: (no) => `Saved book #${no} to your Reading List`,
-          toastRemoved: (no) => `Removed book #${no} from your Reading List`,
+          toastCopied: (title) => `Link copied for "${title}"`,
+          toastSaved: (title) => `Saved "${title}" to your Reading List`,
+          toastRemoved: (title) => `Removed "${title}" from your Reading List`,
           toastAuthorFilter: (a) => `Showing books matching "${a}"`,
           emptySavedTitle: 'Your Reading List is empty',
           emptySavedHint: 'Click the bookmark icon on any book card to save it here for quick reading later.',
           backToTop: 'Back to top',
           sortOptions: {
-            'no-asc': 'Sort: Catalog # (1 → 3495)',
-            'no-desc': 'Sort: Catalog # (3495 → 1)',
+            featured: 'Sort: Featured',
             'title-asc': 'Sort: Title (A → Z)',
-            'year-asc': 'Sort: Year (Oldest first)',
+            'author-asc': 'Sort: Author (A → Z)',
             'year-desc': 'Sort: Year (Newest first)',
-            'pages-desc': 'Sort: Pages (Most first)',
-            'pages-asc': 'Sort: Pages (Fewest first)',
-            'size-asc': 'Sort: Size (Smallest first)',
-            'size-desc': 'Sort: Size (Largest first)',
+            'year-asc': 'Sort: Year (Oldest first)',
           },
           showingCount: (shown, filtered, total) =>
             filtered === total
@@ -1976,11 +2043,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           collectionCount: (n) => `${n.toLocaleString()} పుస్తకాలు`,
           booksHeading: 'పుస్తకాల జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
-          searchLabel: 'పుస్తకం పేరు, రచయిత, అంశం లేదా నంబర్ వెదకండి',
+          searchLabel: 'పుస్తకం పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
           categoryLabel: 'విభాగం ఎంచుకోండి',
           sortLabel: 'క్రమం ఎంచుకోండి',
           subCatsLabel: 'ఉప విభాగాలు',
-          searchPlaceholder: 'పుస్తకం పేరు, రచయిత, అంశం లేదా నంబర్ వెదకండి...',
+          searchPlaceholder: 'పుస్తకం పేరు, రచయిత లేదా అంశం వెదకండి...',
           allCategories: (n) => `అన్ని విభాగాలు (${n.toLocaleString()})`,
           quickAll: 'అన్ని పుస్తకాలు',
           savedChip: (n) => `నా పుస్తకాలు (${n})`,
@@ -1998,23 +2065,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           copyLink: 'లింక్ కాపీ',
           copyLinkTitle: 'ఈ పుస్తకం డైరెక్ట్ లింక్ కాపీ చేయి',
           copiedShort: 'కాపీ అయింది!',
-          toastCopied: (no) => `పుస్తకం #${no} డైరెక్ట్ లింక్ కాపీ అయింది`,
-          toastSaved: (no) => `పుస్తకం #${no} నా పుస్తకాల జాబితాలో చేర్చబడింది`,
-          toastRemoved: (no) => `పుస్తకం #${no} నా పుస్తకాల జాబితా నుండి తొలగించబడింది`,
+          toastCopied: (title) => `"${title}" డైరెక్ట్ లింక్ కాపీ అయింది`,
+          toastSaved: (title) => `"${title}" నా పుస్తకాల జాబితాలో చేర్చబడింది`,
+          toastRemoved: (title) => `"${title}" నా పుస్తకాల జాబితా నుండి తొలగించబడింది`,
           toastAuthorFilter: (a) => `"${a}" రచనలు చూపబడుతున్నాయి`,
           emptySavedTitle: 'మీ పుస్తకాల జాబితా ఖాళీగా ఉంది',
           emptySavedHint: 'తర్వాత సులభంగా చదవడానికి ఏదైనా పుస్తకం పై ఉన్న బుక్‌మార్క్ గుర్తును క్లిక్ చేయండి.',
           backToTop: 'పైకి వెళ్ళు',
           sortOptions: {
-            'no-asc': 'క్రమం: సంఖ్య (1 → 3495)',
-            'no-desc': 'క్రమం: సంఖ్య (3495 → 1)',
+            featured: 'క్రమం: ప్రముఖమైనవి',
             'title-asc': 'క్రమం: పేరు (అ → హ)',
-            'year-asc': 'క్రమం: సంవత్సరం (పాతవి ముందు)',
+            'author-asc': 'క్రమం: రచయిత (అ → హ)',
             'year-desc': 'క్రమం: సంవత్సరం (కొత్తవి ముందు)',
-            'pages-desc': 'క్రమం: పేజీలు (ఎక్కువ నుండి)',
-            'pages-asc': 'క్రమం: పేజీలు (తక్కువ నుండి)',
-            'size-asc': 'క్రమం: సైజు (చిన్నది ముందు)',
-            'size-desc': 'క్రమం: సైజు (పెద్దది ముందు)',
+            'year-asc': 'క్రమం: సంవత్సరం (పాతవి ముందు)',
           },
           showingCount: (shown, filtered, total) =>
             filtered === total
@@ -2163,6 +2226,43 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return 'all';
       }
 
+      // Compute a diverse, curated Featured rank:
+      // 1) Books with real illustrated covers interleaved round-robin across the 6 collections
+      // 2) Books with grounded author + year interleaved across collections
+      // 3) Remaining books cleanly ordered
+      const FEATURED_RANK = new Map();
+      (() => {
+        const groupIds = CATEGORY_GROUPS.map((g) => g.id);
+        const tierBuckets = [new Map(), new Map(), new Map()];
+        groupIds.forEach((gid) => {
+          tierBuckets[0].set(gid, []);
+          tierBuckets[1].set(gid, []);
+          tierBuckets[2].set(gid, []);
+        });
+        BOOKS.forEach((b) => {
+          const gid = CAT_TO_GROUP.get(b.catIdx) || groupIds[0];
+          const hasCover = Boolean(REAL_COVERS[String(b.no)]);
+          const tier = hasCover ? 0 : (b.authorEn && b.yearNum ? 1 : 2);
+          tierBuckets[tier].get(gid).push(b);
+        });
+        let rank = 0;
+        tierBuckets.forEach((buckets) => {
+          let added = true;
+          let idx = 0;
+          while (added) {
+            added = false;
+            for (const gid of groupIds) {
+              const arr = buckets.get(gid);
+              if (idx < arr.length) {
+                FEATURED_RANK.set(arr[idx].no, rank++);
+                added = true;
+              }
+            }
+            idx++;
+          }
+        });
+      })();
+
       const state = {
         lang: (() => {
           try {
@@ -2182,7 +2282,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         query: '',
         category: 'all',
         savedOnly: false,
-        sort: 'no-asc',
+        sort: 'featured',
         visibleCount: PAGE_SIZE,
         filtered: BOOKS,
         activeBook: null,
@@ -2197,6 +2297,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         collectionsHeading: document.getElementById('collectionsHeading'),
         collectionsSub: document.getElementById('collectionsSub'),
         collectionsGrid: document.getElementById('collectionsGrid'),
+        categoryNote: document.getElementById('categoryNote'),
         booksHeading: document.getElementById('booksHeading'),
         textSizeGroup: document.getElementById('textSizeGroup'),
         siteTitle: document.getElementById('siteTitle'),
@@ -2299,6 +2400,146 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Gitas': ['#945615', '#5c3309', 'sun'],
       };
 
+      // Concise 1-sentence bilingual orientation guide for all 34 categories
+      const CATEGORY_BLURBS = {
+        'Bhagavad Gita': [
+          'Verse-by-verse commentaries, translations, and spiritual discourses on Lord Krishna’s timeless counsel to Arjuna on duty, devotion, and self-knowledge.',
+          'కర్తవ్యం, భక్తి, ఆత్మజ్ఞానాలపై శ్రీకృష్ణ భగవానుడు అర్జునునికి చేసిన గీతోపదేశంపై తెలుగు వ్యాఖ్యానాలు, అనువాదాలు మరియు ప్రవచనాలు.',
+        ],
+        'Bhagavatam': [
+          'Editions, prose retellings, and commentaries on the Srimad Bhagavatam — including Bammera Potana’s beloved Telugu classic celebrating Krishna’s leelas and devotion.',
+          'బమ్మెర పోతన మహాభాగవతంతో సహా శ్రీమద్భాగవత స్కంధాలు, వచన రచనలు, కృష్ణలీలలు మరియు భక్తి వ్యాఖ్యానాలు.',
+        ],
+        'Bhakti Yoga': [
+          'Devotional treatises, stotras, vratas, and spiritual discourses exploring the path of loving devotion, prayer, and surrender to the Divine.',
+          'భగవద్భక్తి, ప్రార్థన, వ్రతకల్పాలు, స్తోత్రాలు మరియు శరణాగతి మార్గాలను వివరించే ఆధ్యాత్మిక గ్రంథాలు.',
+        ],
+        'Biographies': [
+          'Life stories of inspiring Indian leaders, freedom fighters, reformers, scholars, and legendary figures from ancient and modern history.',
+          'స్వాతంత్ర్య సమరయోధులు, సంఘసంస్కర్తలు, పండితులు, పురాణ-చారిత్రక మహనీయుల స్ఫూర్తిదాయక జీవిత చరిత్రలు.',
+        ],
+        'Children': [
+          'Illustrated fables, moral tales, Panchatantra, Chandamama-style stories, and playful learning books crafted for young readers.',
+          'బాలల కోసం నీతికథలు, పంచతంత్రం, వినోద-విజ్ఞాన కథలు మరియు సరళమైన తెలుగు బాలసాహిత్య పుస్తకాలు.',
+        ],
+        'Deities': [
+          'Sacred legends, temple traditions (sthalapuranas), worship guides, and devotional works dedicated to Ganesha, Shiva, Vishnu, Devi, Venkateswara, Hanuman, and Ayyappa.',
+          'గణపతి, శివుడు, విష్ణువు, అమ్మవారు, శ్రీవేంకటేశ్వరస్వామి, హనుమంతుడు, అయ్యప్ప వంటి దేవతల చరిత్రలు, క్షేత్రమహిమలు మరియు పూజావిధానాలు.',
+        ],
+        'Devotees': [
+          'Moving biographies and accounts of great bhaktas — including Annamacharya, Tyagaraja, Ramadasu, Mirabai, Prahlada, and the Alvars and Nayanars.',
+          'అన్నమయ్య, త్యాగరాజు, భక్తరామదాసు, మీరాబాయి, ప్రహ్లాదుడు, ఆళ్వారులు వంటి పరమభక్తుల హృద్యమైన జీవితగాథలు.',
+        ],
+        'Dharma': [
+          'Classical Smritis, ethical treatises, and practical essays on Hindu dharma, righteous conduct, cultural heritage, and daily values.',
+          'ధర్మశాస్త్రాలు, స్మృతులు, సదాచారం, భారతీయ సంస్కృతి మరియు నిత్యజీవిత ధార్మిక విలువలను బోధించే గ్రంథాలు.',
+        ],
+        'Dramas & Plays': [
+          'Classic Telugu stage plays and Sanskrit dramatic translations — including Tirupati Venkata Kavulu’s Mahabharata plays, Kalidasa, and social dramas.',
+          'తిరుపతి వేంకటకవుల పాండవోద్యోగ నాటకాలు, కాళిదాసు నాటకానువాదాలు మరియు ప్రసిద్ధ తెలుగు పద్య-గద్య నాటకాలు.',
+        ],
+        'Gitas': [
+          'Sacred philosophical dialogues beyond the Bhagavad Gita — including the Ashtavakra Gita, Uddhava Gita, Avadhuta Gita, Ganesha Gita, and Guru Gita.',
+          'భగవద్గీతతో పాటు అష్టావక్ర గీత, ఉద్ధవ గీత, అవధూత గీత, గణేశ గీత, గురుగీత వంటి ప్రసిద్ధ ఆధ్యాత్మిక గీతాలు.',
+        ],
+        'Gurus': [
+          'Lives and teachings of revered spiritual masters — including Adi Shankara, Ramakrishna, Vivekananda, Ramana Maharshi, Shirdi Sai Baba, and Kanchi Paramacharya.',
+          'ఆదిశంకరాచార్యులు, రామకృష్ణ పరమహంస, వివేకానందుడు, రమణ మహర్షి, షిర్డీ సాయిబాబా, కంచి పరమాచార్య వంటి సద్గురువుల చరిత్రలు, బోధనలు.',
+        ],
+        'History': [
+          'Historical chronicles of Telugu kingdoms (Satavahanas, Kakatiyas, Vijayanagara), Indian civilization, freedom struggle, and cultural archaeology.',
+          'శాతవాహన, కాకతీయ, విజయనగర సామ్రాజ్యాలతో పాటు ఆంధ్రదేశ మరియు భారతదేశ చరిత్ర, సంస్కృతి గ్రంథాలు.',
+        ],
+        'Jnana Yoga': [
+          'Works on Advaita Vedanta, self-inquiry, non-dual wisdom, and contemplative philosophy illuminating the nature of the Self and consciousness.',
+          'అద్వైత వేదాంతం, ఆత్మవిచారణ, బ్రహ్మవిద్య మరియు తత్త్వచింతనను లోతుగా వివరించే జ్ఞానయోగ గ్రంథాలు.',
+        ],
+        'Karma Yoga': [
+          'Teachings on selfless action, duty without attachment, seva (service), and turning everyday work into spiritual practice.',
+          'నిష్కామ కర్మ, స్వధర్మ ఆచరణ, నిస్వార్థ సేవ మరియు నిత్యకర్మలను ఆధ్యాత్మిక సాధనగా మలచుకునే విధానాలను బోధించే గ్రంథాలు.',
+        ],
+        'Keerthanas (Devotional Songs)': [
+          'Classical Telugu devotional compositions and Carnatic kritis by Annamacharya, Tyagaraja, Bhadrachala Ramadasu, and other saint-composers.',
+          'అన్నమాచార్యులు, త్యాగరాజు, భద్రాచల రామదాసు మొదలైన వాగ్గేయకారుల సంకీర్తనలు మరియు భక్తి గీతాలు.',
+        ],
+        'Mahabharata': [
+          'Editions, abridgments, and literary studies of Vyasa’s epic and the celebrated Telugu Andhra Mahabharatam by Nannaya, Tikkana, and Errana (Kavitrayam).',
+          'వ్యాస మహాభారతం మరియు కవిత్రయం (నన్నయ, తిక్కన, ఎర్రన) రచించిన ఆంధ్ర మహాభారత పర్వాలు, వచన రచనలు, విమర్శలు.',
+        ],
+        'Personality Development': [
+          'Practical guides to self-confidence, goal-setting, time management, youth empowerment, and positive character building.',
+          'ఆత్మవిశ్వాసం, లక్ష్యసాధన, సమయపాలన, యువత మార్గదర్శనం మరియు వ్యక్తిత్వ వికాసానికి తోడ్పడే పుస్తకాలు.',
+        ],
+        'Poetry & Classics (Kavyalu)': [
+          'Celebrated Telugu prabandhas and classical poetic masterpieces — including works by Peddana, Chemakura Venkata Kavi, Kalidasa, Jashuva, and Puttaparthi.',
+          'అల్లసాని పెద్దన, చేమకూర వేంకటకవి, కాళిదాసు, జాషువ, పుట్టపర్తి మొదలైన మహాకవుల ప్రసిద్ధ ప్రబంధాలు మరియు కావ్యాలు.',
+        ],
+        'Poets': [
+          'Literary biographies, critical appraisals, and anthologies celebrating classical and modern Telugu poets from Nannaya and Potana to Viswanatha and Sri Sri.',
+          'నన్నయ, తిక్కన, పోతన, వేమన నుండి విశ్వనాథ, శ్రీశ్రీ వరకు ప్రాచీన-ఆధునిక తెలుగు కవుల జీవితాలు, సాహిత్య విమర్శలు.',
+        ],
+        'Puranas': [
+          'Telugu renderings of the eighteen Mahapuranas and Upapuranas — rich compendiums of cosmology, sacred myths, temple lore, and ethics.',
+          'అష్టాదశ మహాపురాణాలు మరియు ఉపపురాణాల తెలుగు అనువాదాలు; సృష్టివిజ్ఞానం, పౌరాణిక గాథలు, ధర్మసూక్ష్మాల సంకలనాలు.',
+        ],
+        'Quotes & Aphorisms': [
+          'Treasuries of timeless wisdom, Sanskrit subhashitas, Telugu proverbs (sametalu), and inspiring maxims from sages and thinkers.',
+          'సంస్కృత సుభాషితాలు, తెలుగు సామెతలు, మహనీయుల అమృతవాక్కులు మరియు జీవనసూక్తుల సంకలనాలు.',
+        ],
+        'Raja Yoga': [
+          'Patanjali’s Yoga Sutras, pranayama, meditation manuals, and practical guides to mental stillness, concentration, and inner discipline.',
+          'పతంజలి యోగసూత్రాలు, ప్రాణాయామం, ధ్యానపద్ధతులు మరియు మనోనిగ్రహ సాధనలను వివరించే రాజయోగ గ్రంథాలు.',
+        ],
+        'Ramayana': [
+          'Valmiki Ramayana translations, Molla and Viswanatha traditions, Sundarakanda editions, and character studies of Sri Rama’s epic.',
+          'వాల్మీకి రామాయణ అనువాదాలు, సుందరకాండ, మొల్ల రామాయణం మరియు శ్రీరామాయణ తత్త్వ విశ్లేషణ గ్రంథాలు.',
+        ],
+        'Science & Knowledge': [
+          'Popular science, astronomy, mathematics, general knowledge, and curious-mind primers written in clear, accessible Telugu.',
+          'విజ్ఞానశాస్త్రం, ఖగోళం, గణితం, ప్రకృతి రహస్యాలు మరియు సాధారణ పరిజ్ఞానాన్ని సరళ తెలుగులో అందించే పుస్తకాలు.',
+        ],
+        'Shatakalu (Century Verses)': [
+          'Traditional Telugu “century” verse collections (~100 poems each) distilling ethics, devotion, and wit — including Vemana, Sumati, and Dasarathi Shatakams.',
+          'వేమన, సుమతి, దాశరథి, కాళహస్తీశ్వర మొదలైన శతక కవుల నూరు పద్యాల నీతి, భక్తి మరియు లోకజ్ఞాన శతక సంపుటాలు.',
+        ],
+        'Social Awareness': [
+          'Illustrated civic-awareness booklets on road safety, environment, health, youth well-being, family harmony, and community values.',
+          'రహదారి భద్రత, పర్యావరణ పరిరక్షణ, ఆరోగ్యం, కుటుంబ విలువలు మరియు సామాజిక బాధ్యతపై అవగాహన పుస్తకాలు.',
+        ],
+        'Songs & Lyrics': [
+          'Patriotic songs, folk ballads (janapada geyalu), lyrical poetry, and musical compositions from across Telugu culture.',
+          'దేశభక్తి గేయాలు, జానపద గీతాలు, లలిత సంగీత రచనలు మరియు తెలుగు గేయసాహిత్య సంకలనాలు.',
+        ],
+        'Stories': [
+          'Classic Telugu short-story collections, folklore, Vikramarka & Tenali Rama tales, humorous sketches, and moral narratives.',
+          'తెలుగు కథా సంపుటాలు, జానపద కథలు, తెనాలి రామకృష్ణ, విక్రమార్క కథలు మరియు హాస్య-నీతి కథలు.',
+        ],
+        'Upanishads': [
+          'Telugu translations and commentaries on the principal Upanishads (Isha, Kena, Katha, Mundaka, Mandukya, Taittiriya, Chandogya, Brihadaranyaka) — the philosophical heart of Vedanta.',
+          'ఈశ, కేన, కఠ, ముండక, మాండూక్య, తైత్తిరీయ, ఛాందోగ్య, బృహదారణ్యక వంటి ప్రధాన ఉపనిషత్తుల తెలుగు వ్యాఖ్యానాలు.',
+        ],
+        'Upavedangas': [
+          'The six classical Indian philosophical schools (Darshanas) — featuring the Brahma Sutras (Vedanta), Sri Bhashyam, Nyaya, Vaisheshika, Samkhya, and Mimamsa.',
+          'బ్రహ్మసూత్రాలు (వేదాంతం), శ్రీభాష్యం, న్యాయ, వైశేషిక, సాంఖ్య, మీమాంస వంటి షడ్దర్శనాల తెలుగు ప్రామాణిక గ్రంథాలు.',
+        ],
+        'Upavedas': [
+          'Applied classical sciences and arts — spanning Ayurveda (traditional medicine), Arthashastra (economics & statecraft), music, dance, and household traditions.',
+          'ఆయుర్వేదం (వైద్యం), అర్థశాస్త్రం, సంగీత-నాట్య శాస్త్రాలు మరియు గృహస్థ-జీవన విజ్ఞానాన్ని వివరించే ఉపవేద గ్రంథాలు.',
+        ],
+        'Vedangas': [
+          'Auxiliary disciplines of Vedic and linguistic study — covering phonetics, Telugu & Sanskrit grammar, etymology, prosody, Jyotisha (astronomy/astrology), and Vastu.',
+          'శిక్ష, వ్యాకరణం, ఛందస్సు, నిరుక్తం, జ్యోతిషం, వాస్తు మరియు తెలుగు-సంస్కృత భాషాశాస్త్ర గ్రంథాలు.',
+        ],
+        'Vedas': [
+          'Telugu translations, mantras, suktas (Purusha, Sri, Rudram), and scholarly introductions to the Rig, Yajur, Sama, and Atharva Vedas.',
+          'ఋగ్, యజుర్, సామ, అధర్వణ వేద మంత్రాలు, పురుష-శ్రీ-రుద్ర సూక్తాలు మరియు వేదవిజ్ఞాన పరిచయ గ్రంథాలు.',
+        ],
+        'Women': [
+          'Biographies of remarkable Indian women, classical heroines, and essays celebrating women’s education, leadership, health, and cultural contributions.',
+          'భారతీయ ఆదర్శ మహిళల జీవిత చరిత్రలు, స్త్రీ విద్య, ఆరోగ్యం, సాధికారత మరియు సమాజంలో మహిళల పాత్రపై రచనలు.',
+        ],
+      };
+
       let toastTimer = null;
       function showToast(msg) {
         el.toast.textContent = msg;
@@ -2341,7 +2582,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             }
           }
           if (state.query.trim()) u.searchParams.set('q', state.query.trim());
-          if (state.sort !== 'no-asc') u.searchParams.set('sort', state.sort);
+          if (state.sort !== 'featured') u.searchParams.set('sort', state.sort);
           if (state.activeBook && el.previewDialog.open) {
             u.searchParams.set('book', String(state.activeBook.no));
           }
@@ -2587,11 +2828,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const sorted = list.slice();
         const sortLocale = state.lang === 'te' ? 'te' : 'en';
         switch (state.sort) {
-          case 'no-asc':
-            sorted.sort((a, b) => a.no - b.no);
-            break;
-          case 'no-desc':
-            sorted.sort((a, b) => b.no - a.no);
+          case 'featured':
+            sorted.sort((a, b) => (FEATURED_RANK.get(a.no) ?? 99999) - (FEATURED_RANK.get(b.no) ?? 99999));
             break;
           case 'title-asc':
             sorted.sort((a, b) => {
@@ -2600,12 +2838,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               return ta.localeCompare(tb, sortLocale) || a.no - b.no;
             });
             break;
-          case 'year-asc':
+          case 'author-asc':
             sorted.sort((a, b) => {
-              if (a.yearNum && b.yearNum) return a.yearNum - b.yearNum || a.no - b.no;
-              if (a.yearNum) return -1;
-              if (b.yearNum) return 1;
-              return a.no - b.no;
+              const aa = state.lang === 'te' ? (a.authorTe || a.authorEn) : (a.authorEn || a.authorTe);
+              const ab = state.lang === 'te' ? (b.authorTe || b.authorEn) : (b.authorEn || b.authorTe);
+              if (aa && ab) return aa.localeCompare(ab, sortLocale) || a.enDisplay.localeCompare(b.enDisplay, 'en');
+              if (aa) return -1;
+              if (ab) return 1;
+              return a.enDisplay.localeCompare(b.enDisplay, 'en');
             });
             break;
           case 'year-desc':
@@ -2613,20 +2853,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               if (a.yearNum && b.yearNum) return b.yearNum - a.yearNum || a.no - b.no;
               if (a.yearNum) return -1;
               if (b.yearNum) return 1;
-              return a.no - b.no;
+              return (FEATURED_RANK.get(a.no) ?? 99999) - (FEATURED_RANK.get(b.no) ?? 99999);
             });
             break;
-          case 'pages-desc':
-            sorted.sort((a, b) => b.pages - a.pages || a.no - b.no);
-            break;
-          case 'pages-asc':
-            sorted.sort((a, b) => a.pages - b.pages || a.no - b.no);
-            break;
-          case 'size-asc':
-            sorted.sort((a, b) => a.sizeMb - b.sizeMb || a.no - b.no);
-            break;
-          case 'size-desc':
-            sorted.sort((a, b) => b.sizeMb - a.sizeMb || a.no - b.no);
+          case 'year-asc':
+            sorted.sort((a, b) => {
+              if (a.yearNum && b.yearNum) return a.yearNum - b.yearNum || a.no - b.no;
+              if (a.yearNum) return -1;
+              if (b.yearNum) return 1;
+              return (FEATURED_RANK.get(a.no) ?? 99999) - (FEATURED_RANK.get(b.no) ?? 99999);
+            });
             break;
         }
 
@@ -2704,10 +2940,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         catBtn.textContent = catShortLabel(book.catIdx);
         catBtn.title = catLabel(book.catIdx);
 
-        const numSpan = document.createElement('span');
-        numSpan.className = 'catalog-num';
-        numSpan.textContent = `#${book.no}`;
-
         const isSaved = state.bookmarks.has(book.no);
         const bmBtn = document.createElement('button');
         bmBtn.type = 'button';
@@ -2718,11 +2950,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         bmBtn.title = isSaved ? t.savedBook : t.saveBook;
         bmBtn.innerHTML = BOOKMARK_SVG;
 
-        const topRight = document.createElement('div');
-        topRight.className = 'card-top-right';
-        topRight.append(numSpan, bmBtn);
-
-        top.append(catBtn, topRight);
+        top.append(catBtn, bmBtn);
 
         const titles = document.createElement('div');
         titles.className = 'card-titles';
@@ -2805,14 +3033,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         readBtn.setAttribute('aria-label', t.readAria(accessibleTitle));
         readBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>${t.readBtn}`;
 
-        const driveLink = document.createElement('a');
-        driveLink.className = 'btn-drive';
-        driveLink.href = driveViewUrl;
-        driveLink.target = '_blank';
-        driveLink.rel = 'noopener noreferrer';
-        driveLink.setAttribute('aria-label', t.driveAria(accessibleTitle));
-        driveLink.innerHTML = `${t.driveBtn} <span aria-hidden="true">↗</span>`;
-
         const shareBtn = document.createElement('button');
         shareBtn.type = 'button';
         shareBtn.className = 'btn-icon btn-share-card';
@@ -2821,7 +3041,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         shareBtn.title = t.copyLinkTitle;
         shareBtn.innerHTML = SHARE_SVG;
 
-        actions.append(readBtn, driveLink, shareBtn);
+        actions.append(readBtn, shareBtn);
         footer.append(actions);
         content.append(top, titles, stats);
 
@@ -2892,17 +3112,85 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             })
             .forEach((idx) => {
               const c = CATEGORIES[idx];
+              const [catStart, , catIconKey] = CATEGORY_COVER_THEMES[c.en] || ['#a63a17', '#6e200b', 'book'];
               const subBtn = document.createElement('button');
               subBtn.type = 'button';
               subBtn.className = 'chip';
               subBtn.dataset.cat = String(idx);
-              subBtn.textContent = state.lang === 'te' ? `${c.te} (${c.count})` : `${c.en} (${c.count})`;
+              subBtn.style.setProperty('--cat-color', catStart);
               subBtn.setAttribute('aria-pressed', String(state.category === String(idx)));
+              const iconSpan = document.createElement('span');
+              iconSpan.className = 'sub-chip-icon';
+              iconSpan.setAttribute('aria-hidden', 'true');
+              iconSpan.innerHTML = COVER_ICONS[catIconKey] || COVER_ICONS.book;
+              const labelSpan = document.createElement('span');
+              labelSpan.textContent = state.lang === 'te' ? `${c.te} (${c.count})` : `${c.en} (${c.count})`;
+              subBtn.append(iconSpan, labelSpan);
               el.subChips.appendChild(subBtn);
             });
           el.subChips.hidden = false;
         } else {
           el.subChips.hidden = true;
+        }
+
+        // Render 1-sentence bilingual orientation note when a specific sub-category is selected
+        if (
+          showCollections &&
+          state.category !== 'all' &&
+          !state.category.startsWith('group:')
+        ) {
+          const c = CATEGORIES[Number(state.category)];
+          const blurb = c ? CATEGORY_BLURBS[c.en] : null;
+          if (c && blurb) {
+            const [catStart, , catIconKey] = CATEGORY_COVER_THEMES[c.en] || ['#a63a17', '#6e200b', 'book'];
+            el.categoryNote.style.setProperty('--cat-color', catStart);
+            el.categoryNote.innerHTML = '';
+
+            const iconBox = document.createElement('span');
+            iconBox.className = 'category-note-icon';
+            iconBox.setAttribute('aria-hidden', 'true');
+            iconBox.innerHTML = COVER_ICONS[catIconKey] || COVER_ICONS.book;
+
+            const body = document.createElement('div');
+            body.className = 'category-note-body';
+
+            const titleEl = document.createElement('p');
+            titleEl.className = 'category-note-title';
+            if (state.lang === 'te') {
+              const sTe = document.createElement('span');
+              sTe.lang = 'te';
+              sTe.textContent = c.te;
+              const sEn = document.createElement('span');
+              sEn.lang = 'en';
+              sEn.style.color = 'var(--text-soft)';
+              sEn.style.fontWeight = '500';
+              sEn.textContent = ` · ${c.en}`;
+              titleEl.append(sTe, sEn);
+            } else {
+              const sEn = document.createElement('span');
+              sEn.lang = 'en';
+              sEn.textContent = c.en;
+              const sTe = document.createElement('span');
+              sTe.lang = 'te';
+              sTe.style.color = 'var(--text-soft)';
+              sTe.style.fontWeight = '500';
+              sTe.textContent = ` · ${c.te}`;
+              titleEl.append(sEn, sTe);
+            }
+
+            const textEl = document.createElement('p');
+            textEl.className = 'category-note-text';
+            textEl.lang = state.lang;
+            textEl.textContent = state.lang === 'te' ? blurb[1] : blurb[0];
+
+            body.append(titleEl, textEl);
+            el.categoryNote.append(iconBox, body);
+            el.categoryNote.hidden = false;
+          } else {
+            el.categoryNote.hidden = true;
+          }
+        } else {
+          el.categoryNote.hidden = true;
         }
 
         el.booksGrid.innerHTML = '';
@@ -2946,7 +3234,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         const authorText = state.lang === 'te' ? (book.authorTe || book.authorEn) : (book.authorEn || book.authorTe);
         const metaParts = [
-          `#${book.no}`,
           catShortLabel(book.catIdx),
           ...(authorText ? [book.year ? `${authorText} (${book.year})` : authorText] : book.year ? [book.year] : []),
           ...(book.publisherEn ? [book.publisherEn] : []),
@@ -2984,13 +3271,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function toggleBookmark(bookNo) {
         const t = STRINGS[state.lang];
+        const book = BOOK_BY_NO.get(bookNo);
+        const label = book ? (state.lang === 'te' ? book.te : book.enDisplay) : '';
         const adding = !state.bookmarks.has(bookNo);
         if (adding) {
           state.bookmarks.add(bookNo);
-          showToast(t.toastSaved(bookNo));
+          showToast(t.toastSaved(label));
         } else {
           state.bookmarks.delete(bookNo);
-          showToast(t.toastRemoved(bookNo));
+          showToast(t.toastRemoved(label));
         }
         persistBookmarks();
 
@@ -3017,9 +3306,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       async function handleCopyBookLink(bookNo, triggerBtn, isModalBtn = false) {
         const t = STRINGS[state.lang];
+        const book = BOOK_BY_NO.get(bookNo);
+        const label = book ? (state.lang === 'te' ? book.te : book.enDisplay) : '';
         const url = buildBookShareUrl(bookNo);
         await copyTextToClipboard(url);
-        showToast(t.toastCopied(bookNo));
+        showToast(t.toastCopied(label));
         if (triggerBtn) {
           triggerBtn.classList.add('copied');
           triggerBtn.innerHTML = isModalBtn ? `${CHECK_SVG}<span>${t.copiedShort}</span>` : CHECK_SVG;
@@ -3176,14 +3467,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           state.savedOnly ||
           state.query.trim() !== '' ||
           state.category !== 'all' ||
-          state.sort !== 'no-asc';
+          state.sort !== 'featured';
         state.query = '';
         state.category = 'all';
         state.savedOnly = false;
-        state.sort = 'no-asc';
+        state.sort = 'featured';
         el.searchInput.value = '';
         el.categorySelect.value = 'all';
-        el.sortSelect.value = 'no-asc';
+        el.sortSelect.value = 'featured';
         applyFilterAndSort(true, hadChanges ? 'push' : 'replace');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
@@ -3206,7 +3497,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           state.lang = next;
           try { localStorage.setItem(STORAGE_LANG_KEY, next); } catch (_) {}
           populateControls();
-          if (state.sort === 'title-asc') {
+          if (state.sort === 'title-asc' || state.sort === 'author-asc') {
             applyFilterAndSort(false, 'replace');
           } else {
             renderBooks();
@@ -3374,7 +3665,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           state.sort =
             sortParam && Object.prototype.hasOwnProperty.call(STRINGS.en.sortOptions, sortParam)
               ? sortParam
-              : 'no-asc';
+              : 'featured';
 
           populateControls();
           applyFilterAndSort(true, 'none');

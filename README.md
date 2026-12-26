@@ -8,10 +8,10 @@ A fast, self-contained, bilingual (**English / తెలుగు**) web catalog
 
 - **Bilingual UI toggle** (`English` / `తెలుగు`) rendered with `Noto Sans Telugu`, plus an in-page **Text Size toggle** (`A` / `A+` / `A++`) and OS text-scale / WCAG AA+ accessibility support
 - **Instant search** across Telugu titles, spaced English titles, grounded authors (clickable to filter by author), publishers, descriptions, years, categories, and catalog numbers
-- **6 illustrated library collections with 1-click sub-category drilldown**, grouped alphabetical dropdown, and sorting by catalog `#`, title (`A–Z` / `అ–హ`), publication year, page count, or file size (MB)
+- **6 illustrated library collections with color-coded sub-category icons & 1-sentence bilingual guides**, grouped alphabetical dropdown, and reader-focused sorting (`Featured`, `Title A–Z / అ–హ`, `Author A–Z / అ–హ`, `Year Newest / Oldest`)
 - **Grounded bibliographic metadata & bilingual descriptions** for all 3,438 books across all 34 categories (verified directly from PDF front matter), with expandable card blurbs and publisher details in the reader modal
-- **Hybrid book covers:** 154 visually-verified illustrated book covers alongside 34 category-themed 5:7 hardcover miniatures
-- **In-browser PDF preview modal** (`drive.google.com/file/d/<FILE_ID>/preview`) plus direct Google Drive links
+- **Hybrid book covers:** 153 visually-verified illustrated book covers alongside 34 category-themed 5:7 hardcover miniatures
+- **In-browser PDF preview modal** (`drive.google.com/file/d/<FILE_ID>/preview`) with an **Open in Drive ↗** option inside the reader
 - **Browser Back/Forward history navigation**, clickable Home brand link, direct-share URLs (`?book=322`, `?cat=epics`, `?cat=ramayana&lang=te`, `?q=...`), and one-click **Copy Link**
 - **Saved Reading List** persisted locally in `localStorage`
 
@@ -23,7 +23,7 @@ A fast, self-contained, bilingual (**English / తెలుగు**) web catalog
 - `telugu_books_catalog.json` — Deduplicated catalog data parsed from the source PDF (3,446 entries; 8 confirmed 404 Drive links are excluded at HTML build time, leaving 3,438 verified readable books).
 - `book_descriptions.json` — Grounded authors, publication years, and bilingual descriptions verified directly from PDF front matter (`CC BY 4.0`).
 - `collections/` — 6 bespoke vintage Indian bookplate illustrations for the top-level library collections.
-- `real_covers.json` & `covers/` — 154 visually-verified real illustrated book cover thumbnails.
+- `real_covers.json` & `covers/` — 153 visually-verified real illustrated book cover thumbnails.
 - `og-card.png` — 1200×630 bilingual Open Graph social preview card for link sharing.
 - `index.html` — Ready-to-host static site for GitHub Pages.
 - `LICENSE` & `DATA_LICENSE.md` — Dual licensing details (MIT for code, CC BY 4.0 for curated descriptions/metadata).
