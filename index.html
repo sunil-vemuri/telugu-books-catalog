@@ -412,7 +412,7 @@
       box-shadow: 0 0 0 3px rgba(166, 58, 23, 0.14);
     }
 
-    /* Quick category chips & Sub-category drilldown row */
+    /* Quick filter pills (All Books & Reading List only) */
     .quick-chips {
       display: flex;
       gap: 7px;
@@ -421,13 +421,181 @@
       scrollbar-width: thin;
     }
 
+    /* Visual 6-Card Collection Showcase */
+    .collections-showcase {
+      margin-bottom: 20px;
+    }
+
+    .collections-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .collections-heading {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: calc(1.12rem * var(--text-scale));
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .collections-sub {
+      margin: 0;
+      font-size: calc(0.84rem * var(--text-scale));
+      color: var(--text-soft);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .collection-card {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px 12px 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .collection-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-border);
+      background: var(--surface);
+    }
+
+    .collection-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 2px rgba(166, 58, 23, 0.2), var(--shadow-md);
+    }
+
+    .collection-card[aria-pressed="true"] .collection-art-wrap {
+      border-color: var(--accent-border);
+    }
+
+    .collection-card[aria-pressed="true"] .collection-title {
+      color: var(--accent);
+    }
+
+    .collection-art-wrap {
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #faf6f0;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .collection-art {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.22s ease;
+    }
+
+    .collection-card:hover .collection-art {
+      transform: scale(1.05);
+    }
+
+    .collection-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .collection-title {
+      font-family: var(--font-display);
+      font-size: calc(1.0rem * var(--text-scale));
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+      transition: color 0.14s ease;
+    }
+
+    .collection-card:hover .collection-title {
+      color: var(--accent);
+    }
+
+    .collection-topics {
+      font-family: var(--font-telugu);
+      font-size: calc(0.8rem * var(--text-scale));
+      line-height: 1.42;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .collection-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      font-size: calc(0.78rem * var(--text-scale));
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collection-count-arrow {
+      color: var(--accent);
+      transition: transform 0.15s ease;
+    }
+
+    .collection-card:hover .collection-count-arrow {
+      transform: translateX(3px);
+    }
+
+    @media (max-width: 980px) {
+      .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .collections-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .collection-art-wrap {
+        width: 78px;
+        height: 78px;
+      }
+    }
+
     .sub-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      padding: 8px 0 2px;
-      margin-top: 6px;
-      border-top: 1px dashed var(--border);
+      align-items: center;
+      gap: 7px;
+      padding: 11px 14px;
+      margin-top: 12px;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
     }
 
     .chip {
@@ -447,10 +615,16 @@
     }
 
     .sub-chips .chip {
-      font-size: calc(0.8rem * var(--text-scale));
-      min-block-size: 32px;
-      padding: 4px 12px;
-      background: var(--bg-subtle);
+      font-size: calc(0.83rem * var(--text-scale));
+      min-block-size: 34px;
+      padding: 5px 13px;
+      background: var(--bg);
+    }
+
+    .sub-chips .chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     .chip:hover {
@@ -1391,7 +1565,10 @@
         transition-duration: 0.01ms !important;
       }
       .book-card:hover,
-      .book-card:hover .book-cover {
+      .book-card:hover .book-cover,
+      .collection-card:hover,
+      .collection-card:hover .collection-art,
+      .collection-card:hover .collection-count-arrow {
         transform: none;
       }
     }
@@ -1399,6 +1576,7 @@
     /* High Contrast / Forced Colors Mode support */
     @media (forced-colors: active) {
       .chip[aria-pressed="true"],
+      .collection-card[aria-pressed="true"],
       .lang-btn[aria-pressed="true"],
       .size-btn[aria-pressed="true"],
       .btn-bookmark[aria-pressed="true"] {
@@ -1407,6 +1585,8 @@
       }
       .book-card,
       .book-cover,
+      .collection-card,
+      .collection-art-wrap,
       .intro-card,
       .search-input,
       .control-select {
@@ -1485,13 +1665,21 @@
         </div>
       </div>
 
-      <div id="quickChips" class="quick-chips" role="group" aria-label="Topic clusters"></div>
-      <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
+      <div id="quickChips" class="quick-chips" role="group" aria-label="Quick views"></div>
     </div>
   </search>
 
   <main>
     <div class="container">
+      <div id="collectionsSection" class="collections-showcase">
+        <div class="collections-header">
+          <h2 id="collectionsHeading" class="collections-heading">Browse by Collection</h2>
+          <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
+        </div>
+        <div id="collectionsGrid" class="collections-grid"></div>
+        <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
+      </div>
+
       <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
       <div class="results-meta">
         <div id="resultsCount" class="results-count" aria-live="polite"></div>
@@ -1635,6 +1823,9 @@
             'Search by Telugu or English title, author, or topic, and click <strong>Read Now</strong> to read any book directly in your browser without downloading. Book links are curated and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org) in their <em>3500 Free Telugu Books (V5.0)</em> catalog — no PDFs are hosted on this site.',
           skipToBooks: 'Skip to books',
           homeLinkAria: 'Free Telugu Books Catalog — Home (reset all filters)',
+          collectionsHeading: 'Browse by Collection',
+          collectionsSub: (cats) => `6 curated shelves across ${cats} categories`,
+          collectionCount: (n) => `${n.toLocaleString()} books`,
           booksHeading: 'Book Catalog Results',
           textSizeLabel: 'Text size',
           searchLabel: 'Search books by title, author, topic, or catalog number',
@@ -1708,6 +1899,9 @@
             'తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, <strong>చదవండి</strong> పై క్లిక్ చేసి డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లోనే చదవండి. ఈ పుస్తకాల లింకులు <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితా నుండి సేకరించబడ్డాయి — ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు.',
           skipToBooks: 'పుస్తకాల జాబితాకు వెళ్ళండి',
           homeLinkAria: 'ఉచిత తెలుగు పుస్తకాల జాబితా — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
+          collectionsHeading: 'విభాగాల వారీగా చూడండి',
+          collectionsSub: (cats) => `${cats} విభాగాలను 6 ప్రధాన విభాగాలుగా అమర్చాము`,
+          collectionCount: (n) => `${n.toLocaleString()} పుస్తకాలు`,
           booksHeading: 'పుస్తకాల జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
           searchLabel: 'పుస్తకం పేరు, రచయిత, అంశం లేదా నంబర్ వెదకండి',
@@ -1805,36 +1999,54 @@
           id: 'epics',
           en: 'Epics & Scriptures',
           te: 'ఇతిహాసాలు & పురాణాలు',
+          topicsEn: 'Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Puranas',
+          topicsTe: 'రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, పురాణాలు',
+          art: 'collections/epics.jpg',
           cats: ['Ramayana', 'Bhagavatam', 'Bhagavad Gita', 'Mahabharata', 'Puranas', 'Gitas'],
         },
         {
           id: 'yoga',
           en: 'Yoga & Spiritual Paths',
           te: 'యోగ & సాధన',
+          topicsEn: 'Jnana Yoga, Bhakti Yoga, Karma Yoga, Raja Yoga',
+          topicsTe: 'జ్ఞానయోగం, భక్తియోగం, కర్మయోగం, రాజయోగం',
+          art: 'collections/yoga.jpg',
           cats: ['Jnana Yoga', 'Bhakti Yoga', 'Karma Yoga', 'Raja Yoga'],
         },
         {
           id: 'vedas',
           en: 'Vedas & Classical Knowledge',
           te: 'వేదాలు & శాస్త్రాలు',
+          topicsEn: 'Vedas, Upanishads, Vedangas, Upavedas, Dharma',
+          topicsTe: 'వేదాలు, ఉపనిషత్తులు, వేదాంగాలు, ఉపవేదాలు, ధర్మం',
+          art: 'collections/vedas.jpg',
           cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma'],
         },
         {
           id: 'literature',
           en: 'Literature, Poetry & Music',
           te: 'సాహిత్యం, కవిత్వం & సంగీతం',
+          topicsEn: 'Poets, Stories, Keerthanas, Shatakalu, Dramas, Kavyalu',
+          topicsTe: 'కవులు, కథలు, కీర్తనలు, శతకాలు, నాటకాలు, కావ్యాలు',
+          art: 'collections/literature.jpg',
           cats: ['Poets', 'Stories', 'Keerthanas (Devotional Songs)', 'Shatakalu (Century Verses)', 'Songs & Lyrics', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
         },
         {
           id: 'saints',
           en: 'Saints, Deities & Biographies',
           te: 'గురువులు, దేవతలు & జీవిత చరిత్రలు',
+          topicsEn: 'Gurus, Biographies, Deities, Devotees',
+          topicsTe: 'గురువులు, జీవిత చరిత్రలు, దేవతలు, భక్తులు',
+          art: 'collections/saints.jpg',
           cats: ['Gurus', 'Biographies', 'Deities', 'Devotees'],
         },
         {
           id: 'society',
           en: 'Society, History & Learning',
           te: 'సమాజం, చరిత్ర & విజ్ఞానం',
+          topicsEn: 'History, Science, Women, Children, Personality & Awareness',
+          topicsTe: 'చరిత్ర, విజ్ఞానం, మహిళలు, పిల్లలు, వ్యక్తిత్వ వికాసం',
+          art: 'collections/society.jpg',
           cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Children'],
         },
       ];
@@ -1909,6 +2121,10 @@
       const el = {
         skipLink: document.getElementById('skipLink'),
         brandHomeLink: document.getElementById('brandHomeLink'),
+        collectionsSection: document.getElementById('collectionsSection'),
+        collectionsHeading: document.getElementById('collectionsHeading'),
+        collectionsSub: document.getElementById('collectionsSub'),
+        collectionsGrid: document.getElementById('collectionsGrid'),
         booksHeading: document.getElementById('booksHeading'),
         textSizeGroup: document.getElementById('textSizeGroup'),
         siteTitle: document.getElementById('siteTitle'),
@@ -2120,6 +2336,8 @@
         el.skipLink.textContent = t.skipToBooks;
         el.brandHomeLink.setAttribute('aria-label', t.homeLinkAria);
         el.brandHomeLink.title = t.homeLinkAria;
+        el.collectionsHeading.textContent = t.collectionsHeading;
+        el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length);
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
         el.searchLabel.textContent = t.searchLabel;
@@ -2202,7 +2420,7 @@
         });
         el.sortSelect.value = prevSort;
 
-        // Thematic cluster chips (All + Reading List + 6 clusters)
+        // Quick view chips (All Books + Reading List only — the 6 collections live in the visual grid below)
         el.quickChips.innerHTML = '';
         const allChip = document.createElement('button');
         allChip.type = 'button';
@@ -2221,15 +2439,45 @@
         savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         el.quickChips.appendChild(savedChip);
 
+        // Visual 6-card Collection Showcase
+        el.collectionsGrid.innerHTML = '';
         CATEGORY_GROUPS.forEach((g) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'chip';
-          chip.dataset.cat = `group:${g.id}`;
-          chip.dataset.groupId = g.id;
-          chip.textContent = state.lang === 'te' ? `${g.te} (${g.count})` : `${g.en} (${g.count})`;
-          chip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === `group:${g.id}`));
-          el.quickChips.appendChild(chip);
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'collection-card';
+          card.dataset.cat = `group:${g.id}`;
+          card.dataset.groupId = g.id;
+          card.setAttribute('aria-pressed', 'false');
+
+          const artWrap = document.createElement('span');
+          artWrap.className = 'collection-art-wrap';
+          const img = document.createElement('img');
+          img.className = 'collection-art';
+          img.src = g.art;
+          img.alt = '';
+          img.width = 92;
+          img.height = 92;
+          img.decoding = 'async';
+          artWrap.append(img);
+
+          const info = document.createElement('span');
+          info.className = 'collection-info';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'collection-title';
+          titleSpan.textContent = state.lang === 'te' ? g.te : g.en;
+
+          const topicsSpan = document.createElement('span');
+          topicsSpan.className = 'collection-topics';
+          topicsSpan.textContent = state.lang === 'te' ? g.topicsTe : g.topicsEn;
+
+          const countSpan = document.createElement('span');
+          countSpan.className = 'collection-count';
+          countSpan.innerHTML = `<span>${t.collectionCount(g.count)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
+
+          info.append(titleSpan, topicsSpan, countSpan);
+          card.append(artWrap, info);
+          el.collectionsGrid.appendChild(card);
         });
 
         // Update open modal header if a book is currently open
@@ -2523,6 +2771,10 @@
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
 
+        // Keep the 6 illustrated Collection Cards steadily in place during browsing (hide only during search or Reading List)
+        const showCollections = !state.savedOnly && state.query.trim() === '';
+        el.collectionsSection.hidden = !showCollections;
+
         // Sync chip pressed state & saved badge count
         const savedChip = document.getElementById('savedChip');
         if (savedChip) {
@@ -2540,13 +2792,12 @@
         el.quickChips.querySelectorAll('.chip[data-cat]').forEach((chip) => {
           const isExact = !state.savedOnly && chip.dataset.cat === state.category;
           chip.setAttribute('aria-pressed', String(isExact));
-          chip.classList.toggle(
-            'chip-parent-active',
-            !isExact && Boolean(activeChildGroupId && chip.dataset.groupId === activeChildGroupId)
-          );
+        });
+        el.collectionsGrid.querySelectorAll('.collection-card[data-group-id]').forEach((card) => {
+          card.setAttribute('aria-pressed', String(Boolean(activeGroupId && card.dataset.groupId === activeGroupId)));
         });
 
-        // Render 1-click sub-category drilldown chips when a thematic cluster is active
+        // Render 1-click sub-category pills directly BELOW the 6 illustrated Collection Cards
         el.subChips.innerHTML = '';
         if (activeGroupId && GROUP_BY_ID.has(activeGroupId)) {
           const g = GROUP_BY_ID.get(activeGroupId);
@@ -2929,6 +3180,18 @@
       el.searchInput.addEventListener('input', () => {
         if (isComposing) return;
         handleSearchChange(false);
+      });
+
+      // Visual 6-card Collection Showcase clicks (in-place toggle, no jarring scroll jump)
+      el.collectionsGrid.addEventListener('click', (e) => {
+        const card = e.target.closest('.collection-card[data-cat]');
+        if (!card) return;
+        const targetCat = card.dataset.cat;
+        const alreadyActive = !state.savedOnly && state.category === targetCat;
+        state.savedOnly = false;
+        state.category = alreadyActive ? 'all' : targetCat;
+        el.categorySelect.value = state.category;
+        applyFilterAndSort(true, 'push');
       });
 
       // Sub-category drilldown chips
