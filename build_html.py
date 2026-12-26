@@ -468,15 +468,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* Book Grid */
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
     }
 
     .book-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px 18px;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -495,7 +495,116 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* Defer rendering only for cards strictly below the initial viewport */
     .book-card.deferred-card {
       content-visibility: auto;
-      contain-intrinsic-size: auto none auto 176px;
+      contain-intrinsic-size: auto none auto 206px;
+    }
+
+    .card-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Miniature Category-Themed Book Cover (authentic 5:7 hardcover ratio) */
+    .book-cover {
+      position: relative;
+      appearance: none;
+      border: 0;
+      width: 86px;
+      height: 120px;
+      flex-shrink: 0;
+      border-radius: 3px 7px 7px 3px;
+      background: linear-gradient(155deg, var(--cover-start, #9e3218) 0%, var(--cover-end, #6e1e0d) 100%);
+      color: #fdf6ea;
+      padding: 10px 8px 9px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow:
+        inset 6px 0 0 rgba(0, 0, 0, 0.24),
+        inset 7px 0 0 rgba(255, 236, 199, 0.22),
+        2px 4px 10px rgba(31, 25, 21, 0.2),
+        inset 0 0 0 1px rgba(255, 240, 212, 0.16);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      inset: 5px 5px 5px 11px;
+      border: 1px solid rgba(255, 238, 204, 0.28);
+      border-radius: 2px 5px 5px 2px;
+      pointer-events: none;
+    }
+
+    .book-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 18%, rgba(255, 244, 214, 0.16), transparent 60%);
+      pointer-events: none;
+    }
+
+    .book-card:hover .book-cover {
+      transform: translateY(-2px) rotate(-0.6deg);
+      box-shadow:
+        inset 7px 0 0 rgba(0, 0, 0, 0.24),
+        inset 8px 0 0 rgba(255, 236, 199, 0.26),
+        4px 7px 16px rgba(31, 25, 21, 0.24),
+        inset 0 0 0 1px rgba(255, 240, 212, 0.24);
+    }
+
+    .cover-icon {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255, 243, 218, 0.14);
+      border: 1px solid rgba(255, 243, 218, 0.28);
+      display: grid;
+      place-items: center;
+      color: #fde8be;
+      flex-shrink: 0;
+    }
+
+    .cover-title {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.38;
+      color: #fff9ee;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    .cover-rule {
+      position: relative;
+      z-index: 1;
+      width: 28px;
+      height: 1.5px;
+      border-radius: 2px;
+      background: rgba(253, 232, 190, 0.55);
+      flex-shrink: 0;
+    }
+
+    .card-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .card-top {
@@ -1022,6 +1131,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .books-grid {
         grid-template-columns: 1fr;
       }
+      .book-cover {
+        width: 76px;
+        height: 108px;
+      }
       dialog.preview-modal {
         width: 100vw;
         height: 100dvh;
@@ -1399,6 +1512,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
       const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
+      const COVER_ICONS = {
+        lotus: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.5 3.5-3.5 7-3.5 10.5 0 2.5 1.5 4.5 3.5 5.5 2-1 3.5-3 3.5-5.5C15.5 10 14.5 6.5 12 3z"/><path d="M8.5 14C5.5 13 3.5 10.5 3 8c3.2.4 5.5 1.8 6.5 4"/><path d="M15.5 14c3-1 5-3.5 5.5-6-3.2.4-5.5 1.8-6.5 4"/><path d="M5 19h14"/></svg>',
+        flame: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.5 3 4 5.2 4 8a4 4 0 1 1-8 0c0-2.8 1.5-5 4-8z"/><path d="M5 18c2 2 12 2 14 0"/></svg>',
+        sun: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+        scroll: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>',
+        quill: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 3.8a6.5 6.5 0 0 0-9.2 0L4 10.8V20h9.2l7-7a6.5 6.5 0 0 0 0-9.2z"/><line x1="16" y1="8" x2="4" y2="20"/></svg>',
+        book: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>',
+        music: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        leaf: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 3c0 9-4 17-9 17z"/><path d="M4 20l8-8"/></svg>',
+        star: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',
+        wheel: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M12 14.5V21M3 12h6.5M14.5 12H21M5.6 5.6l4.6 4.6M13.8 13.8l4.6 4.6M18.4 5.6l-4.6 4.6M10.2 13.8l-4.6 4.6"/></svg>',
+        pillar: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 7h14M6 7v14M10 7v14M14 7v14M18 7v14M12 3l9 4H3l9-4z"/></svg>',
+        globe: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+        compass: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
+      };
+
+      const CATEGORY_COVER_THEMES = {
+        'Jnana Yoga': ['#1f3a60', '#12233d', 'lotus'],
+        'Bhakti Yoga': ['#a63718', '#6e200b', 'flame'],
+        'Gurus': ['#9c5514', '#633207', 'sun'],
+        'Upavedas': ['#1e5e49', '#10382b', 'leaf'],
+        'Dharma': ['#802238', '#4f1221', 'wheel'],
+        'Vedangas': ['#7d4b18', '#4a2a0a', 'scroll'],
+        'Poets': ['#5e2961', '#38153b', 'quill'],
+        'Ramayana': ['#b53d1d', '#75210c', 'sun'],
+        'Stories': ['#1b6066', '#0e393d', 'book'],
+        'Keerthanas (Devotional Songs)': ['#8c244c', '#57132d', 'music'],
+        'Biographies': ['#5c3c28', '#362114', 'star'],
+        'Vedas': ['#915c10', '#593606', 'scroll'],
+        'Social Awareness': ['#2d4f70', '#193047', 'globe'],
+        'Bhagavatam': ['#165070', '#0c3045', 'lotus'],
+        'Deities': ['#a11f2e', '#63101a', 'flame'],
+        'Science & Knowledge': ['#1d515e', '#0f3038', 'compass'],
+        'Bhagavad Gita': ['#a85212', '#6b3107', 'wheel'],
+        'Women': ['#8a2e49', '#57192b', 'lotus'],
+        'Mahabharata': ['#7d1c1c', '#4a0d0d', 'wheel'],
+        'Shatakalu (Century Verses)': ['#4a2e70', '#2b1845', 'quill'],
+        'History': ['#6b4826', '#402913', 'pillar'],
+        'Songs & Lyrics': ['#21557d', '#12334d', 'music'],
+        'Upanishads': ['#283361', '#161c3b', 'flame'],
+        'Quotes & Aphorisms': ['#3e5c33', '#23361b', 'star'],
+        'Puranas': ['#8c3f1b', '#57240c', 'scroll'],
+        'Dramas & Plays': ['#73203f', '#451024', 'pillar'],
+        'Devotees': ['#9c3f24', '#632312', 'flame'],
+        'Upavedangas': ['#2e593f', '#193625', 'leaf'],
+        'Karma Yoga': ['#914319', '#59260b', 'wheel'],
+        'Raja Yoga': ['#1c4170', '#0f2645', 'lotus'],
+        'Personality Development': ['#1f5e54', '#103832', 'compass'],
+        'Children': ['#b56512', '#753e08', 'star'],
+        'Poetry & Classics (Kavyalu)': ['#692551', '#3d132f', 'quill'],
+        'Gitas': ['#945615', '#5c3309', 'sun'],
+      };
+
       let toastTimer = null;
       function showToast(msg) {
         el.toast.textContent = msg;
@@ -1614,6 +1780,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const secondaryTitle = book.en;
         const driveViewUrl = `https://drive.google.com/file/d/${book.driveId}/view`;
 
+        // Miniature category-themed book cover (click opens preview)
+        const catObj = CATEGORIES[book.catIdx];
+        const [cStart, cEnd, iconKey] = CATEGORY_COVER_THEMES[catObj.en] || ['#9e3218', '#6e1e0d', 'book'];
+        const coverBtn = document.createElement('button');
+        coverBtn.type = 'button';
+        coverBtn.className = 'book-cover';
+        coverBtn.dataset.previewNo = String(book.no);
+        coverBtn.style.setProperty('--cover-start', cStart);
+        coverBtn.style.setProperty('--cover-end', cEnd);
+        coverBtn.setAttribute('aria-label', `${t.readBtn}: ${book.te}`);
+        coverBtn.title = `${t.readBtn}: ${book.te}`;
+
+        const coverIcon = document.createElement('span');
+        coverIcon.className = 'cover-icon';
+        coverIcon.innerHTML = COVER_ICONS[iconKey] || COVER_ICONS.book;
+
+        const coverTitle = document.createElement('span');
+        coverTitle.className = 'cover-title';
+        coverTitle.textContent = book.te;
+
+        const coverRule = document.createElement('span');
+        coverRule.className = 'cover-rule';
+        coverRule.setAttribute('aria-hidden', 'true');
+
+        coverBtn.append(coverIcon, coverTitle, coverRule);
+
+        const content = document.createElement('div');
+        content.className = 'card-content';
+
         const top = document.createElement('div');
         top.className = 'card-top';
 
@@ -1691,8 +1886,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         shareBtn.innerHTML = SHARE_SVG;
 
         actions.append(readBtn, driveLink, shareBtn);
-        footer.append(stats, actions);
-        card.append(top, titles, footer);
+        footer.append(actions);
+        content.append(top, titles, stats);
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+        body.append(coverBtn, content);
+
+        card.append(body, footer);
         return card;
       }
 
