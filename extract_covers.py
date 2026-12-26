@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Extract genuine illustrated/color book cover thumbnails from cached PDFs.
+"""Extract genuine illustrated/color book cover thumbnails across all cached PDFs.
 
-Uses a two-pass approach:
-1. Scans front pages (pages 1-7) across all available PDFs and computes a fast
-   perceptual 8x8 grayscale/color signature so any repeated boilerplate page
-   (Free Gurukul template, Guru Parampara, disclaimer, Vivekananda quote,
-   DLI/Archive/Mohan/Dwarkadheesh/TeluguBhakti/Geetadeeksha source screenshots)
-   is automatically filtered out.
-2. For each book, checks the first real non-boilerplate page for genuine
-   illustrated cover artwork and saves a lightweight 240px-wide JPEG thumbnail
-   in `covers/<catalog_no>.jpg`.
+Two-pass pipeline:
+1. Computes quantized 12x16 perceptual RGB fingerprints on front pages (pages 1-8)
+   across all cached PDFs to automatically identify and exclude repeated boilerplate
+   (Free Gurukul covers/posters/disclaimers, Vivekananda quote pages, DLI/Archive/
+   Mohan/Dwarkadheesh/TeluguBhakti/Geetadeeksha source pages).
+2. Evaluates each book's first real non-boilerplate page for genuine illustrated
+   cover artwork (rich color + non-white coverage + portrait aspect ratio, excluding
+   plain B&W scans, contact/bio cards, and dense text-only pages).
+3. Saves crisp 240px-wide JPEG thumbnails to `covers/<catalog_no>.jpg`, writes
+   `real_covers.json`, and builds contact sheets in `frontmatter/cover_review/`
+   for fast visual QA.
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -28,6 +31,7 @@ CATALOG_JSON = PROJECT_DIR / "telugu_books_catalog.json"
 PDF_DIR = PROJECT_DIR / "pdfs"
 COVERS_DIR = PROJECT_DIR / "covers"
 COVERS_META = PROJECT_DIR / "real_covers.json"
+REVIEW_DIR = PROJECT_DIR / "frontmatter" / "cover_review"
 
 BOILERPLATE_TEXT_MARKERS = (
     "freegurukul",
@@ -41,23 +45,28 @@ BOILERPLATE_TEXT_MARKERS = (
     "archive.org",
     "all music is also available in cd",
     "shrimad bhagwat geeta",
+    "phone no.",
+    "former registrar",
 )
 
 
-def page_sig_and_stats(page: pymupdf.Page) -> tuple[str, dict[str, float]]:
-    # 16x16 tiny RGB render for perceptual boilerplate fingerprint
+def page_sig_and_stats(page: pymupdf.Page) -> tuple[str, str, dict[str, float]]:
     tw = max(1.0, page.rect.width)
     th = max(1.0, page.rect.height)
-    small = page.get_pixmap(matrix=pymupdf.Matrix(16.0 / tw, 16.0 / th), alpha=False)
-    # Quantize to 4-bit per channel so minor compression differences still match
-    q = bytes((b >> 4) for b in small.samples)
-    sig = hashlib.md5(q).hexdigest()[:12]
+    # 12x16 RGB fingerprint (4-bit quantized) + 8x10 coarse fingerprint (3-bit)
+    # to catch slightly re-scaled Vivekananda / Free Gurukul boilerplate too
+    small = page.get_pixmap(matrix=pymupdf.Matrix(12.0 / tw, 16.0 / th), alpha=False)
+    sig_fine = hashlib.md5(bytes((b >> 4) for b in small.samples)).hexdigest()[:12]
 
-    # Medium sample for color/coverage stats
-    pix = page.get_pixmap(matrix=pymupdf.Matrix(0.2, 0.2), alpha=False)
+    tiny = page.get_pixmap(matrix=pymupdf.Matrix(8.0 / tw, 10.0 / th), alpha=False)
+    sig_coarse = hashlib.md5(bytes((b >> 5) for b in tiny.samples)).hexdigest()[:12]
+
+    # Fast color & visual fill metrics
+    pix = page.get_pixmap(matrix=pymupdf.Matrix(0.18, 0.18), alpha=False)
     s = pix.samples
     cpx = 0
     non_white = 0
+    orange_px = 0
     tpx = 0
     for i in range(0, len(s) - 2, 18):
         r, g, b = s[i], s[i + 1], s[i + 2]
@@ -65,114 +74,179 @@ def page_sig_and_stats(page: pymupdf.Page) -> tuple[str, dict[str, float]]:
             cpx += 1
         if r < 235 or g < 235 or b < 235:
             non_white += 1
+        # Vivekananda saffron robe signature (high R, medium G, low B)
+        if r > 180 and 60 < g < 155 and b < 70:
+            orange_px += 1
         tpx += 1
     tpx = max(1, tpx)
-    return sig, {"color_ratio": cpx / tpx, "non_white": non_white / tpx}
+    return sig_fine, sig_coarse, {
+        "color_ratio": cpx / tpx,
+        "non_white": non_white / tpx,
+        "orange_ratio": orange_px / tpx,
+    }
+
+
+def build_review_sheets(found: list[dict[str, Any]], per_sheet: int = 36) -> list[str]:
+    """Create 6x6 thumbnail contact sheets so extracted covers can be visually QA'd in seconds."""
+    REVIEW_DIR.mkdir(parents=True, exist_ok=True)
+    for old in REVIEW_DIR.glob("covers_sheet_*.png"):
+        old.unlink()
+    sheets = []
+    cols, rows = 6, 6
+    cw, ch = 150, 215
+    for si in range(0, len(found), per_sheet):
+        chunk = found[si : si + per_sheet]
+        doc = pymupdf.open()
+        pg = doc.new_page(width=cols * cw, height=rows * ch)
+        pg.draw_rect(pg.rect, fill=(0.94, 0.93, 0.91))
+        for idx, item in enumerate(chunk):
+            ri, ci = divmod(idx, cols)
+            x0, y0 = ci * cw + 8, ri * ch + 20
+            rect = pymupdf.Rect(x0, y0, x0 + cw - 16, y0 + ch - 26)
+            pg.draw_rect(rect, color=(0.7, 0.7, 0.7), fill=(1, 1, 1))
+            pg.insert_image(rect, filename=str(PROJECT_DIR / item["path"]), keep_proportion=True)
+            pg.insert_text((x0, y0 - 5), f"#{item['catalog_no']} p{item['page']}", fontsize=9, color=(0.1, 0.1, 0.1))
+        out = REVIEW_DIR / f"covers_sheet_{si // per_sheet + 1:02d}.png"
+        doc[0].get_pixmap(dpi=120).save(str(out))
+        doc.close()
+        sheets.append(str(out))
+    return sheets
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Extract genuine illustrated cover thumbnails from cached PDFs.")
-    parser.add_argument("--category", type=str, default="Bhagavad Gita", help="Category filter (or 'all')")
+    parser.add_argument("--category", type=str, default="all", help="English category name or 'all'")
+    parser.add_argument("--min-color", type=float, default=0.22, help="Min color pixel ratio (default: 0.22)")
+    parser.add_argument("--min-fill", type=float, default=0.30, help="Min non-white pixel ratio (default: 0.30)")
     args = parser.parse_args()
 
     books = json.loads(CATALOG_JSON.read_text(encoding="utf-8"))
     if args.category.lower() != "all":
         books = [b for b in books if b["category_en"].lower() == args.category.lower()]
 
-    # Clean previous covers for this category so stale false positives are removed
     COVERS_DIR.mkdir(exist_ok=True)
-    existing: dict[str, str] = {}
-    if COVERS_META.exists():
-        existing = json.loads(COVERS_META.read_text(encoding="utf-8"))
+    t0 = time.monotonic()
 
-    # Pass 1: Collect page signatures on pages 0..6 to automatically detect repeated boilerplate
-    sig_counts: Counter[str] = Counter()
-    book_pages: dict[int, list[tuple[int, str, dict[str, float], bool, bool]]] = {}
+    # Pass 1: Fingerprints on pages 0..6 across all target PDFs
+    fine_counts: Counter[str] = Counter()
+    coarse_counts: Counter[str] = Counter()
+    book_scans: dict[int, list[tuple[int, str, str, dict[str, float], bool, bool, int]]] = {}
 
+    scanned = 0
     for b in books:
         no = b["catalog_no"]
         pdf_path = PDF_DIR / f"{no:04d}_{b['drive_id']}.pdf"
         if not pdf_path.exists():
             continue
-        doc = pymupdf.open(pdf_path)
-        entries = []
-        for idx in range(min(7, len(doc))):
-            pg = doc[idx]
-            sig, st = page_sig_and_stats(pg)
-            txt = pg.get_text("text").lower()
-            has_bp_txt = any(m in txt for m in BOILERPLATE_TEXT_MARKERS)
-            is_landscape = pg.rect.width > pg.rect.height * 1.15
-            sig_counts[sig] += 1
-            entries.append((idx, sig, st, has_bp_txt, is_landscape))
-        book_pages[no] = entries
-        doc.close()
+        try:
+            doc = pymupdf.open(pdf_path)
+            entries = []
+            for idx in range(min(7, len(doc))):
+                pg = doc[idx]
+                sf, sc, st = page_sig_and_stats(pg)
+                txt = pg.get_text("text").lower()
+                has_bp = any(m in txt for m in BOILERPLATE_TEXT_MARKERS)
+                is_land = pg.rect.width > pg.rect.height * 1.15
+                n_imgs = len(pg.get_images())
+                fine_counts[sf] += 1
+                coarse_counts[sc] += 1
+                entries.append((idx, sf, sc, st, has_bp, is_land, n_imgs))
+            book_scans[no] = entries
+            doc.close()
+        except Exception:
+            continue
+        scanned += 1
+        if scanned % 400 == 0 or scanned == len(books):
+            print(f"  Pass 1 scanned {scanned}/{len(books)} PDFs ({time.monotonic() - t0:.1f}s)", flush=True)
 
-    # Any page signature appearing on >= 2 books is boilerplate!
-    repeated_sigs = {sig for sig, cnt in sig_counts.items() if cnt >= 2}
+    # Boilerplate signatures: fine seen >= 2 times, or coarse seen >= 4 times
+    rep_fine = {s for s, c in fine_counts.items() if c >= 2}
+    rep_coarse = {s for s, c in coarse_counts.items() if c >= 4}
+    print(f"Boilerplate fingerprints detected: fine={len(rep_fine)}, coarse={len(rep_coarse)}", flush=True)
 
-    # Pass 2: Pick first non-boilerplate page for each book and test if it's an illustrated cover
-    found = []
+    # Pass 2: Extract genuine illustrated covers
+    existing: dict[str, str] = {}
+    if COVERS_META.exists() and args.category.lower() != "all":
+        existing = json.loads(COVERS_META.read_text(encoding="utf-8"))
+
+    found: list[dict[str, Any]] = []
     for b in books:
         no = b["catalog_no"]
-        if no not in book_pages:
+        entries = book_scans.get(no)
+        if not entries:
             continue
-        # Clear any prior entry for this book before re-evaluating
-        existing.pop(str(no), None)
-        old_jpg = COVERS_DIR / f"{no}.jpg"
-        if old_jpg.exists():
-            old_jpg.unlink()
 
-        entries = book_pages[no]
-        # Find first real page after skipping repeated/marked boilerplate
-        first_real_idx = None
-        for idx, sig, st, has_bp_txt, is_landscape in entries:
-            if idx == 0:
-                # Page 1 is almost always Free Gurukul template cover (cr > 0.45)
-                if sig in repeated_sigs or has_bp_txt or st["color_ratio"] > 0.45:
-                    continue
-            if sig in repeated_sigs or has_bp_txt:
+        # Find first non-boilerplate, non-blank page
+        first_real = None
+        for idx, sf, sc, st, has_bp, is_land, n_imgs in entries:
+            if idx == 0 and (sf in rep_fine or sc in rep_coarse or has_bp or st["color_ratio"] > 0.45):
+                continue
+            if sf in rep_fine or sc in rep_coarse or has_bp:
+                continue
+            # Catch slightly rescaled Vivekananda saffron quote page on pages 2..6
+            if idx <= 5 and st["orange_ratio"] > 0.08 and 0.18 <= st["color_ratio"] <= 0.34 and st["non_white"] < 0.80:
                 continue
             if st["non_white"] < 0.02:
                 continue
-            first_real_idx = idx
+            first_real = (idx, sf, sc, st, is_land, n_imgs)
             break
 
-        if first_real_idx is None:
+        if not first_real:
             continue
 
-        # Check first_real_idx for genuine illustrated color artwork
-        idx, sig, st, has_bp_txt, is_landscape = entries[first_real_idx]
-        if is_landscape:
+        idx, sf, sc, st, is_land, n_imgs = first_real
+        if is_land:
             continue
-        # High color & visual fill = real illustrated book cover (not B&W text scan or plain red-box text)
-        is_cover = (st["color_ratio"] >= 0.20 and st["non_white"] >= 0.25)
-        if not is_cover:
+        if st["color_ratio"] < args.min_color or st["non_white"] < args.min_fill:
+            continue
+        # Must have at least one image or high visual fill (avoids colored-text-only pages)
+        if n_imgs == 0 and st["non_white"] < 0.55:
             continue
 
         pdf_path = PDF_DIR / f"{no:04d}_{b['drive_id']}.pdf"
-        doc = pymupdf.open(pdf_path)
-        pg = doc[idx]
-        # Skip plain solid-color author bio cards (like #1068 p5 which has mostly plain text + phone number)
-        raw_txt = pg.get_text("text").lower()
-        if "phone no" in raw_txt or "mobile:" in raw_txt or "former registrar" in raw_txt:
-            # Check if next page has a clean illustrated title page instead
+        try:
+            doc = pymupdf.open(pdf_path)
+            pg = doc[idx]
+            scale = 240.0 / max(pg.rect.width, 1.0)
+            pix = pg.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+            out_jpg = COVERS_DIR / f"{no}.jpg"
+            pix.save(str(out_jpg), jpg_quality=82)
+            sz = out_jpg.stat().st_size
             doc.close()
+            rel = f"covers/{no}.jpg"
+            existing[str(no)] = rel
+            found.append({
+                "catalog_no": no,
+                "category_en": b["category_en"],
+                "english_title": b["english_title"],
+                "page": idx + 1,
+                "path": rel,
+                "bytes": sz,
+                "cr": round(st["color_ratio"], 3),
+                "nw": round(st["non_white"], 3),
+            })
+        except Exception:
             continue
 
-        scale = 240.0 / max(pg.rect.width, 1.0)
-        pix = pg.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
-        out_jpg = COVERS_DIR / f"{no}.jpg"
-        pix.save(str(out_jpg), jpg_quality=82)
-        sz = out_jpg.stat().st_size
-        existing[str(no)] = f"covers/{no}.jpg"
-        found.append((no, b["english_title"], idx + 1, round(st["color_ratio"], 3), round(st["non_white"], 3), sz))
-        doc.close()
+    # Prune any orphaned JPGs in covers/ when running full-catalog scan
+    if args.category.lower() == "all":
+        keep_files = {Path(p).name for p in existing.values()}
+        for f in COVERS_DIR.glob("*.jpg"):
+            if f.name not in keep_files:
+                f.unlink()
 
     COVERS_META.write_text(json.dumps(existing, indent=2, sort_keys=True), encoding="utf-8")
-    print(f"Repeated boilerplate signatures filtered: {len(repeated_sigs)}")
-    print(f"Found {len(found)} genuine illustrated covers in {args.category!r}:")
-    for no, title, pnum, cr, nw, sz in found:
-        print(f"  #{no:4d} (p.{pnum:2d}) cr={cr:.3f} nw={nw:.3f} {sz:6,d}B  {title}")
+    sheets = build_review_sheets(found, per_sheet=36)
+    total_kb = sum(item["bytes"] for item in found) / 1024.0
+    by_cat = Counter(item["category_en"] for item in found)
+
+    print(f"\nDone in {time.monotonic() - t0:.1f}s:")
+    print(f"  Genuine illustrated covers found: {len(found)} / {scanned} ({100*len(found)/max(1,scanned):.1f}%)")
+    print(f"  Total thumbnail size:             {total_kb/1024:.2f} MB ({total_kb/max(1,len(found)):.1f} KB avg)")
+    print(f"  Review contact sheets generated:  {len(sheets)}")
+    print("  Top categories with real covers:")
+    for cat, cnt in by_cat.most_common(12):
+        print(f"    {cnt:3d}  {cat}")
 
 
 if __name__ == "__main__":
