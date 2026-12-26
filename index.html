@@ -30,6 +30,8 @@
       --bg-subtle: #f3ece2;
       --surface: #ffffff;
       --surface-hover: #fffcf8;
+      --surface-warm: #fffdf9;
+      --controls-bg: rgba(250, 246, 240, 0.94);
       --border: #e6dacb;
       --border-strong: #d4c3ae;
       --text: #1f1915;
@@ -52,6 +54,33 @@
       --font-sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
       --font-telugu: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-display: 'Noto Serif Telugu', 'Plus Jakarta Sans', Georgia, serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --bg: #1b1613;
+        --bg-subtle: #221b17;
+        --surface: #241e1a;
+        --surface-hover: #2b2420;
+        --surface-warm: #2a221d;
+        --controls-bg: rgba(27, 22, 19, 0.92);
+        --border: #3a2f28;
+        --border-strong: #4a3c32;
+        --text: #f3ece2;
+        --text-muted: #c9bcae;
+        --text-soft: #b3a596;
+        --accent: #e8824f;
+        --accent-hover: #f29a70;
+        --accent-soft: #3a2117;
+        --accent-border: #5c2f1c;
+        --gold: #d9a74a;
+        --gold-soft: #332816;
+        --focus: #f0a06b;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+      }
     }
 
     *, *::before, *::after {
@@ -142,7 +171,7 @@
 
     /* Header */
     .site-header {
-      background: linear-gradient(180deg, #fffdf9 0%, #faf6f0 100%);
+      background: linear-gradient(180deg, var(--surface-warm) 0%, var(--bg) 100%);
       border-bottom: 1px solid var(--border);
       padding: 20px 0 18px;
     }
@@ -281,7 +310,7 @@
     }
 
     .intro-card {
-      background: #fffdf9;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--accent);
       border-radius: var(--radius-md);
@@ -309,7 +338,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(250, 246, 240, 0.94);
+      background: var(--controls-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -458,7 +487,7 @@
       appearance: none;
       width: 100%;
       text-align: left;
-      background: #fffdf9;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 12px 14px 12px 12px;
@@ -591,7 +620,7 @@
       gap: 7px;
       padding: 11px 14px;
       margin-top: 12px;
-      background: #fffdf9;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--accent);
       border-radius: var(--radius-md);
@@ -650,7 +679,7 @@
     .category-note {
       margin-top: 10px;
       padding: 11px 15px;
-      background: #fffdf9;
+      background: var(--surface-warm);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       display: flex;
@@ -1404,7 +1433,7 @@
       justify-content: space-between;
       gap: 14px;
       padding: 14px 18px;
-      background: #fffdf9;
+      background: var(--surface-warm);
       border-bottom: 1px solid var(--border);
       flex-shrink: 0;
     }
@@ -1488,6 +1517,31 @@
 
     .preview-loading.hidden {
       opacity: 0;
+    }
+
+    .preview-slow-hint {
+      margin: 0;
+      max-width: 320px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #d9cfc2;
+      pointer-events: auto;
+    }
+
+    .preview-slow-hint a {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff8ef;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .preview-slow-hint a:hover {
+      background: rgba(255, 255, 255, 0.24);
     }
 
     .spinner {
@@ -1789,6 +1843,7 @@
       <div id="previewLoading" class="preview-loading">
         <div class="spinner" aria-hidden="true"></div>
         <span id="previewLoadingText">Loading book preview from Google Drive...</span>
+        <p id="previewSlowHint" class="preview-slow-hint" hidden></p>
       </div>
       <iframe
         id="previewIframe"
@@ -1949,6 +2004,7 @@
           emptyTitle: 'No matching books found',
           emptyHint: 'Try a shorter keyword, search in Telugu or English, or clear the category filter.',
           loadingPreview: 'Loading book preview from Google Drive...',
+          slowPreviewHint: (mb) => `This is a large file (${mb} MB) — it may take a little longer to load.`,
           modalHint: 'Reading inside your browser — no download required.',
           modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
           closeLabel: 'Close preview',
@@ -2021,6 +2077,7 @@
           emptyTitle: 'సరిపోయే పుస్తకాలు కనుగొనబడలేదు',
           emptyHint: 'మరొక పదంతో వెదకండి లేదా విభాగం ఫిల్టర్‌ను తొలగించండి.',
           loadingPreview: 'Google Drive నుండి పుస్తకం లోడ్ అవుతోంది...',
+          slowPreviewHint: (mb) => `ఇది పెద్ద ఫైల్ (${mb} MB) — లోడ్ కావడానికి కొంచెం ఎక్కువ సమయం పట్టవచ్చు.`,
           modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
           modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
           closeLabel: 'మూసివేయి',
@@ -2262,6 +2319,7 @@
         modalCloseBtn: document.getElementById('modalCloseBtn'),
         previewLoading: document.getElementById('previewLoading'),
         previewLoadingText: document.getElementById('previewLoadingText'),
+        previewSlowHint: document.getElementById('previewSlowHint'),
         previewIframe: document.getElementById('previewIframe'),
         modalHint: document.getElementById('modalHint'),
         footerCreator: document.getElementById('footerCreator'),
@@ -3249,7 +3307,17 @@
         }
       }
 
+      let previewSlowTimer = null;
+
+      function clearSlowPreviewHint() {
+        clearTimeout(previewSlowTimer);
+        previewSlowTimer = null;
+        el.previewSlowHint.hidden = true;
+        el.previewSlowHint.textContent = '';
+      }
+
       function clearPreviewIframe() {
+        clearSlowPreviewHint();
         if (el.previewIframe && el.previewIframe.parentNode) {
           el.previewIframe.remove();
         }
@@ -3266,10 +3334,30 @@
         iframe.referrerPolicy = 'no-referrer';
         iframe.addEventListener('load', () => {
           el.previewLoading.classList.add('hidden');
+          clearSlowPreviewHint();
         });
         iframe.src = src;
         el.previewLoading.parentNode.appendChild(iframe);
         el.previewIframe = iframe;
+      }
+
+      // For large files, Google Drive's preview can stall noticeably; nudge
+      // the user toward "Open in Drive" instead of leaving a bare spinner.
+      function scheduleSlowPreviewHint(book) {
+        const sizeMb = book.sizeMb;
+        const delay = sizeMb && sizeMb > 50 ? 1500 : 6000;
+        previewSlowTimer = setTimeout(() => {
+          if (el.previewLoading.classList.contains('hidden')) return;
+          const t = STRINGS[state.lang];
+          el.previewSlowHint.textContent = `${t.slowPreviewHint(sizeMb)} `;
+          const link = document.createElement('a');
+          link.href = `https://drive.google.com/file/d/${book.driveId}/view`;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = t.openInDrive;
+          el.previewSlowHint.appendChild(link);
+          el.previewSlowHint.hidden = false;
+        }, delay);
       }
 
       function openPreview(book, pushHistory = true) {
@@ -3279,6 +3367,7 @@
         const t = STRINGS[state.lang];
         const iframeTitle = t.previewIframeTitle(state.lang === 'te' ? book.te : book.enDisplay);
         mountPreviewIframe(`https://drive.google.com/file/d/${book.driveId}/preview`, iframeTitle);
+        scheduleSlowPreviewHint(book);
         if (!el.previewDialog.open) {
           el.previewDialog.showModal();
         }
