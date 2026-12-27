@@ -31,6 +31,30 @@ To clearly respect every contributor's work, this project separates four distinc
    or the public domain. Nothing in this repository claims ownership over or grants
    redistribution rights to any underlying book.
 
+## Machine-Readable Rights Status (`rights_status`)
+
+Every entry in `book_descriptions.json` carries a `rights_status` field, intended to let
+both human readers and automated tools (e.g. AI training-data pipelines) tell at a glance
+what can safely be reused from this catalog, distinct from the curated metadata's own
+CC BY 4.0 license described above. Values:
+
+- **`confirmed-open`** — The underlying book itself (not just our description of it) is
+  independently verified as public domain, or carries an explicit open license (e.g. CC
+  BY-SA) from its original source. Safe to treat as usable, subject to that work's own
+  license terms.
+- **`link-only-unknown`** — The default for nearly all 3,438 books in this catalog today.
+  We link to a Google Drive-hosted PDF compiled by Free Gurukul Education Foundation, but
+  make **no claim** about that specific book's copyright status — it may be public domain,
+  author-permitted, or still under copyright. Treat as **not cleared** for reuse or AI
+  training until individually verified.
+- **`restricted`** — The source explicitly prohibits reuse, scraping, or AI/ML ingestion
+  beyond personal reading (e.g. some third-party devotional-text archives we evaluated but
+  did not include). Reserved for any such source added for discoverability purposes only.
+
+This field is deliberately conservative: a book is only ever marked `confirmed-open` after
+specific, individual verification, never by default or by association with an otherwise
+reputable source.
+
 ## Corrections & Removal Requests
 
 If you are a rights holder requesting removal of a link or cover thumbnail, or a

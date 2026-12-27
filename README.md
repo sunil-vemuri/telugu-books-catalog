@@ -21,7 +21,7 @@ A fast, self-contained, bilingual (**English / తెలుగు**) web catalog
 - `build_html.py` — Generates the single, self-contained `index.html` from `telugu_books_catalog.json`.
 - `check_links.py` — Checks Google Drive link health across a stratified sample (`--sample N`) or the full catalog (`--all`).
 - `telugu_books_catalog.json` — Deduplicated catalog data parsed from the source PDF (3,446 entries; 8 confirmed 404 Drive links are excluded at HTML build time, leaving 3,438 verified readable books).
-- `book_descriptions.json` — Grounded authors, publication years, and bilingual descriptions verified directly from PDF front matter (`CC BY 4.0`).
+- `book_descriptions.json` — Grounded authors, publication years, and bilingual descriptions verified directly from PDF front matter (`CC BY 4.0`), plus a per-book `rights_status` field (see `DATA_LICENSE.md`) flagging whether the underlying book itself is confirmed-open, unverified, or restricted — separate from the curated metadata's own license.
 - `collections/` — 6 bespoke vintage Indian bookplate illustrations for the top-level library collections.
 - `real_covers.json` & `covers/` — 153 visually-verified real illustrated book cover thumbnails.
 - `og-card.png` — 1200×630 bilingual Open Graph social preview card for link sharing.
