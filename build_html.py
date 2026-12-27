@@ -33,7 +33,7 @@ def build_compact_payload(
 
     # Compact tuple per book:
     # [catalog_no, cat_idx, telugu_title, english_title, pages, size_mb, drive_id,
-    #  source_type, external_url, source_label, content_format, media_url]
+    #  source_type, external_url, source_label, content_format, media_url, date_added]
     # source_type defaults to "drive" (Google Drive-hosted PDF, the original model);
     # "external" means externalUrl is a direct link with no in-browser preview
     # (e.g. a Telugu Wikisource page) — see external_books.json.
@@ -41,6 +41,11 @@ def build_compact_payload(
     # format-aware card/modal treatment. media_url, when set, is a direct link to the
     # underlying audio/image file (distinct from external_url, which stays the source
     # page) used to mount an inline <audio>/<img> preview instead of the usual iframe.
+    # date_added (ISO "YYYY-MM-DD", batch-level granularity) is when *we* added this
+    # item to the catalog — distinct from descriptions[].year, which is when the work
+    # itself was originally published. The former drives a "recently added" view; the
+    # latter would drive "recently published," which for this catalog rarely applies
+    # since almost everything here is a digitization of older public-domain work.
     rows = [
         [
             b["catalog_no"],
@@ -55,6 +60,7 @@ def build_compact_payload(
             b.get("source_label", ""),
             b.get("content_format", ""),
             b.get("media_url", ""),
+            b.get("date_added", ""),
         ]
         for b in books
     ]
@@ -2133,7 +2139,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // Precompute normalized search strings for instant, forgiving Telugu + English matching
       const BOOKS = DATA.books.map((row) => {
-        const [no, catIdx, te, en, pages, sizeMb, driveId, sourceType, externalUrl, sourceLabel, contentFormatRaw, mediaUrl] = row;
+        const [no, catIdx, te, en, pages, sizeMb, driveId, sourceType, externalUrl, sourceLabel, contentFormatRaw, mediaUrl, dateAdded] = row;
         const contentFormat = contentFormatRaw || 'book';
         const cat = CATEGORIES[catIdx];
         const meta = DESCRIPTIONS[String(no)] || null;
@@ -2163,6 +2169,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           sourceLabel: sourceLabel || '',
           contentFormat,
           mediaUrl: mediaUrl || '',
+          dateAdded: dateAdded || '',
           authorEn,
           authorTe,
           year,
