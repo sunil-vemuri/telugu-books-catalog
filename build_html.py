@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """Generate a self-contained bilingual index.html for GitHub Pages from telugu_books_catalog.json."""
 
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -30,7 +32,15 @@ def build_compact_payload(
     cat_to_idx = {c["te"]: i for i, c in enumerate(categories)}
 
     # Compact tuple per book:
-    # [catalog_no, cat_idx, telugu_title, english_title, pages, size_mb, drive_id]
+    # [catalog_no, cat_idx, telugu_title, english_title, pages, size_mb, drive_id,
+    #  source_type, external_url, source_label, content_format, media_url]
+    # source_type defaults to "drive" (Google Drive-hosted PDF, the original model);
+    # "external" means externalUrl is a direct link with no in-browser preview
+    # (e.g. a Telugu Wikisource page) — see external_books.json.
+    # content_format defaults to "" (treated as "book"); "essay"/"audio"/"photo" get
+    # format-aware card/modal treatment. media_url, when set, is a direct link to the
+    # underlying audio/image file (distinct from external_url, which stays the source
+    # page) used to mount an inline <audio>/<img> preview instead of the usual iframe.
     rows = [
         [
             b["catalog_no"],
@@ -40,6 +50,11 @@ def build_compact_payload(
             b["pages"],
             b["size_mb"],
             b["drive_id"],
+            b.get("source_type", "drive"),
+            b.get("external_url", ""),
+            b.get("source_label", ""),
+            b.get("content_format", ""),
+            b.get("media_url", ""),
         ]
         for b in books
     ]
@@ -76,22 +91,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="text-scale" content="scale">
-  <title>Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా</title>
-  <meta name="description" content="Searchable bilingual catalog of 3,438 free Telugu books across 34 categories — epics, scriptures, philosophy, poetry, biographies, and children's books — readable instantly in your browser via Google Drive.">
+  <title>Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం</title>
+  <meta name="description" content="A free, bilingual home for Telugu culture — thousands of books, essays, devotional & folk music, and photo archives, readable, listenable, and viewable instantly in your browser.">
   <meta name="theme-color" content="#a63a17">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b8431b'/%3E%3Cstop offset='1' stop-color='%237e260b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23fff8ef'%3E%E0%B0%A4%E0%B1%86%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Free Telugu Books Catalog">
-  <meta property="og:title" content="Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా">
-  <meta property="og:description" content="Explore 3,438 free Telugu books across 34 categories — Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Upanishads, Puranas, Shatakalu, poetry, and children's books. Read directly in your browser without downloading.">
+  <meta property="og:site_name" content="Free Telugu Library">
+  <meta property="og:title" content="Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం">
+  <meta property="og:description" content="Explore thousands of free Telugu books, essays, devotional & folk music, and photo archives — epics, scriptures, philosophy, poetry, biographies, and more. Read and listen directly in your browser.">
   <meta property="og:url" content="https://sunil-vemuri.github.io/telugu-books-catalog/">
   <meta property="og:image" content="https://sunil-vemuri.github.io/telugu-books-catalog/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Free Telugu Books Catalog — 3,438 free Telugu books across 34 categories in English and Telugu">
+  <meta property="og:image:alt" content="Free Telugu Library — thousands of free Telugu books, essays, music & photo archives in English and Telugu">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా">
-  <meta name="twitter:description" content="Searchable bilingual catalog of 3,438 free Telugu books across 34 categories with instant in-browser reading via Google Drive.">
+  <meta name="twitter:title" content="Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం">
+  <meta name="twitter:description" content="A free, bilingual home for Telugu culture — books, essays, music, and photo archives, readable and listenable instantly in your browser.">
   <meta name="twitter:image" content="https://sunil-vemuri.github.io/telugu-books-catalog/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -576,6 +591,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: var(--shadow-md);
       border-color: var(--accent-border);
       background: var(--surface);
+    }
+
+    .collection-card.collection-empty {
+      opacity: 0.45;
+    }
+
+    .collection-card.collection-empty:hover {
+      transform: none;
+      opacity: 0.6;
     }
 
     .collection-card[aria-pressed="true"] {
@@ -1082,6 +1106,110 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .format-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+    }
+
+    .format-badge-essay { background: #eaeef8; color: #33488f; border-color: #c9d3f0; }
+    .format-badge-audio { background: #fdf0ea; color: var(--accent); border-color: var(--accent-border); }
+    .format-badge-photo { background: #e9f1ea; color: #2e6b3a; border-color: #bfe0c6; }
+    @media (prefers-color-scheme: dark) {
+      .format-badge-essay { background: #202a44; color: #9bb0ea; border-color: #35406b; }
+      .format-badge-photo { background: #1f3322; color: #7fcf8f; border-color: #2d4a32; }
+    }
+
+    .spotlight-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      line-height: 1;
+      cursor: help;
+    }
+
+    .home-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .home-tab {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.55rem 0.25rem;
+      margin-bottom: -1px;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .home-tab:hover { color: var(--text); }
+    .home-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .spotlight-section { margin-bottom: 2rem; }
+    .spotlight-header { margin-bottom: 0.75rem; }
+    .spotlight-heading { font-size: 1.25rem; margin: 0 0 0.2rem; }
+    .spotlight-sub { color: var(--text-muted); margin: 0; font-size: 0.92rem; }
+    .spotlight-grid { margin-bottom: 0; }
+    .spotlight-empty { color: var(--text-muted); font-size: 0.92rem; padding: 1rem 0; }
+
+    .cover-play-overlay {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      backdrop-filter: blur(2px);
+    }
+
+    .book-cover.cover-has-audio { position: relative; }
+
+    .format-chips {
+      margin-top: 4px;
+    }
+
+    .preview-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 160px;
+      padding: 24px;
+    }
+
+    .preview-audio {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .preview-photo {
+      max-width: 100%;
+      max-height: 60vh;
+      border-radius: 10px;
+      object-fit: contain;
     }
 
     .catalog-num {
@@ -1800,10 +1928,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./" id="brandHomeLink" class="brand" aria-label="Free Telugu Books Catalog — Home (view full catalog)">
+      <a href="./" id="brandHomeLink" class="brand" aria-label="Free Telugu Library — Home (view full catalog)">
         <div class="brand-mark" aria-hidden="true">తె</div>
         <div class="brand-text">
-          <h1 id="siteTitle">Free Telugu Books Catalog</h1>
+          <h1 id="siteTitle">Free Telugu Library</h1>
           <p id="siteSubtitle">3,438 classic &amp; spiritual Telugu books — read instantly in your browser</p>
         </div>
       </a>
@@ -1862,35 +1990,53 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <div id="quickChips" class="quick-chips" role="group" aria-label="Quick views"></div>
+      <div id="formatChips" class="quick-chips format-chips" role="group" aria-label="Browse by format"></div>
     </div>
   </search>
 
   <main>
     <div class="container">
-      <div id="collectionsSection" class="collections-showcase">
-        <div class="collections-header">
-          <h2 id="collectionsHeading" class="collections-heading">Browse by Collection</h2>
-          <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
+      <div id="homeSection" class="home-section" hidden>
+        <div class="home-tabs" role="tablist" aria-label="Homepage view">
+          <button type="button" id="homeTabSpotlight" class="home-tab" role="tab">✨ <span id="homeTabSpotlightLabel">Spotlight</span></button>
+          <button type="button" id="homeTabCollections" class="home-tab" role="tab">📚 <span id="homeTabCollectionsLabel">Browse by Collection</span></button>
         </div>
-        <div id="collectionsGrid" class="collections-grid"></div>
-        <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
-        <div id="categoryNote" class="category-note" hidden></div>
+
+        <div id="spotlightSection" class="spotlight-section">
+          <div class="spotlight-header">
+            <h2 id="spotlightHeading" class="spotlight-heading">Spotlight</h2>
+            <p id="spotlightSub" class="spotlight-sub"></p>
+          </div>
+          <div id="spotlightGrid" class="books-grid spotlight-grid"></div>
+        </div>
+
+        <div id="collectionsSection" class="collections-showcase" hidden>
+          <div class="collections-header">
+            <h2 id="collectionsHeading" class="collections-heading">Browse by Collection</h2>
+            <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
+          </div>
+          <div id="collectionsGrid" class="collections-grid"></div>
+          <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
+          <div id="categoryNote" class="category-note" hidden></div>
+        </div>
       </div>
 
-      <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
-      <div class="results-meta">
-        <div id="resultsCount" class="results-count" aria-live="polite"></div>
-        <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
-      </div>
+      <div id="mainGridSection">
+        <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
+        <div class="results-meta">
+          <div id="resultsCount" class="results-count" aria-live="polite"></div>
+          <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
+        </div>
 
-      <div id="booksGrid" class="books-grid"></div>
-      <div id="emptyState" class="empty-state" hidden>
-        <h2 id="emptyTitle">No matching books found</h2>
-        <p id="emptyHint">Try a shorter keyword, switch between Telugu and English spelling, or clear the category filter.</p>
-      </div>
+        <div id="booksGrid" class="books-grid"></div>
+        <div id="emptyState" class="empty-state" hidden>
+          <h2 id="emptyTitle">No matching books found</h2>
+          <p id="emptyHint">Try a shorter keyword, switch between Telugu and English spelling, or clear the category filter.</p>
+        </div>
 
-      <div id="loadMoreWrap" class="load-more-wrap" hidden>
-        <button type="button" id="loadMoreBtn" class="btn-load-more"></button>
+        <div id="loadMoreWrap" class="load-more-wrap" hidden>
+          <button type="button" id="loadMoreBtn" class="btn-load-more"></button>
+        </div>
       </div>
     </div>
   </main>
@@ -1913,9 +2059,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
     <div class="modal-body">
       <div id="previewLoading" class="preview-loading">
-        <div class="spinner" aria-hidden="true"></div>
+        <div id="previewSpinner" class="spinner" aria-hidden="true"></div>
         <span id="previewLoadingText">Loading book preview from Google Drive...</span>
         <p id="previewSlowHint" class="preview-slow-hint" hidden></p>
+        <p id="previewExternalHint" class="preview-slow-hint" hidden></p>
       </div>
       <iframe
         id="previewIframe"
@@ -1924,6 +2071,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         allow="autoplay"
         referrerpolicy="no-referrer"
       ></iframe>
+      <div id="previewMedia" class="preview-media" hidden></div>
     </div>
     <div class="modal-footer">
       <span id="modalHint">Reading inside your browser — no download needed.</span>
@@ -1935,6 +2083,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="container footer-inner">
       <p id="footerCreator" class="footer-creator"></p>
       <p id="footerCredit"></p>
+      <p id="footerSources"></p>
       <p id="footerDisclaimer" class="footer-disclaimer"></p>
     </div>
   </footer>
@@ -1948,9 +2097,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script id="catalog-data" type="application/json">__CATALOG_JSON__</script>
+  <script id="featured-data" type="application/json">__FEATURED_JSON__</script>
   <script>
     (() => {
       const DATA = JSON.parse(document.getElementById('catalog-data').textContent);
+      // Named "Spotlight" (not "Featured") to avoid colliding with the unrelated
+      // pre-existing "Sort: Featured" default-ordering mode below.
+      const SPOTLIGHT_RAW = JSON.parse(document.getElementById('featured-data').textContent || '{"entries":[],"calendar_themes":[]}');
       const CATEGORIES = DATA.categories;
       const DESCRIPTIONS = DATA.descriptions || {};
       const REAL_COVERS = DATA.covers || {};
@@ -1975,7 +2128,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // Precompute normalized search strings for instant, forgiving Telugu + English matching
       const BOOKS = DATA.books.map((row) => {
-        const [no, catIdx, te, en, pages, sizeMb, driveId] = row;
+        const [no, catIdx, te, en, pages, sizeMb, driveId, sourceType, externalUrl, sourceLabel, contentFormatRaw, mediaUrl] = row;
+        const contentFormat = contentFormatRaw || 'book';
         const cat = CATEGORIES[catIdx];
         const meta = DESCRIPTIONS[String(no)] || null;
         const authorEn = meta ? meta[0] : '';
@@ -1989,7 +2143,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const enDisplay = formatEnglishTitle(en);
         const enSpaced = enDisplay.toLowerCase();
         const enCompact = en.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
-        const searchBlob = `${no} ${te.toLowerCase()} ${en.toLowerCase()} ${enSpaced} ${enCompact} ${cat.te.toLowerCase()} ${cat.en.toLowerCase()} ${authorEn.toLowerCase()} ${authorTe.toLowerCase()} ${publisherEn.toLowerCase()} ${descEn.toLowerCase()} ${descTe.toLowerCase()} ${year}`;
+        const searchBlob = `${no} ${te.toLowerCase()} ${en.toLowerCase()} ${enSpaced} ${enCompact} ${cat.te.toLowerCase()} ${cat.en.toLowerCase()} ${authorEn.toLowerCase()} ${authorTe.toLowerCase()} ${publisherEn.toLowerCase()} ${descEn.toLowerCase()} ${descTe.toLowerCase()} ${year} ${(sourceLabel || '').toLowerCase()}`;
         return {
           no,
           catIdx,
@@ -1999,6 +2153,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           pages,
           sizeMb,
           driveId,
+          sourceType: sourceType || 'drive',
+          externalUrl: externalUrl || '',
+          sourceLabel: sourceLabel || '',
+          contentFormat,
+          mediaUrl: mediaUrl || '',
           authorEn,
           authorTe,
           year,
@@ -2010,50 +2169,197 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         };
       });
 
+      // "Spotlight" is a thin curatorial overlay (library staff-picks model) — it
+      // never removes or filters anything, it just flags specific existing
+      // catalog_no entries for extra prominence (homepage spotlight + a filter chip).
+      const SPOTLIGHT_BY_NO = new Map(SPOTLIGHT_RAW.entries.map((e) => [e.catalog_no, e]));
+      BOOKS.forEach((b) => {
+        b.spotlighted = SPOTLIGHT_BY_NO.has(b.no);
+      });
+
+      function getSpotlightBlurb(book, lang) {
+        const se = SPOTLIGHT_BY_NO.get(book.no);
+        if (!se) return '';
+        return lang === 'te' ? se.blurb_te : se.blurb_en;
+      }
+
+      // Resolve today's spotlight pool, highest priority first: (1) a calendar_theme
+      // (a multi-item occasion spotlight — health/science/education/civic/religious
+      // observance — keyed by MM-DD and optionally a specific year for one-off events
+      // like an eclipse), (2) a date-triggered single-work entry (a person's birth/death
+      // anniversary), (3) the full curated pool, (4) the most recently added external
+      // items ("New Arrivals") so the section is never blank. All date matching is on
+      // the visitor's own local clock.
+      function getTodaysSpotlightPool() {
+        const today = new Date();
+        const month = today.getMonth() + 1;
+        const day = today.getDate();
+        const year = today.getFullYear();
+        const theme = (SPOTLIGHT_RAW.calendar_themes || []).find(
+          (t) => t.month === month && t.day === day && (t.year == null || t.year === year)
+        );
+        if (theme) {
+          return {
+            kind: 'calendar_theme',
+            theme,
+            entries: theme.catalog_nos.map((no) => ({ catalog_no: no, blurb_en: '', blurb_te: '', date_trigger: null })),
+          };
+        }
+        const dateMatches = SPOTLIGHT_RAW.entries.filter(
+          (e) => e.date_trigger && e.date_trigger.month === month && e.date_trigger.day === day
+        );
+        if (dateMatches.length) return { kind: 'date', entries: dateMatches };
+        if (SPOTLIGHT_RAW.entries.length) return { kind: 'curated', entries: SPOTLIGHT_RAW.entries };
+        const newArrivals = BOOKS.filter((b) => b.sourceType === 'external')
+          .slice()
+          .sort((a, b) => b.no - a.no)
+          .slice(0, 8)
+          .map((b) => ({ catalog_no: b.no, blurb_en: '', blurb_te: '', date_trigger: null }));
+        return { kind: 'new_arrivals', entries: newArrivals };
+      }
+
+      const FORMAT_INFO = {
+        text: { icon: '📖', en: 'Books & Essays', te: 'పుస్తకాలు & వ్యాసాలు', matches: (f) => f === 'book' || f === 'essay' },
+        audio: { icon: '🎵', en: 'Music & Audio', te: 'సంగీతం & ఆడియో', matches: (f) => f === 'audio' },
+        photo: { icon: '🖼️', en: 'Photo Gallery', te: 'చిత్ర మాలిక', matches: (f) => f === 'photo' },
+      };
+
+      // Spotlight section — a hand-picked overlay (today's date-triggered pick(s)
+      // if any, else the full curated pool, else a "New Arrivals" fallback), rendered
+      // with the same card component as the main grid. Called from renderBooks() on
+      // every state change (not just populateControls()) so the Format chips — the
+      // one real filter that still applies here — actually affect what's on screen.
+      function renderSpotlightSection() {
+        const t = STRINGS[state.lang];
+        el.spotlightGrid.innerHTML = '';
+        const spotlightPool = getTodaysSpotlightPool();
+        const spotlightBooks = spotlightPool.entries
+          .map((e) => BOOK_BY_NO.get(e.catalog_no))
+          .filter(Boolean)
+          .filter((b) => state.format === 'all' || FORMAT_INFO[state.format].matches(b.contentFormat));
+        if (spotlightPool.kind === 'calendar_theme') {
+          el.spotlightHeading.textContent = state.lang === 'te' ? spotlightPool.theme.title_te : spotlightPool.theme.title_en;
+          el.spotlightSub.textContent = state.lang === 'te' ? spotlightPool.theme.blurb_te : spotlightPool.theme.blurb_en;
+        } else if (spotlightPool.kind === 'new_arrivals') {
+          el.spotlightHeading.textContent = t.spotlightHeading;
+          el.spotlightSub.textContent = state.lang === 'te' ? 'ఇటీవల చేర్చిన అంశాలు' : 'Recently added to the collection';
+        } else {
+          el.spotlightHeading.textContent = t.spotlightHeading;
+          el.spotlightSub.textContent = t.spotlightSub;
+        }
+        if (spotlightBooks.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'spotlight-empty';
+          empty.textContent = t.spotlightEmptyFormat;
+          el.spotlightGrid.appendChild(empty);
+          return;
+        }
+        spotlightBooks.forEach((b, i) => {
+          // Every card in this section should visibly say why it's here today —
+          // a calendar_theme has no per-book blurb of its own, so fall back to the
+          // theme's own title+blurb as the badge tooltip; individual curated/date
+          // entries already carry their own per-book blurb via getSpotlightBlurb.
+          let reason = '';
+          if (spotlightPool.kind === 'calendar_theme') {
+            const theme = spotlightPool.theme;
+            const title = state.lang === 'te' ? theme.title_te : theme.title_en;
+            const blurb = state.lang === 'te' ? theme.blurb_te : theme.blurb_en;
+            reason = `${title} — ${blurb}`;
+          } else if (spotlightPool.kind === 'date' || spotlightPool.kind === 'curated') {
+            reason = getSpotlightBlurb(b, state.lang);
+          }
+          el.spotlightGrid.appendChild(createBookCard(b, i, { spotlightReason: reason }));
+        });
+      }
+
+      // The verb/icon for the primary card action must match the content format —
+      // "Read" and the book icon are wrong for an audio recording or a photograph.
+      const ACTION_LABELS = {
+        en: { book: 'Read Now', essay: 'Read Now', audio: 'Listen Now', photo: 'View Photo' },
+        te: { book: 'చదవండి', essay: 'చదవండి', audio: 'వినండి', photo: 'చూడండి' },
+      };
+      const BOOK_ACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
+      const AUDIO_ACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+      const PHOTO_ACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+      const ACTION_ICONS = { book: BOOK_ACTION_ICON, essay: BOOK_ACTION_ICON, audio: AUDIO_ACTION_ICON, photo: PHOTO_ACTION_ICON };
+      const SOURCE_INFO = {
+        'Telugu Wikisource': { en: 'Telugu Wikisource', te: 'తెలుగు వికీసోర్స్', url: 'https://te.wikisource.org' },
+        'Project Gutenberg': { en: 'Project Gutenberg', te: 'ప్రాజెక్ట్ గుటెన్‌బర్గ్', url: 'https://www.gutenberg.org' },
+        'maganti.org': { en: 'maganti.org', te: 'మాగంటి.ఆర్గ్', url: 'http://www.maganti.org' },
+        'Internet Archive (DLI)': { en: 'Internet Archive (Digital Library of India)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (డిజిటల్ లైబ్రరీ ఆఫ్ ఇండియా)', url: 'https://archive.org/details/digitallibraryindia' },
+      };
+      const EXTERNAL_SOURCE_LABELS = Array.from(
+        new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
+      );
+      // Only name a source in the prominent intro paragraph once it has a meaningful
+      // number of items — a 2-book pilot addition doesn't deserve top billing yet,
+      // but the footer (small print) still lists every external source regardless.
+      const INTRO_CREDIT_THRESHOLD = 10;
+      const CREDITED_SOURCE_LABELS = EXTERNAL_SOURCE_LABELS.filter(
+        (label) => BOOKS.filter((b) => b.sourceLabel === label).length >= INTRO_CREDIT_THRESHOLD
+      );
+
       const STRINGS = {
         en: {
-          pageTitle: 'Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా',
-          siteTitle: 'Free Telugu Books Catalog',
-          siteSubtitle: (n) => `${n.toLocaleString()} free Telugu books — search & read instantly in your browser`,
+          pageTitle: 'Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం',
+          siteTitle: 'Free Telugu Library',
+          siteSubtitle: (n) => `${n.toLocaleString()} free Telugu books, essays, music & photo archives — search, read, listen & view instantly in your browser`,
           introSummary: (n, cats) =>
-            `Explore <strong>${n.toLocaleString()} free Telugu books</strong> across <strong>${cats} categories</strong> — spanning epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry &amp; songs (Shatakalu, Kavyalu, Keerthanas, Stories), biographies, history, science, children's books, and social awareness.`,
-          introSource:
-            'Search by Telugu or English title, author, or topic, and click <strong>Read Now</strong> to read any book directly in your browser without downloading. Book links are curated and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org) in their <em>3500 Free Telugu Books (V5.0)</em> catalog — no PDFs are hosted on this site.',
-          skipToBooks: 'Skip to books',
-          homeLinkAria: 'Free Telugu Books Catalog — Home (reset all filters)',
+            `Explore <strong>${n.toLocaleString()} free Telugu works</strong> across <strong>${cats} categories</strong> and every format — books &amp; essays, devotional &amp; folk music, and photo archives. Spanning epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
+          introSource: (labels) => {
+            const extra = labels
+              .map((l) => {
+                const info = SOURCE_INFO[l];
+                return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>` : l;
+              })
+              .join(', ');
+            return `Search by Telugu or English title, author, or topic, then open any item to read, listen, or view it directly in your browser — nothing to download. Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org)${extra ? `, and ${extra}` : ''} — no files are hosted on this site.`;
+          },
+          skipToBooks: 'Skip to results',
+          homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
           collectionsHeading: 'Browse by Collection',
-          collectionsSub: (cats) => `6 curated shelves across ${cats} categories`,
-          collectionCount: (n) => `${n.toLocaleString()} books`,
-          booksHeading: 'Book Catalog Results',
+          collectionsSub: (cats, groups) => `${groups} curated shelves across ${cats} categories`,
+          collectionCount: (n) => `${n.toLocaleString()} items`,
+          booksHeading: 'Catalog Results',
           textSizeLabel: 'Text size',
-          searchLabel: 'Search books by title, author, publisher, or topic',
+          searchLabel: 'Search by title, author, publisher, or topic',
           categoryLabel: 'Filter by category',
-          sortLabel: 'Sort books',
+          sortLabel: 'Sort results',
           subCatsLabel: 'Sub-categories',
           searchPlaceholder: 'Search title, author, publisher, or topic...',
           allCategories: (n) => `All Categories (${n.toLocaleString()})`,
-          quickAll: 'All Books',
-          savedChip: (n) => `Reading List (${n})`,
+          allFormats: 'All Formats',
+          formatEssay: 'Essay',
+          formatAudio: 'Audio',
+          formatPhoto: 'Photo',
+          quickAll: 'All Items',
+          savedChip: (n) => `Saved (${n})`,
+          spotlightHeading: 'Spotlight',
+          spotlightSub: 'A hand-picked look at notable works and creators in the collection',
+          spotlightBadgeAria: 'Spotlighted pick',
+          spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
+          homeTabSpotlight: 'Spotlight',
+          homeTabCollections: 'Browse by Collection',
           allInGroup: (name, n) => `All ${name} (${n})`,
           moreDesc: 'More',
           lessDesc: 'Less',
-          filterByAuthor: (a) => `${a} — filter books by this author`,
+          filterByAuthor: (a) => `${a} — filter by this creator`,
           driveAria: (title) => `Drive: ${title} (opens in new tab)`,
-          readAria: (title) => `Read Now: ${title}`,
+          readAria: (title, fmt) => `${ACTION_LABELS.en[fmt] || ACTION_LABELS.en.book}: ${title}`,
           previewIframeTitle: (title) => `PDF preview of ${title}`,
-          saveBook: 'Save to Reading List',
-          savedBook: 'Saved in Reading List',
+          saveBook: 'Save for Later',
+          savedBook: 'Saved for Later',
           saveShort: 'Save',
           savedShort: 'Saved',
           copyLink: 'Copy Link',
-          copyLinkTitle: 'Copy direct link to this book',
+          copyLinkTitle: 'Copy direct link to this item',
           copiedShort: 'Copied!',
           toastCopied: (title) => `Link copied for "${title}"`,
-          toastSaved: (title) => `Saved "${title}" to your Reading List`,
-          toastRemoved: (title) => `Removed "${title}" from your Reading List`,
-          toastAuthorFilter: (a) => `Showing books matching "${a}"`,
-          emptySavedTitle: 'Your Reading List is empty',
-          emptySavedHint: 'Click the bookmark icon on any book card to save it here for quick reading later.',
+          toastSaved: (title) => `Saved "${title}"`,
+          toastRemoved: (title) => `Removed "${title}" from your saved items`,
+          toastAuthorFilter: (a) => `Showing results matching "${a}"`,
+          emptySavedTitle: 'Nothing saved yet',
+          emptySavedHint: 'Click the bookmark icon on any item to save it here for later.',
           backToTop: 'Back to top',
           sortOptions: {
             featured: 'Sort: Featured',
@@ -2064,69 +2370,105 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           },
           showingCount: (shown, filtered, total) =>
             filtered === total
-              ? `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> books`
-              : `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${filtered.toLocaleString()}</strong> matching books (${total.toLocaleString()} total)`,
+              ? `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> items`
+              : `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${filtered.toLocaleString()}</strong> matching items (${total.toLocaleString()} total)`,
           resetFilters: 'Reset filters',
           pagesLabel: (p) => `${p.toLocaleString()} pages`,
           sizeLabel: (s) => `${s} MB`,
-          readBtn: 'Read Now',
+          readBtn: (fmt) => ACTION_LABELS.en[fmt] || ACTION_LABELS.en.book,
           driveBtn: 'Drive',
           openInDrive: 'Open in Drive ↗',
-          loadMore: (rem) => `Load More Books (${rem.toLocaleString()} remaining)`,
-          emptyTitle: 'No matching books found',
+          openExternal: (label) => `Open on ${label} ↗`,
+          loadMore: (rem) => `Load More (${rem.toLocaleString()} remaining)`,
+          emptyTitle: 'No matching results found',
           emptyHint: 'Try a shorter keyword, search in Telugu or English, or clear the category filter.',
-          loadingPreview: 'Loading book preview from Google Drive...',
+          loadingPreview: 'Loading preview from Google Drive...',
+          noPreviewAvailable: (label) => `No in-browser preview for this one — it's hosted on ${label}.`,
           slowPreviewHint: (mb) => `This is a large file (${mb} MB) — it may take a little longer to load.`,
           modalHint: 'Reading inside your browser — no download required.',
+          modalHintExternal: 'Hosted on another site — opens in a new tab.',
+          modalHintAudio: (label) => `Listening inline — the original is hosted on ${label}.`,
+          modalHintPhoto: (label) => `Viewing inline — the original is hosted on ${label}.`,
           modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
+          modalFallbackExternal: (label, fmt) =>
+            fmt === 'audio' ? `Listen on ${label} ↗` : fmt === 'photo' ? `View on ${label} ↗` : `Read the full text on ${label} ↗`,
           closeLabel: 'Close preview',
           footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
           footerCredit: '<strong>Source Catalog:</strong> Independent searchable web index of the <em>3500 Free Telugu Books (V5.0)</em> catalog compiled and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org, NGO Regd. No: 315/2018).',
-          footerDisclaimer: 'No PDF files are hosted on this site. All links open files directly on Google Drive; copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
+          footerSources: (labels) => {
+            if (!labels.length) return '';
+            const links = labels
+              .map((l) => {
+                const info = SOURCE_INFO[l];
+                return info
+                  ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>`
+                  : l;
+              })
+              .join(', ');
+            return `<strong>Additional Sources:</strong> This catalog also links out to books from ${links}.`;
+          },
+          footerDisclaimer: 'No files are hosted on this site. Books link out directly to their original source; copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
         },
         te: {
-          pageTitle: 'ఉచిత తెలుగు పుస్తకాల జాబితా — Free Telugu Books Catalog',
-          siteTitle: 'ఉచిత తెలుగు పుస్తకాల జాబితా',
-          siteSubtitle: (n) => `${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు — డౌన్‌లోడ్ లేకుండా బ్రౌజర్‌లోనే చదవండి`,
+          pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
+          siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
+          siteSubtitle: (n) => `${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, వ్యాసాలు, సంగీతం & చిత్ర సంపద — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
           introSummary: (n, cats) =>
-            `<strong>${cats} విభాగాలలో ${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలను</strong> ఇక్కడ వెదకండి — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కీర్తనలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన.`,
-          introSource:
-            'తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, <strong>చదవండి</strong> పై క్లిక్ చేసి డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లోనే చదవండి. ఈ పుస్తకాల లింకులు <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితా నుండి సేకరించబడ్డాయి — ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు.',
-          skipToBooks: 'పుస్తకాల జాబితాకు వెళ్ళండి',
-          homeLinkAria: 'ఉచిత తెలుగు పుస్తకాల జాబితా — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
+            `<strong>${cats} విభాగాలలో ${n.toLocaleString()} ఉచిత తెలుగు రచనలను</strong> — పుస్తకాలు & వ్యాసాలు, భక్తి & జానపద సంగీతం, చిత్ర సంపద — అన్ని రూపాల్లో ఇక్కడ వెదకండి. రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన.`,
+          introSource: (labels) => {
+            const extra = labels
+              .map((l) => {
+                const info = SOURCE_INFO[l];
+                return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>` : l;
+              })
+              .join(', ');
+            return `తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, ఏదైనా అంశాన్ని తెరిచి నేరుగా బ్రౌజర్‌లోనే చదవండి, వినండి లేదా చూడండి — డౌన్‌లోడ్ అవసరం లేదు. ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది; ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు.`;
+          },
+          skipToBooks: 'ఫలితాలకు వెళ్ళండి',
+          homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
           collectionsHeading: 'విభాగాల వారీగా చూడండి',
-          collectionsSub: (cats) => `${cats} విభాగాలను 6 ప్రధాన విభాగాలుగా అమర్చాము`,
-          collectionCount: (n) => `${n.toLocaleString()} పుస్తకాలు`,
-          booksHeading: 'పుస్తకాల జాబితా ఫలితాలు',
+          collectionsSub: (cats, groups) => `${cats} విభాగాలను ${groups} ప్రధాన విభాగాలుగా అమర్చాము`,
+          collectionCount: (n) => `${n.toLocaleString()} అంశాలు`,
+          booksHeading: 'జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
-          searchLabel: 'పుస్తకం పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
+          searchLabel: 'పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
           categoryLabel: 'విభాగం ఎంచుకోండి',
           sortLabel: 'క్రమం ఎంచుకోండి',
           subCatsLabel: 'ఉప విభాగాలు',
-          searchPlaceholder: 'పుస్తకం పేరు, రచయిత లేదా అంశం వెదకండి...',
+          searchPlaceholder: 'పేరు, రచయిత లేదా అంశం వెదకండి...',
           allCategories: (n) => `అన్ని విభాగాలు (${n.toLocaleString()})`,
-          quickAll: 'అన్ని పుస్తకాలు',
-          savedChip: (n) => `నా పుస్తకాలు (${n})`,
+          allFormats: 'అన్ని రూపాలు',
+          formatEssay: 'వ్యాసం',
+          formatAudio: 'ఆడియో',
+          formatPhoto: 'ఫోటో',
+          quickAll: 'అన్నీ',
+          savedChip: (n) => `సేవ్ చేసినవి (${n})`,
+          spotlightHeading: 'ప్రత్యేక వీక్షణం',
+          spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
+          spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
+          spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
+          homeTabSpotlight: 'ప్రత్యేక వీక్షణం',
+          homeTabCollections: 'విభాగాల వారీగా చూడండి',
           allInGroup: (name, n) => `అన్ని ${name} (${n})`,
           moreDesc: 'మరిన్ని',
           lessDesc: 'తక్కువ',
-          filterByAuthor: (a) => `${a} — ఈ రచయిత పుస్తకాలు చూడండి`,
+          filterByAuthor: (a) => `${a} — ఈ వ్యక్తి రచనలు చూడండి`,
           driveAria: (title) => `డ్రైవ్: ${title} (కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)`,
-          readAria: (title) => `చదవండి: ${title}`,
+          readAria: (title, fmt) => `${ACTION_LABELS.te[fmt] || ACTION_LABELS.te.book}: ${title}`,
           previewIframeTitle: (title) => `${title} PDF ప్రివ్యూ`,
-          saveBook: 'నా జాబితాలో సేవ్ చేయి',
-          savedBook: 'నా జాబితాలో సేవ్ చేయబడింది',
+          saveBook: 'తర్వాత కోసం సేవ్ చేయండి',
+          savedBook: 'సేవ్ చేయబడింది',
           saveShort: 'సేవ్',
           savedShort: 'సేవ్ అయింది',
           copyLink: 'లింక్ కాపీ',
-          copyLinkTitle: 'ఈ పుస్తకం డైరెక్ట్ లింక్ కాపీ చేయి',
+          copyLinkTitle: 'ఈ అంశం డైరెక్ట్ లింక్ కాపీ చేయి',
           copiedShort: 'కాపీ అయింది!',
           toastCopied: (title) => `"${title}" డైరెక్ట్ లింక్ కాపీ అయింది`,
-          toastSaved: (title) => `"${title}" నా పుస్తకాల జాబితాలో చేర్చబడింది`,
-          toastRemoved: (title) => `"${title}" నా పుస్తకాల జాబితా నుండి తొలగించబడింది`,
-          toastAuthorFilter: (a) => `"${a}" రచనలు చూపబడుతున్నాయి`,
-          emptySavedTitle: 'మీ పుస్తకాల జాబితా ఖాళీగా ఉంది',
-          emptySavedHint: 'తర్వాత సులభంగా చదవడానికి ఏదైనా పుస్తకం పై ఉన్న బుక్‌మార్క్ గుర్తును క్లిక్ చేయండి.',
+          toastSaved: (title) => `"${title}" సేవ్ చేయబడింది`,
+          toastRemoved: (title) => `"${title}" సేవ్ చేసినవాటి నుండి తొలగించబడింది`,
+          toastAuthorFilter: (a) => `"${a}" కి సరిపోలిన ఫలితాలు చూపబడుతున్నాయి`,
+          emptySavedTitle: 'ఇంకా ఏమీ సేవ్ చేయలేదు',
+          emptySavedHint: 'తర్వాత కోసం సేవ్ చేయడానికి ఏదైనా అంశం పై ఉన్న బుక్‌మార్క్ గుర్తును క్లిక్ చేయండి.',
           backToTop: 'పైకి వెళ్ళు',
           sortOptions: {
             featured: 'క్రమం: ప్రముఖమైనవి',
@@ -2137,25 +2479,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           },
           showingCount: (shown, filtered, total) =>
             filtered === total
-              ? `మొత్తం <strong>${total.toLocaleString()}</strong> పుస్తకాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి`
-              : `సరిపోలిన <strong>${filtered.toLocaleString()}</strong> పుస్తకాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి (మొత్తం ${total.toLocaleString()})`,
+              ? `మొత్తం <strong>${total.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి`
+              : `సరిపోలిన <strong>${filtered.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి (మొత్తం ${total.toLocaleString()})`,
           resetFilters: 'ఫిల్టర్లు తొలగించు',
           pagesLabel: (p) => `${p.toLocaleString()} పేజీలు`,
           sizeLabel: (s) => `${s} MB`,
-          readBtn: 'చదవండి',
+          readBtn: (fmt) => ACTION_LABELS.te[fmt] || ACTION_LABELS.te.book,
           driveBtn: 'డ్రైవ్',
           openInDrive: 'Google Drive లో తెరవండి ↗',
-          loadMore: (rem) => `మరిన్ని పుస్తకాలు చూపించు (ఇంకా ${rem.toLocaleString()})`,
-          emptyTitle: 'సరిపోయే పుస్తకాలు కనుగొనబడలేదు',
+          openExternal: (label) => `${label} లో తెరవండి ↗`,
+          loadMore: (rem) => `మరిన్ని చూపించు (ఇంకా ${rem.toLocaleString()})`,
+          emptyTitle: 'సరిపోయే ఫలితాలు కనుగొనబడలేదు',
           emptyHint: 'మరొక పదంతో వెదకండి లేదా విభాగం ఫిల్టర్‌ను తొలగించండి.',
-          loadingPreview: 'Google Drive నుండి పుస్తకం లోడ్ అవుతోంది...',
+          loadingPreview: 'Google Drive నుండి లోడ్ అవుతోంది...',
+          noPreviewAvailable: (label) => `దీనికి బ్రౌజర్‌లో ప్రివ్యూ లేదు — ఇది ${label}లో లభ్యం.`,
           slowPreviewHint: (mb) => `ఇది పెద్ద ఫైల్ (${mb} MB) — లోడ్ కావడానికి కొంచెం ఎక్కువ సమయం పట్టవచ్చు.`,
           modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
+          modalHintExternal: 'ఇది వేరొక సైట్‌లో లభ్యం — కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.',
+          modalHintAudio: (label) => `ఇక్కడే వినవచ్చు — అసలు మూలం ${label}లో ఉంది.`,
+          modalHintPhoto: (label) => `ఇక్కడే చూడవచ్చు — అసలు మూలం ${label}లో ఉంది.`,
           modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
+          modalFallbackExternal: (label, fmt) =>
+            fmt === 'audio' ? `${label}లో వినండి ↗` : fmt === 'photo' ? `${label}లో చూడండి ↗` : `పూర్తి పాఠ్యం ${label}లో చదవండి ↗`,
           closeLabel: 'మూసివేయి',
           footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
           footerCredit: '<strong>మూల జాబితా:</strong> <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org, NGO Regd. No: 315/2018) రూపొందించిన <em>3500 ఉచిత తెలుగు పుస్తకాలు (V5.0)</em> జాబితాకు ఇది ఒక స్వతంత్ర వెబ్ సూచిక.',
-          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి PDF ఫైళ్లు హోస్ట్ చేయబడలేదు. అన్ని లింకులు నేరుగా Google Drive లోని ఫైళ్లను తెరుస్తాయి; పుస్తకాలు మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
+          footerSources: (labels) => {
+            if (!labels.length) return '';
+            const links = labels
+              .map((l) => {
+                const info = SOURCE_INFO[l];
+                return info
+                  ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>`
+                  : l;
+              })
+              .join(', ');
+            return `<strong>ఇతర మూలాలు:</strong> ఈ జాబితా ${links} నుండి కూడా పుస్తకాలను లింక్ చేస్తుంది.`;
+          },
+          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు. పుస్తకాలు వాటి మూల వెబ్‌సైట్‌కు నేరుగా లింక్ చేయబడతాయి; పుస్తకాలు మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
         },
       };
 
@@ -2216,12 +2577,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         },
         {
           id: 'literature',
-          en: 'Literature, Poetry & Music',
-          te: 'సాహిత్యం, కవిత్వం & సంగీతం',
-          topicsEn: 'Poets, Stories, Keerthanas, Shatakalu, Dramas, Kavyalu',
-          topicsTe: 'కవులు, కథలు, కీర్తనలు, శతకాలు, నాటకాలు, కావ్యాలు',
+          en: 'Literature, Poetry & Drama',
+          te: 'సాహిత్యం, కవిత్వం & నాటకం',
+          topicsEn: 'Poets, Stories, Shatakalu, Dramas, Kavyalu',
+          topicsTe: 'కవులు, కథలు, శతకాలు, నాటకాలు, కావ్యాలు',
           art: 'collections/literature.jpg',
-          cats: ['Poets', 'Stories', 'Keerthanas (Devotional Songs)', 'Shatakalu (Century Verses)', 'Songs & Lyrics', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
+          cats: ['Poets', 'Stories', 'Shatakalu (Century Verses)', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
+        },
+        {
+          id: 'music',
+          en: 'Music & Devotional Songs',
+          te: 'సంగీతం & భక్తి గీతాలు',
+          topicsEn: 'Keerthanas, Folk & Light-Music Songs, Gramophone & Radio Recordings',
+          topicsTe: 'కీర్తనలు, జానపద & లలిత సంగీత గీతాలు, గ్రామఫోన్ & రేడియో రికార్డింగులు',
+          art: 'collections/literature.jpg', // TODO: needs its own bespoke illustrated cover, reusing literature's for now
+          cats: ['Keerthanas (Devotional Songs)', 'Songs & Lyrics'],
         },
         {
           id: 'saints',
@@ -2261,6 +2631,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         g.count = total;
         GROUP_BY_ID.set(g.id, g);
       });
+
+      // Collection counts respond to the active format filter (Books & Essays /
+      // Music & Audio / Photo Gallery), not just subject category — otherwise
+      // switching format leaves the "Browse by Collection" showcase looking inert.
+      function computeGroupCount(g) {
+        if (state.format === 'all') return g.count;
+        const fmt = FORMAT_INFO[state.format];
+        let n = 0;
+        for (const b of BOOKS) {
+          if (g.indexSet.has(b.catIdx) && fmt.matches(b.contentFormat)) n++;
+        }
+        return n;
+      }
+
+      function refreshCollectionCounts() {
+        const t = STRINGS[state.lang];
+        el.collectionsGrid.querySelectorAll('.collection-card').forEach((card) => {
+          const g = GROUP_BY_ID.get(card.dataset.groupId);
+          if (!g) return;
+          const n = computeGroupCount(g);
+          const countSpan = card.querySelector('.collection-count');
+          if (countSpan) {
+            countSpan.innerHTML = `<span>${t.collectionCount(n)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
+          }
+          card.classList.toggle('collection-empty', n === 0);
+        });
+      }
 
       function resolveCategoryParam(val) {
         if (!val || val === 'all') return 'all';
@@ -2338,7 +2735,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         })(),
         query: '',
         category: 'all',
+        format: 'all',
         savedOnly: false,
+        homeTab: 'spotlight',
         sort: 'featured',
         visibleCount: PAGE_SIZE,
         filtered: BOOKS,
@@ -2350,6 +2749,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const el = {
         skipLink: document.getElementById('skipLink'),
         brandHomeLink: document.getElementById('brandHomeLink'),
+        homeSection: document.getElementById('homeSection'),
+        homeTabSpotlight: document.getElementById('homeTabSpotlight'),
+        homeTabCollections: document.getElementById('homeTabCollections'),
+        homeTabSpotlightLabel: document.getElementById('homeTabSpotlightLabel'),
+        homeTabCollectionsLabel: document.getElementById('homeTabCollectionsLabel'),
+        spotlightSection: document.getElementById('spotlightSection'),
+        spotlightHeading: document.getElementById('spotlightHeading'),
+        spotlightSub: document.getElementById('spotlightSub'),
+        spotlightGrid: document.getElementById('spotlightGrid'),
         collectionsSection: document.getElementById('collectionsSection'),
         collectionsHeading: document.getElementById('collectionsHeading'),
         collectionsSub: document.getElementById('collectionsSub'),
@@ -2371,9 +2779,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         categorySelect: document.getElementById('categorySelect'),
         sortSelect: document.getElementById('sortSelect'),
         quickChips: document.getElementById('quickChips'),
+        formatChips: document.getElementById('formatChips'),
         subChips: document.getElementById('subChips'),
         resultsCount: document.getElementById('resultsCount'),
         resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        mainGridSection: document.getElementById('mainGridSection'),
         booksGrid: document.getElementById('booksGrid'),
         emptyState: document.getElementById('emptyState'),
         emptyTitle: document.getElementById('emptyTitle'),
@@ -2391,11 +2801,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         modalCloseBtn: document.getElementById('modalCloseBtn'),
         previewLoading: document.getElementById('previewLoading'),
         previewLoadingText: document.getElementById('previewLoadingText'),
+        previewSpinner: document.getElementById('previewSpinner'),
         previewSlowHint: document.getElementById('previewSlowHint'),
+        previewExternalHint: document.getElementById('previewExternalHint'),
         previewIframe: document.getElementById('previewIframe'),
+        previewMedia: document.getElementById('previewMedia'),
         modalHint: document.getElementById('modalHint'),
         footerCreator: document.getElementById('footerCreator'),
         footerCredit: document.getElementById('footerCredit'),
+        footerSources: document.getElementById('footerSources'),
         footerDisclaimer: document.getElementById('footerDisclaimer'),
         backToTopBtn: document.getElementById('backToTopBtn'),
         toast: document.getElementById('toast'),
@@ -2707,8 +3121,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.skipLink.textContent = t.skipToBooks;
         el.brandHomeLink.setAttribute('aria-label', t.homeLinkAria);
         el.brandHomeLink.title = t.homeLinkAria;
+        el.spotlightHeading.textContent = t.spotlightHeading;
+        el.spotlightSub.textContent = t.spotlightSub;
+        el.homeTabSpotlightLabel.textContent = t.homeTabSpotlight;
+        el.homeTabCollectionsLabel.textContent = t.homeTabCollections;
         el.collectionsHeading.textContent = t.collectionsHeading;
-        el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length);
+        el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length, CATEGORY_GROUPS.length);
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
         el.searchLabel.textContent = t.searchLabel;
@@ -2718,7 +3136,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.siteTitle.textContent = t.siteTitle;
         el.siteSubtitle.textContent = t.siteSubtitle(BOOKS.length);
         el.introSummary.innerHTML = t.introSummary(BOOKS.length, CATEGORIES.length);
-        el.introSource.innerHTML = t.introSource;
+        el.introSource.innerHTML = t.introSource(CREDITED_SOURCE_LABELS);
         el.searchInput.placeholder = t.searchPlaceholder;
         el.resetFiltersBtn.textContent = t.resetFilters;
         el.emptyTitle.textContent = t.emptyTitle;
@@ -2732,6 +3150,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.backToTopBtn.title = t.backToTop;
         el.footerCreator.innerHTML = t.footerCreator;
         el.footerCredit.innerHTML = t.footerCredit;
+        el.footerSources.innerHTML = t.footerSources(EXTERNAL_SOURCE_LABELS);
         el.footerDisclaimer.innerHTML = t.footerDisclaimer;
 
         el.langEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
@@ -2810,6 +3229,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         el.quickChips.appendChild(savedChip);
 
+        // Format chips (Books & Essays / Music & Audio / Photo Gallery) — a format
+        // facet independent of subject category, per library-style classification
+        el.formatChips.innerHTML = '';
+        const allFormatChip = document.createElement('button');
+        allFormatChip.type = 'button';
+        allFormatChip.className = 'chip';
+        allFormatChip.dataset.format = 'all';
+        allFormatChip.textContent = t.allFormats;
+        allFormatChip.setAttribute('aria-pressed', String(state.format === 'all'));
+        el.formatChips.appendChild(allFormatChip);
+        Object.keys(FORMAT_INFO).forEach((key) => {
+          const info = FORMAT_INFO[key];
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.dataset.format = key;
+          chip.innerHTML = `<span aria-hidden="true">${info.icon} </span><span>${state.lang === 'te' ? info.te : info.en}</span>`;
+          chip.setAttribute('aria-pressed', String(state.format === key));
+          el.formatChips.appendChild(chip);
+        });
+
         // Visual 6-card Collection Showcase
         el.collectionsGrid.innerHTML = '';
         CATEGORY_GROUPS.forEach((g) => {
@@ -2819,6 +3259,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           card.dataset.cat = `group:${g.id}`;
           card.dataset.groupId = g.id;
           card.setAttribute('aria-pressed', 'false');
+          const groupCountInit = computeGroupCount(g);
+          card.classList.toggle('collection-empty', groupCountInit === 0);
 
           const artWrap = document.createElement('span');
           artWrap.className = 'collection-art-wrap';
@@ -2844,7 +3286,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
           const countSpan = document.createElement('span');
           countSpan.className = 'collection-count';
-          countSpan.innerHTML = `<span>${t.collectionCount(g.count)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
+          countSpan.innerHTML = `<span>${t.collectionCount(groupCountInit)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
 
           info.append(titleSpan, topicsSpan, countSpan);
           card.append(artWrap, info);
@@ -2873,6 +3315,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
+          if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
           if (catFilter !== null && b.catIdx !== catFilter) return false;
           if (tokens.length > 0) {
@@ -2927,11 +3370,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.filtered = sorted;
         if (resetPage) state.visibleCount = PAGE_SIZE;
         renderBooks();
+        refreshCollectionCounts();
         syncUrl(historyMode);
       }
 
-      function createBookCard(book, index) {
+      function createBookCard(book, index, opts) {
         const t = STRINGS[state.lang];
+        const spotlightReason = opts && opts.spotlightReason;
         const card = document.createElement('article');
         // Only defer cards strictly below initial viewport fold (index >= 12)
         card.className = index >= 12 ? 'book-card deferred-card' : 'book-card';
@@ -2950,8 +3395,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         coverBtn.dataset.previewNo = String(book.no);
         coverBtn.style.setProperty('--cover-start', cStart);
         coverBtn.style.setProperty('--cover-end', cEnd);
-        coverBtn.setAttribute('aria-label', t.readAria(accessibleTitle));
-        coverBtn.title = t.readAria(accessibleTitle);
+        coverBtn.setAttribute('aria-label', t.readAria(accessibleTitle, book.contentFormat));
+        coverBtn.title = t.readAria(accessibleTitle, book.contentFormat);
 
         const coverIcon = document.createElement('span');
         coverIcon.className = 'cover-icon';
@@ -3009,6 +3454,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         bmBtn.innerHTML = BOOKMARK_SVG;
 
         top.append(catBtn, bmBtn);
+
+        if (book.contentFormat === 'essay' || book.contentFormat === 'audio' || book.contentFormat === 'photo') {
+          const fmtBadge = document.createElement('span');
+          fmtBadge.className = `format-badge format-badge-${book.contentFormat}`;
+          const fmtLabel = { essay: t.formatEssay, audio: t.formatAudio, photo: t.formatPhoto }[book.contentFormat];
+          fmtBadge.textContent = fmtLabel;
+          top.append(fmtBadge);
+        }
+        if (book.spotlighted || spotlightReason) {
+          const spotBlurb = spotlightReason || getSpotlightBlurb(book, state.lang);
+          const spotBadge = document.createElement('span');
+          spotBadge.className = 'spotlight-badge';
+          spotBadge.setAttribute('aria-label', spotBlurb || t.spotlightBadgeAria);
+          spotBadge.title = spotBlurb || t.spotlightBadgeAria;
+          spotBadge.textContent = '✨';
+          top.append(spotBadge);
+        }
+        if (book.contentFormat === 'audio' && book.mediaUrl) {
+          coverBtn.classList.add('cover-has-audio');
+          const playOverlay = document.createElement('span');
+          playOverlay.className = 'cover-play-overlay';
+          playOverlay.setAttribute('aria-hidden', 'true');
+          playOverlay.textContent = '▶';
+          coverBtn.append(playOverlay);
+        }
 
         const titles = document.createElement('div');
         titles.className = 'card-titles';
@@ -3077,9 +3547,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         const stats = document.createElement('div');
         stats.className = 'book-stats';
-        stats.innerHTML =
-          `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
-          `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
+        stats.innerHTML = book.sourceType === 'external'
+          ? `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>${book.sourceLabel}</span>`
+          : `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
+            `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
 
         const actions = document.createElement('div');
         actions.className = 'card-actions';
@@ -3088,8 +3559,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         readBtn.type = 'button';
         readBtn.className = 'btn-read';
         readBtn.dataset.previewNo = String(book.no);
-        readBtn.setAttribute('aria-label', t.readAria(accessibleTitle));
-        readBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>${t.readBtn}`;
+        readBtn.setAttribute('aria-label', t.readAria(accessibleTitle, book.contentFormat));
+        readBtn.innerHTML = `${ACTION_ICONS[book.contentFormat] || ACTION_ICONS.book}${t.readBtn(book.contentFormat)}`;
 
         const shareBtn = document.createElement('button');
         shareBtn.type = 'button';
@@ -3121,9 +3592,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
 
-        // Keep the 6 illustrated Collection Cards steadily in place during browsing (hide only during search or Reading List)
+        // Keep the home view (Spotlight / Browse by Collection tabs) steadily in place during
+        // browsing (hide only during search or Reading List); within it, only the active tab's
+        // own grid is shown — they're peer views of the same collection, not a fixed stack.
+        // Spotlight is the one tab whose content lives ONLY in its own grid (there's no
+        // separate curated-category browse under it), so the lower "Showing N of M" grid
+        // is hidden while it's active — otherwise Format-chip clicks would appear to do
+        // nothing, since they'd only be changing an unseen grid below the fold.
         const showCollections = !state.savedOnly && state.query.trim() === '';
-        el.collectionsSection.hidden = !showCollections;
+        const onSpotlightTab = showCollections && state.homeTab === 'spotlight';
+        el.homeSection.hidden = !showCollections;
+        el.spotlightSection.hidden = !showCollections || state.homeTab !== 'spotlight';
+        el.collectionsSection.hidden = !showCollections || state.homeTab !== 'collections';
+        el.mainGridSection.hidden = onSpotlightTab;
+        el.homeTabSpotlight.setAttribute('aria-selected', String(state.homeTab === 'spotlight'));
+        el.homeTabCollections.setAttribute('aria-selected', String(state.homeTab === 'collections'));
+        el.homeTabSpotlight.classList.toggle('active', state.homeTab === 'spotlight');
+        el.homeTabCollections.classList.toggle('active', state.homeTab === 'collections');
+        renderSpotlightSection();
 
         // Sync chip pressed state & saved badge count
         const savedChip = document.getElementById('savedChip');
@@ -3142,6 +3628,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.quickChips.querySelectorAll('.chip[data-cat]').forEach((chip) => {
           const isExact = !state.savedOnly && chip.dataset.cat === state.category;
           chip.setAttribute('aria-pressed', String(isExact));
+        });
+        el.formatChips.querySelectorAll('.chip[data-format]').forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.format === state.format));
         });
         el.collectionsGrid.querySelectorAll('.collection-card[data-group-id]').forEach((card) => {
           card.setAttribute('aria-pressed', String(Boolean(activeGroupId && card.dataset.groupId === activeGroupId)));
@@ -3279,7 +3768,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function updateModalMeta(book) {
         const t = STRINGS[state.lang];
-        const driveViewUrl = `https://drive.google.com/file/d/${book.driveId}/view`;
+        const isExternal = book.sourceType === 'external';
+        const driveViewUrl = isExternal ? book.externalUrl : `https://drive.google.com/file/d/${book.driveId}/view`;
         el.previewTitle.innerHTML = '';
         const spanTe = document.createElement('span');
         spanTe.lang = 'te';
@@ -3295,8 +3785,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           catShortLabel(book.catIdx),
           ...(authorText ? [book.year ? `${authorText} (${book.year})` : authorText] : book.year ? [book.year] : []),
           ...(book.publisherEn ? [book.publisherEn] : []),
-          t.pagesLabel(book.pages),
-          t.sizeLabel(book.sizeMb),
+          ...(isExternal ? [book.sourceLabel] : [t.pagesLabel(book.pages), t.sizeLabel(book.sizeMb)]),
         ];
         el.previewMeta.textContent = metaParts.join('  •  ');
         const descIsTe = state.lang === 'te' ? Boolean(book.descTe) : !book.descEn;
@@ -3312,8 +3801,57 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (el.previewIframe) {
           el.previewIframe.title = t.previewIframeTitle(state.lang === 'te' ? book.te : book.enDisplay);
         }
+        if (isExternal) {
+          el.previewSpinner.style.display = 'none';
+          el.previewLoadingText.textContent = '';
+          el.previewExternalHint.querySelectorAll('a').forEach((a) => a.remove());
+          el.previewExternalHint.textContent = `${t.noPreviewAvailable(book.sourceLabel)} `;
+          const link = document.createElement('a');
+          link.href = book.externalUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = t.openExternal(book.sourceLabel);
+          el.previewExternalHint.appendChild(link);
+          el.previewExternalHint.hidden = false;
+          el.modalHint.textContent = t.modalHintExternal;
+        } else {
+          el.previewSpinner.style.display = '';
+          el.previewLoadingText.textContent = t.loadingPreview;
+          el.previewExternalHint.hidden = true;
+          el.previewExternalHint.textContent = '';
+          el.modalHint.textContent = t.modalHint;
+        }
         el.modalDriveLink.href = driveViewUrl;
         el.modalFooterDriveLink.href = driveViewUrl;
+        el.modalDriveLink.textContent = isExternal ? t.openExternal(book.sourceLabel) : t.openInDrive;
+        el.modalFooterDriveLink.textContent = isExternal ? t.modalFallbackExternal(book.sourceLabel, book.contentFormat) : t.modalFallback;
+
+        // Format-aware inline viewer: a real <audio>/<img> preview for audio/photo
+        // items whose source page has no modern player of its own, instead of the
+        // generic "no in-browser preview" hint. Still links out via the buttons above.
+        const hasInlineMedia = (book.contentFormat === 'audio' || book.contentFormat === 'photo') && book.mediaUrl;
+        el.previewMedia.innerHTML = '';
+        if (hasInlineMedia) {
+          el.previewExternalHint.hidden = true;
+          if (book.contentFormat === 'audio') {
+            const audio = document.createElement('audio');
+            audio.controls = true;
+            audio.src = book.mediaUrl;
+            audio.className = 'preview-audio';
+            el.previewMedia.append(audio);
+            el.modalHint.textContent = t.modalHintAudio(book.sourceLabel);
+          } else {
+            const img = document.createElement('img');
+            img.src = book.mediaUrl;
+            img.alt = state.lang === 'te' ? book.te : book.enDisplay;
+            img.className = 'preview-photo';
+            el.previewMedia.append(img);
+            el.modalHint.textContent = t.modalHintPhoto(book.sourceLabel);
+          }
+          el.previewMedia.hidden = false;
+        } else {
+          el.previewMedia.hidden = true;
+        }
 
         const isSaved = state.bookmarks.has(book.no);
         el.modalBookmarkBtn.setAttribute('aria-pressed', String(isSaved));
@@ -3435,11 +3973,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function openPreview(book, pushHistory = true) {
         state.activeBook = book;
         updateModalMeta(book);
-        el.previewLoading.classList.remove('hidden');
-        const t = STRINGS[state.lang];
-        const iframeTitle = t.previewIframeTitle(state.lang === 'te' ? book.te : book.enDisplay);
-        mountPreviewIframe(`https://drive.google.com/file/d/${book.driveId}/preview`, iframeTitle);
-        scheduleSlowPreviewHint(book);
+        const hasInlineMedia = (book.contentFormat === 'audio' || book.contentFormat === 'photo') && book.mediaUrl;
+        if (hasInlineMedia) {
+          el.previewLoading.classList.add('hidden');
+          clearPreviewIframe();
+        } else {
+          el.previewLoading.classList.remove('hidden');
+          if (book.sourceType === 'external') {
+            clearPreviewIframe();
+          } else {
+            const t = STRINGS[state.lang];
+            const iframeTitle = t.previewIframeTitle(state.lang === 'te' ? book.te : book.enDisplay);
+            mountPreviewIframe(`https://drive.google.com/file/d/${book.driveId}/preview`, iframeTitle);
+            scheduleSlowPreviewHint(book);
+          }
+        }
         if (!el.previewDialog.open) {
           el.previewDialog.showModal();
         }
@@ -3455,6 +4003,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       el.previewDialog.addEventListener('close', () => {
         el.previewDialog.returnValue = '';
         clearPreviewIframe();
+        el.previewMedia.innerHTML = '';
+        el.previewMedia.hidden = true;
         state.activeBook = null;
         if (closingFromHistory || isRestoringHistory) {
           closingFromHistory = false;
@@ -3634,6 +4184,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         handleSearchChange(false);
       });
 
+      // Home view tabs — Spotlight and Browse by Collection are peer views of the same
+      // collection; switching tabs is a pure DOM toggle, no filter/state change needed.
+      el.homeTabSpotlight.addEventListener('click', () => {
+        if (state.homeTab === 'spotlight') return;
+        state.homeTab = 'spotlight';
+        renderBooks();
+      });
+      el.homeTabCollections.addEventListener('click', () => {
+        if (state.homeTab === 'collections') return;
+        state.homeTab = 'collections';
+        renderBooks();
+      });
+
       // Visual 6-card Collection Showcase clicks (in-place toggle, no jarring scroll jump)
       el.collectionsGrid.addEventListener('click', (e) => {
         const card = e.target.closest('.collection-card[data-cat]');
@@ -3668,6 +4231,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       // Category & Sort selects
       el.categorySelect.addEventListener('change', () => {
         state.savedOnly = false;
+        // Picking a specific category is a "Browse by Collection" action — switch to that
+        // tab so the effect is actually visible even if the visitor was on Spotlight.
+        if (el.categorySelect.value !== 'all') state.homeTab = 'collections';
         state.category = el.categorySelect.value;
         applyFilterAndSort(true, 'push');
       });
@@ -3696,11 +4262,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         applyFilterAndSort(true, 'push');
       });
 
+      // Format chips (Books & Essays / Music & Audio / Photo Gallery)
+      el.formatChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        state.format = chip.dataset.format;
+        applyFilterAndSort(true, 'push');
+      });
+
       // Reset filters
       el.resetFiltersBtn.addEventListener('click', () => {
         state.query = '';
         searchHasHistoryEntry = false;
         state.category = 'all';
+        state.format = 'all';
         state.savedOnly = false;
         el.searchInput.value = '';
         el.categorySelect.value = 'all';
@@ -3792,6 +4367,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--external",
+        type=Path,
+        default=None,
+        help=(
+            "Optional path to a supplementary JSON file (e.g. external_books.json) "
+            "with non-Drive-hosted books to merge in. Never affects the default "
+            "build when omitted."
+        ),
+    )
+    parser.add_argument(
+        "--featured",
+        type=Path,
+        default=None,
+        help=(
+            "Optional path to a featured.json overlay (hand-curated spotlight entries "
+            "pointing at existing catalog_no values). Never affects the default build "
+            "when omitted."
+        ),
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=HTML_OUT,
+        help=f"Output HTML path (default: {HTML_OUT.name}, i.e. the live file).",
+    )
+    args = parser.parse_args()
+
     if not JSON_IN.exists():
         raise FileNotFoundError(f"Catalog JSON not found at {JSON_IN}. Run parse_catalog.py first.")
 
@@ -3811,16 +4415,38 @@ def main() -> None:
         with COVERS_IN.open("r", encoding="utf-8") as f:
             covers = json.load(f)
 
+    external_count = 0
+    if args.external is not None:
+        if not args.external.exists():
+            raise FileNotFoundError(f"--external path not found: {args.external}")
+        with args.external.open("r", encoding="utf-8") as f:
+            external_data = json.load(f)
+        books = books + external_data.get("books", [])
+        descriptions.update(external_data.get("descriptions", {}))
+        external_count = len(external_data.get("books", []))
+
+    featured_data: dict = {"entries": [], "calendar_themes": []}
+    if args.featured is not None:
+        if not args.featured.exists():
+            raise FileNotFoundError(f"--featured path not found: {args.featured}")
+        with args.featured.open("r", encoding="utf-8") as f:
+            featured_data = json.load(f)
+
     payload = build_compact_payload(books, descriptions, covers)
     inline_json = safe_inline_json(payload)
     html = HTML_TEMPLATE.replace("__CATALOG_JSON__", inline_json)
+    html = html.replace(
+        "__FEATURED_JSON__",
+        safe_inline_json({"entries": featured_data.get("entries", []), "calendar_themes": featured_data.get("calendar_themes", [])}),
+    )
 
-    with HTML_OUT.open("w", encoding="utf-8") as f:
+    with args.out.open("w", encoding="utf-8") as f:
         f.write(html)
 
+    extra = f", +{external_count} external" if external_count else ""
     print(
-        f"Built {HTML_OUT.name}: {HTML_OUT.stat().st_size:,} bytes "
-        f"({len(books):,} books, {skipped_dead} dead links excluded, {len(payload['categories'])} categories, "
+        f"Built {args.out.name}: {args.out.stat().st_size:,} bytes "
+        f"({len(books):,} books{extra}, {skipped_dead} dead links excluded, {len(payload['categories'])} categories, "
         f"{len(descriptions)} descriptions, {len(covers)} real covers)"
     )
 
