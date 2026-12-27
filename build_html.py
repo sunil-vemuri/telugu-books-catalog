@@ -1417,6 +1417,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-decoration-color: var(--accent);
     }
 
+    .book-author-prefix {
+      font-weight: 400;
+      opacity: 0.72;
+      text-decoration: none;
+    }
+
     .book-year {
       font-family: var(--font-sans);
       font-size: calc(0.79rem * var(--text-scale));
@@ -2082,7 +2088,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <footer class="site-footer">
     <div class="container footer-inner">
       <p id="footerCreator" class="footer-creator"></p>
-      <p id="footerCredit"></p>
       <p id="footerSources"></p>
       <p id="footerDisclaimer" class="footer-disclaimer"></p>
     </div>
@@ -2283,6 +2288,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const PHOTO_ACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
       const ACTION_ICONS = { book: BOOK_ACTION_ICON, essay: BOOK_ACTION_ICON, audio: AUDIO_ACTION_ICON, photo: PHOTO_ACTION_ICON };
       const SOURCE_INFO = {
+        'Free Gurukul': { en: 'Free Gurukul Education Foundation', te: 'ఉచిత గురుకుల విద్యా ఫౌండేషన్', url: 'https://www.freegurukul.org' },
         'Telugu Wikisource': { en: 'Telugu Wikisource', te: 'తెలుగు వికీసోర్స్', url: 'https://te.wikisource.org' },
         'Project Gutenberg': { en: 'Project Gutenberg', te: 'ప్రాజెక్ట్ గుటెన్‌బర్గ్', url: 'https://www.gutenberg.org' },
         'maganti.org': { en: 'maganti.org', te: 'మాగంటి.ఆర్గ్', url: 'http://www.maganti.org' },
@@ -2291,12 +2297,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const EXTERNAL_SOURCE_LABELS = Array.from(
         new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
       );
+      const SOURCE_COUNTS = new Map(
+        ['Free Gurukul', ...EXTERNAL_SOURCE_LABELS].map((label) => [
+          label,
+          label === 'Free Gurukul'
+            ? BOOKS.filter((b) => b.sourceType !== 'external').length
+            : BOOKS.filter((b) => b.sourceLabel === label).length,
+        ])
+      );
+      // One ordered list, largest contributor first — shared by the intro paragraph
+      // and the footer, so no single source reads as more important than the rest.
+      const ALL_SOURCE_LABELS_BY_CONTRIBUTION = ['Free Gurukul', ...EXTERNAL_SOURCE_LABELS].sort(
+        (a, b) => SOURCE_COUNTS.get(b) - SOURCE_COUNTS.get(a)
+      );
       // Only name a source in the prominent intro paragraph once it has a meaningful
       // number of items — a 2-book pilot addition doesn't deserve top billing yet,
       // but the footer (small print) still lists every external source regardless.
       const INTRO_CREDIT_THRESHOLD = 10;
-      const CREDITED_SOURCE_LABELS = EXTERNAL_SOURCE_LABELS.filter(
-        (label) => BOOKS.filter((b) => b.sourceLabel === label).length >= INTRO_CREDIT_THRESHOLD
+      const CREDITED_SOURCE_LABELS = ALL_SOURCE_LABELS_BY_CONTRIBUTION.filter(
+        (label) => label !== 'Free Gurukul' && SOURCE_COUNTS.get(label) >= INTRO_CREDIT_THRESHOLD
       );
 
       const STRINGS = {
@@ -2305,7 +2324,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           siteTitle: 'Free Telugu Library',
           siteSubtitle: (n) => `${n.toLocaleString()} free Telugu books, essays, music & photo archives — search, read, listen & view instantly in your browser`,
           introSummary: (n, cats) =>
-            `Explore <strong>${n.toLocaleString()} free Telugu works</strong> across <strong>${cats} categories</strong> and every format — books &amp; essays, devotional &amp; folk music, and photo archives. Spanning epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
+            `It spans <strong>${cats} categories</strong> and every format — epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
           introSource: (labels) => {
             const extra = labels
               .map((l) => {
@@ -2313,7 +2332,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>` : l;
               })
               .join(', ');
-            return `Search by Telugu or English title, author, or topic, then open any item to read, listen, or view it directly in your browser — nothing to download. Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org)${extra ? `, and ${extra}` : ''} — no files are hosted on this site.`;
+            return `Search by Telugu or English title, author, or topic, then open any item to read, listen, or view it directly in your browser — nothing to download. Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a>${extra ? `, and ${extra}` : ''}.`;
           },
           skipToBooks: 'Skip to results',
           homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
@@ -2344,6 +2363,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           moreDesc: 'More',
           lessDesc: 'Less',
           filterByAuthor: (a) => `${a} — filter by this creator`,
+          authorPrefix: 'by',
           driveAria: (title) => `Drive: ${title} (opens in new tab)`,
           readAria: (title, fmt) => `${ACTION_LABELS.en[fmt] || ACTION_LABELS.en.book}: ${title}`,
           previewIframeTitle: (title) => `PDF preview of ${title}`,
@@ -2393,19 +2413,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `Listen on ${label} ↗` : fmt === 'photo' ? `View on ${label} ↗` : `Read the full text on ${label} ↗`,
           closeLabel: 'Close preview',
-          footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
-          footerCredit: '<strong>Source Catalog:</strong> Independent searchable web index of the <em>3500 Free Telugu Books (V5.0)</em> catalog compiled and freely shared by <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a> (www.freegurukul.org, NGO Regd. No: 315/2018).',
+          footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Dr. Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
           footerSources: (labels) => {
             if (!labels.length) return '';
-            const links = labels
-              .map((l) => {
-                const info = SOURCE_INFO[l];
-                return info
-                  ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>`
-                  : l;
-              })
-              .join(', ');
-            return `<strong>Additional Sources:</strong> This catalog also links out to books from ${links}.`;
+            const parts = labels.map((l) => {
+              const info = SOURCE_INFO[l];
+              const name = info
+                ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>`
+                : l;
+              return `${name} (${(SOURCE_COUNTS.get(l) || 0).toLocaleString()})`;
+            });
+            return `<strong>Sources:</strong> This catalog is an independent searchable web index linking out to books from ${parts.join(', ')}.`;
           },
           footerDisclaimer: 'No files are hosted on this site. Books link out directly to their original source; copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
         },
@@ -2414,7 +2432,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
           siteSubtitle: (n) => `${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, వ్యాసాలు, సంగీతం & చిత్ర సంపద — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
           introSummary: (n, cats) =>
-            `<strong>${cats} విభాగాలలో ${n.toLocaleString()} ఉచిత తెలుగు రచనలను</strong> — పుస్తకాలు & వ్యాసాలు, భక్తి & జానపద సంగీతం, చిత్ర సంపద — అన్ని రూపాల్లో ఇక్కడ వెదకండి. రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన.`,
+            `ఇది <strong>${cats} విభాగాలలో</strong> ప్రతి రూపంలోనూ — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన వంటి అంశాలను కలిగి ఉంది.`,
           introSource: (labels) => {
             const extra = labels
               .map((l) => {
@@ -2422,7 +2440,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>` : l;
               })
               .join(', ');
-            return `తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, ఏదైనా అంశాన్ని తెరిచి నేరుగా బ్రౌజర్‌లోనే చదవండి, వినండి లేదా చూడండి — డౌన్‌లోడ్ అవసరం లేదు. ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org) వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది; ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు.`;
+            return `తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, ఏదైనా అంశాన్ని తెరిచి నేరుగా బ్రౌజర్‌లోనే చదవండి, వినండి లేదా చూడండి — డౌన్‌లోడ్ అవసరం లేదు. ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది.`;
           },
           skipToBooks: 'ఫలితాలకు వెళ్ళండి',
           homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
@@ -2453,6 +2471,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           moreDesc: 'మరిన్ని',
           lessDesc: 'తక్కువ',
           filterByAuthor: (a) => `${a} — ఈ వ్యక్తి రచనలు చూడండి`,
+          authorPrefix: 'రచన',
           driveAria: (title) => `డ్రైవ్: ${title} (కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)`,
           readAria: (title, fmt) => `${ACTION_LABELS.te[fmt] || ACTION_LABELS.te.book}: ${title}`,
           previewIframeTitle: (title) => `${title} PDF ప్రివ్యూ`,
@@ -2502,19 +2521,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `${label}లో వినండి ↗` : fmt === 'photo' ? `${label}లో చూడండి ↗` : `పూర్తి పాఠ్యం ${label}లో చదవండి ↗`,
           closeLabel: 'మూసివేయి',
-          footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
-          footerCredit: '<strong>మూల జాబితా:</strong> <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> (www.freegurukul.org, NGO Regd. No: 315/2018) రూపొందించిన <em>3500 ఉచిత తెలుగు పుస్తకాలు (V5.0)</em> జాబితాకు ఇది ఒక స్వతంత్ర వెబ్ సూచిక.',
+          footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>డా. సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
           footerSources: (labels) => {
             if (!labels.length) return '';
-            const links = labels
-              .map((l) => {
-                const info = SOURCE_INFO[l];
-                return info
-                  ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>`
-                  : l;
-              })
-              .join(', ');
-            return `<strong>ఇతర మూలాలు:</strong> ఈ జాబితా ${links} నుండి కూడా పుస్తకాలను లింక్ చేస్తుంది.`;
+            const parts = labels.map((l) => {
+              const info = SOURCE_INFO[l];
+              const name = info
+                ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>`
+                : l;
+              return `${name} (${(SOURCE_COUNTS.get(l) || 0).toLocaleString()})`;
+            });
+            return `<strong>మూలాలు:</strong> ఈ జాబితా ${parts.join(', ')} నుండి పుస్తకాలను లింక్ చేసే ఒక స్వతంత్ర వెబ్ సూచిక.`;
           },
           footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు. పుస్తకాలు వాటి మూల వెబ్‌సైట్‌కు నేరుగా లింక్ చేయబడతాయి; పుస్తకాలు మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
         },
@@ -2590,7 +2607,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           te: 'సంగీతం & భక్తి గీతాలు',
           topicsEn: 'Keerthanas, Folk & Light-Music Songs, Gramophone & Radio Recordings',
           topicsTe: 'కీర్తనలు, జానపద & లలిత సంగీత గీతాలు, గ్రామఫోన్ & రేడియో రికార్డింగులు',
-          art: 'collections/literature.jpg', // TODO: needs its own bespoke illustrated cover, reusing literature's for now
+          art: 'collections/literature.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover, reusing literature's for now
           cats: ['Keerthanas (Devotional Songs)', 'Songs & Lyrics'],
         },
         {
@@ -2606,16 +2623,57 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           id: 'society',
           en: 'Society, History & Learning',
           te: 'సమాజం, చరిత్ర & విజ్ఞానం',
-          topicsEn: 'History, Science, Women, Children, Personality & Awareness',
-          topicsTe: 'చరిత్ర, విజ్ఞానం, మహిళలు, పిల్లలు, వ్యక్తిత్వ వికాసం',
+          topicsEn: 'History, Science, Women, Personality & Awareness',
+          topicsTe: 'చరిత్ర, విజ్ఞానం, మహిళలు, వ్యక్తిత్వ వికాసం',
           art: 'collections/society.jpg',
-          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Children'],
+          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development'],
+        },
+        {
+          id: 'children',
+          en: 'Children & Young Readers',
+          te: 'పిల్లలు & యువ పాఠకులు',
+          topicsEn: 'Illustrated epics, moral stories, songs, biographies & science — for young readers',
+          topicsTe: 'చిత్రమైన ఇతిహాసాలు, నీతి కథలు, పాటలు, జీవిత చరిత్రలు & విజ్ఞానం — యువ పాఠకుల కోసం',
+          art: 'collections/society.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover (not society's globe/books)
+          // Cross-cutting pick: age-appropriate items hand-picked from across many subject
+          // categories (not just the "Children" category, which also holds parenting/child-
+          // psychology titles written for adults) — selected by catalog_no, not by category,
+          // so each book still files under its real subject category too.
+          catalogNos: [
+            858, 860, 873, 877, 981, 1041, 1160, 1174, 1260, 1329, 1516, 1775,
+            1878, 1895, 1917, 1927, 1934, 1935, 1975, 1976,
+            2021, 2022, 2025, 2028, 2030, 2047, 2049, 2051, 2054, 2057, 2070, 2080,
+            2081, 2082, 2083, 2084, 2086, 2088, 2089, 2090, 2091, 2092, 2099, 2103,
+            2106, 2111, 2114, 2115, 2119, 2120, 2130,
+            2184, 2308, 2475, 2484,
+            2509, 2511, 2532,
+            2587, 2597, 2691, 2692, 2712, 2776, 2786,
+            2828, 2840, 2842, 2852, 2858, 2863,
+            2870, 2920, 2964, 2983,
+            3033, 3034, 3077, 3078, 3079,
+            3107, 3108, 3152, 3169, 3171,
+            3172, 3179, 3180, 3181, 3182, 3184, 3185, 3186, 3187, 3188, 3189, 3190,
+            3191, 3192, 3193, 3194, 3195, 3196, 3197, 3198, 3199, 3200, 3202, 3203,
+            3204, 3205, 3207, 3208, 3210,
+            3287, 3304, 3307, 3332, 3339, 3341,
+          ],
         },
       ];
 
       const GROUP_BY_ID = new Map();
       const CAT_TO_GROUP = new Map();
       CATEGORY_GROUPS.forEach((g) => {
+        if (g.catalogNos) {
+          // Cross-cutting group: membership is a hand-picked set of catalog numbers
+          // spanning many categories, not a partition of whole categories — so books
+          // in it stay filed under (and findable via) their own real subject category.
+          g.indices = [];
+          g.indexSet = new Set();
+          g.noSet = new Set(g.catalogNos);
+          g.count = g.catalogNos.length;
+          GROUP_BY_ID.set(g.id, g);
+          return;
+        }
         const indices = [];
         let total = 0;
         g.cats.forEach((name) => {
@@ -2640,7 +2698,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const fmt = FORMAT_INFO[state.format];
         let n = 0;
         for (const b of BOOKS) {
-          if (g.indexSet.has(b.catIdx) && fmt.matches(b.contentFormat)) n++;
+          const inGroup = g.noSet ? g.noSet.has(b.no) : g.indexSet.has(b.catIdx);
+          if (inGroup && fmt.matches(b.contentFormat)) n++;
         }
         return n;
       }
@@ -2808,7 +2867,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         previewMedia: document.getElementById('previewMedia'),
         modalHint: document.getElementById('modalHint'),
         footerCreator: document.getElementById('footerCreator'),
-        footerCredit: document.getElementById('footerCredit'),
         footerSources: document.getElementById('footerSources'),
         footerDisclaimer: document.getElementById('footerDisclaimer'),
         backToTopBtn: document.getElementById('backToTopBtn'),
@@ -3149,8 +3207,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.backToTopBtn.setAttribute('aria-label', t.backToTop);
         el.backToTopBtn.title = t.backToTop;
         el.footerCreator.innerHTML = t.footerCreator;
-        el.footerCredit.innerHTML = t.footerCredit;
-        el.footerSources.innerHTML = t.footerSources(EXTERNAL_SOURCE_LABELS);
+        el.footerSources.innerHTML = t.footerSources(ALL_SOURCE_LABELS_BY_CONTRIBUTION);
         el.footerDisclaimer.innerHTML = t.footerDisclaimer;
 
         el.langEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
@@ -3304,10 +3361,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
         let catFilter = null;
         let groupFilterSet = null;
+        let groupNoSet = null;
         if (state.category !== 'all') {
           if (state.category.startsWith('group:')) {
             const g = GROUP_BY_ID.get(state.category.slice(6));
-            if (g) groupFilterSet = g.indexSet;
+            if (g) {
+              if (g.noSet) groupNoSet = g.noSet;
+              else groupFilterSet = g.indexSet;
+            }
           } else {
             catFilter = Number(state.category);
           }
@@ -3317,6 +3378,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
+          if (groupNoSet !== null && !groupNoSet.has(b.no)) return false;
           if (catFilter !== null && b.catIdx !== catFilter) return false;
           if (tokens.length > 0) {
             for (let i = 0; i < tokens.length; i++) {
@@ -3506,7 +3568,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             authBtn.className = 'book-author-btn';
             authBtn.lang = authorIsTe ? 'te' : 'en';
             authBtn.dataset.authorQuery = extractAuthorQuery(authorText);
-            authBtn.textContent = authorText;
+            // A plain name on its own line can be mistaken for another title variant,
+            // especially when the title itself is a person's name (e.g. a biography) —
+            // a small "by"/"రచన:" prefix removes the ambiguity without reading clinically.
+            const prefixSpan = document.createElement('span');
+            prefixSpan.className = 'book-author-prefix';
+            prefixSpan.textContent = state.lang === 'te' ? `${t.authorPrefix}: ` : `${t.authorPrefix} `;
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = authorText;
+            authBtn.append(prefixSpan, nameSpan);
             authBtn.setAttribute('aria-label', t.filterByAuthor(authorText));
             authBtn.title = t.filterByAuthor(authorText);
             authRow.append(authBtn);

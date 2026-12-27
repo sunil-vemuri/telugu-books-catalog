@@ -5,22 +5,40 @@
       "catalog_no": 2296,
       "blurb_en": "Gurajada Apparao's landmark satirical play, a cornerstone of modern Telugu literature and social reform.",
       "blurb_te": "గురజాడ అప్పారావు రచించిన ఆధునిక తెలుగు సాహిత్యానికి, సాంఘిక సంస్కరణకు మూలస్తంభమైన వ్యంగ్య నాటకం.",
-      "date_trigger": { "month": 9, "day": 21, "label_en": "Gurajada Apparao's birth anniversary", "label_te": "గురజాడ అప్పారావు జయంతి", "needs_verification": true }
+      "date_trigger": {
+        "month": 9,
+        "day": 21,
+        "label_en": "Gurajada Apparao's birth anniversary",
+        "label_te": "గురజాడ అప్పారావు జయంతి",
+        "needs_verification": true
+      }
     },
     {
       "catalog_no": 2310,
       "blurb_en": "Viswanatha Satyanarayana's celebrated mythological drama, later adapted into a classic Telugu film.",
       "blurb_te": "విశ్వనాథ సత్యనారాయణ రచించిన ప్రసిద్ధ పౌరాణిక నాటకం, తరువాత సుప్రసిద్ధ తెలుగు చలనచిత్రంగా మలచబడింది.",
-      "date_trigger": { "month": 9, "day": 10, "label_en": "Viswanatha Satyanarayana's birth anniversary", "label_te": "విశ్వనాథ సత్యనారాయణ జయంతి", "needs_verification": true }
+      "date_trigger": {
+        "month": 9,
+        "day": 10,
+        "label_en": "Viswanatha Satyanarayana's birth anniversary",
+        "label_te": "విశ్వనాథ సత్యనారాయణ జయంతి",
+        "needs_verification": true
+      }
     },
     {
       "catalog_no": 9044,
       "blurb_en": "A social-reform novel by Kandukuri Veeresalingam, often called the father of the modern Telugu novel.",
       "blurb_te": "ఆధునిక తెలుగు నవలకు పితామహుడిగా పరిగణించబడే కందుకూరి వీరేశలింగం రచించిన సాంఘిక సంస్కరణ నవల.",
-      "date_trigger": { "month": 4, "day": 16, "label_en": "Kandukuri Veeresalingam's birth anniversary", "label_te": "కందుకూరి వీరేశలింగం జయంతి", "needs_verification": true }
+      "date_trigger": {
+        "month": 4,
+        "day": 16,
+        "label_en": "Kandukuri Veeresalingam's birth anniversary",
+        "label_te": "కందుకూరి వీరేశలింగం జయంతి",
+        "needs_verification": true
+      }
     },
     {
-      "catalog_no": 9573,
+      "catalog_no": 9673,
       "blurb_en": "A spotlight on Chilakamarthi Lakshminarasimham, prolific poet, novelist, and playwright who wrote an early Telugu patriotic anthem.",
       "blurb_te": "తొలి తెలుగు దేశభక్తి గీతాన్ని రచించిన కవి, నవలా రచయిత, నాటక కర్త చిలకమర్తి లక్ష్మీనరసింహంపై ప్రత్యేక వీక్షణం.",
       "date_trigger": null
@@ -32,7 +50,7 @@
       "date_trigger": null
     },
     {
-      "catalog_no": 9579,
+      "catalog_no": 9679,
       "blurb_en": "A spotlight on Sankarambadi Sundaracharya, the poet who wrote \"Maa Telugu Thalliki,\" the Telugu state song.",
       "blurb_te": "తెలుగు రాష్ట్ర గీతం \"మా తెలుగు తల్లికి\" రచయిత శంకరంబాడి సుందరాచారిపై ప్రత్యేక వీక్షణం.",
       "date_trigger": null
@@ -59,146 +77,229 @@
       "catalog_no": 3068,
       "blurb_en": "The complete four-volume autobiography of Andhra Kesari Tanguturi Prakasam Pantulu, freedom fighter and former Chief Minister.",
       "blurb_te": "స్వాతంత్ర్య సమరయోధుడు, మాజీ ముఖ్యమంత్రి ఆంధ్రకేసరి టంగుటూరి ప్రకాశం పంతులు రచించిన నాలుగు సంపుటాల ఆత్మకథ.",
-      "date_trigger": { "month": 8, "day": 23, "label_en": "Tanguturi Prakasam's birth anniversary", "label_te": "టంగుటూరి ప్రకాశం జయంతి", "needs_verification": true }
+      "date_trigger": {
+        "month": 8,
+        "day": 23,
+        "label_en": "Tanguturi Prakasam's birth anniversary",
+        "label_te": "టంగుటూరి ప్రకాశం జయంతి",
+        "needs_verification": true
+      }
     },
     {
       "catalog_no": 9056,
       "blurb_en": "Charles Philip Brown's pioneering 19th-century grammar of Telugu, foundational to the modern study of the language.",
       "blurb_te": "ఆధునిక తెలుగు భాషాధ్యయనానికి పునాది వేసిన ఛార్ల్స్ ఫిలిప్ బ్రౌన్ 19వ శతాబ్దపు తెలుగు వ్యాకరణ గ్రంథం.",
-      "date_trigger": { "month": 11, "day": 10, "label_en": "Charles Philip Brown's birth anniversary", "label_te": "ఛార్ల్స్ ఫిలిప్ బ్రౌన్ జయంతి", "needs_verification": true }
+      "date_trigger": {
+        "month": 11,
+        "day": 10,
+        "label_en": "Charles Philip Brown's birth anniversary",
+        "label_te": "ఛార్ల్స్ ఫిలిప్ బ్రౌన్ జయంతి",
+        "needs_verification": true
+      }
     }
   ],
   "calendar_themes": [
     {
-      "month": 1, "day": 15,
+      "month": 1,
+      "day": 15,
       "title_en": "Sankranti",
       "title_te": "సంక్రాంతి",
       "blurb_en": "Andhra & Telangana's biggest harvest festival — celebrated here with real digitized folk gramophone recordings from maganti.org's archive.",
       "blurb_te": "ఆంధ్ర, తెలంగాణ ప్రజల అతిపెద్ద పంట పండుగ — మాగంటి.ఆర్గ్ ఆర్కైవ్ నుండి నిజమైన డిజిటైజ్ చేసిన జానపద గ్రామఫోన్ రికార్డులతో జరుపుకుందాం.",
-      "catalog_nos": [9558, 9560],
+      "catalog_nos": [
+        9658,
+        9660
+      ],
       "needs_verification": true
     },
     {
-      "month": 2, "day": 4,
+      "month": 2,
+      "day": 4,
       "title_en": "World Cancer Day",
       "title_te": "ప్రపంచ క్యాన్సర్ దినోత్సవం",
       "blurb_en": "Tobacco use is the single largest preventable cancer risk — a look at the catalog's anti-smoking awareness series and public-health writing.",
       "blurb_te": "పొగాకు వాడకం నివారించదగిన క్యాన్సర్ ప్రమాదాలలో అతిపెద్దది — ఈ సేకరణలోని పొగత్రాగటం వ్యతిరేక అవగాహన శ్రేణి, ప్రజారోగ్య రచనలపై ఒక వీక్షణం.",
-      "catalog_nos": [3446, 3447, 3448, 9004],
+      "catalog_nos": [
+        3446,
+        3447,
+        3448,
+        9004
+      ],
       "needs_verification": false
     },
     {
-      "month": 2, "day": 28,
+      "month": 2,
+      "day": 28,
       "title_en": "National Science Day (Raman Effect)",
       "title_te": "జాతీయ విజ్ఞాన శాస్త్ర దినోత్సవం (రామన్ ఎఫెక్ట్)",
       "blurb_en": "Marking C.V. Raman's 1928 discovery with the catalog's Telugu astronomy, cosmology, and children's science writing.",
       "blurb_te": "సి.వి.రామన్ 1928లో చేసిన ఆవిష్కరణ సందర్భంగా, ఈ సేకరణలోని తెలుగు ఖగోళశాస్త్రం, విశ్వశాస్త్రం, బాలల విజ్ఞాన రచనలపై ఒక వీక్షణం.",
-      "catalog_nos": [3310, 3320, 3281, 3332, 3341],
+      "catalog_nos": [
+        3310,
+        3320,
+        3281,
+        3332,
+        3341
+      ],
       "needs_verification": false
     },
     {
-      "month": 4, "day": 22,
+      "month": 4,
+      "day": 22,
       "title_en": "Earth Day",
       "title_te": "భూమి దినోత్సవం",
       "blurb_en": "Observed across Andhra Pradesh and Telangana with tree-planting drives — paired here with the catalog's air-pollution and wildlife awareness writing.",
       "blurb_te": "ఆంధ్రప్రదేశ్, తెలంగాణలో మొక్కలు నాటే కార్యక్రమాలతో జరుపుకునే ఈ దినోత్సవం సందర్భంగా, వాయు కాలుష్యం, వన్యప్రాణుల అవగాహనపై ఈ సేకరణలోని రచనలు.",
-      "catalog_nos": [3416, 3418],
+      "catalog_nos": [
+        3416,
+        3418
+      ],
       "needs_verification": false
     },
     {
-      "month": 6, "day": 5,
+      "month": 6,
+      "day": 5,
       "title_en": "World Environment Day",
       "title_te": "ప్రపంచ పర్యావరణ దినోత్సవం",
       "blurb_en": "India's Ministry of Environment leads official observances each year — here, the catalog's global-warming, afforestation, and plastic-pollution awareness writing.",
       "blurb_te": "భారత పర్యావరణ మంత్రిత్వ శాఖ ప్రతి సంవత్సరం అధికారికంగా జరుపుకునే ఈ దినోత్సవం సందర్భంగా, గ్లోబల్ వార్మింగ్, అడవుల పెంపకం, ప్లాస్టిక్ కాలుష్యంపై ఈ సేకరణలోని అవగాహన రచనలు.",
-      "catalog_nos": [3425, 3433, 3429],
+      "catalog_nos": [
+        3425,
+        3433,
+        3429
+      ],
       "needs_verification": false
     },
     {
-      "month": 6, "day": 14,
+      "month": 6,
+      "day": 14,
       "title_en": "World Blood Donor Day",
       "title_te": "ప్రపంచ రక్తదాన దినోత్సవం",
       "blurb_en": "A look at the catalog's blood- and organ-donation awareness writing — the gift of life, two ways.",
       "blurb_te": "రక్తదానం, అవయవదానంపై ఈ సేకరణలోని అవగాహన రచనలు — జీవితాన్ని దానం చేసే రెండు మార్గాలు.",
-      "catalog_nos": [3419, 3428],
+      "catalog_nos": [
+        3419,
+        3428
+      ],
       "needs_verification": false
     },
     {
-      "month": 8, "day": 2, "year": 2027,
+      "month": 8,
+      "day": 2,
+      "year": 2027,
       "title_en": "2027 Solar Eclipse (partial, visible from western India)",
       "title_te": "2027 సూర్యగ్రహణం (పాక్షికం, పశ్చిమ భారతదేశంలో కనిపిస్తుంది)",
       "blurb_en": "A partial solar eclipse crosses western India this afternoon — a good day to revisit the catalog's Telugu astronomy and cosmology writing.",
       "blurb_te": "ఈ రోజు మధ్యాహ్నం పశ్చిమ భారతదేశంలో పాక్షిక సూర్యగ్రహణం కనిపిస్తుంది — ఈ సేకరణలోని తెలుగు ఖగోళశాస్త్ర రచనలను మళ్ళీ చూడటానికి మంచి రోజు.",
-      "catalog_nos": [3310, 3320, 3281],
+      "catalog_nos": [
+        3310,
+        3320,
+        3281
+      ],
       "needs_verification": true
     },
     {
-      "month": 8, "day": 29,
+      "month": 8,
+      "day": 29,
       "title_en": "Telugu Language Day (Telugu Bhasha Dinotsavam)",
       "title_te": "తెలుగు భాషా దినోత్సవం",
       "blurb_en": "Marking Gidugu Venkata Ramamurthy's birthday with his own landmark essays advocating spoken, everyday Telugu as the language of writing.",
       "blurb_te": "గిడుగు వెంకట రామమూర్తి జయంతి సందర్భంగా, వ్యావహారిక తెలుగును రచనా భాషగా ప్రతిపాదించిన ఆయన స్వీయ చారిత్రాత్మక వ్యాసాలు.",
-      "catalog_nos": [3267],
+      "catalog_nos": [
+        3267
+      ],
       "needs_verification": true
     },
     {
-      "month": 9, "day": 8,
+      "month": 9,
+      "day": 8,
       "title_en": "International Literacy Day",
       "title_te": "అంతర్జాతీయ అక్షరాస్యతా దినోత్సవం",
       "blurb_en": "A look at the catalog's writing on education and child development, including a historic 1946 Telugu children's encyclopedia.",
       "blurb_te": "1946 నాటి చారిత్రాత్మక తెలుగు బాలల విజ్ఞాన సర్వస్వంతో సహా, విద్య, బాలల వికాసంపై ఈ సేకరణలోని రచనలు.",
-      "catalog_nos": [3463, 3173, 3182],
+      "catalog_nos": [
+        3463,
+        3173,
+        3182
+      ],
       "needs_verification": false
     },
     {
-      "month": 12, "day": 15,
+      "month": 12,
+      "day": 15,
       "title_en": "Potti Sreeramulu's Death Anniversary (Atmarpana Dinam)",
       "title_te": "పొట్టి శ్రీరాములు వర్ధంతి (ఆత్మార్పణ దినం)",
       "blurb_en": "Remembering the fast-unto-death that led to the creation of Andhra State in 1953, through his biography in the catalog.",
       "blurb_te": "1953లో ఆంధ్ర రాష్ట్ర ఏర్పాటుకు దారితీసిన ఆమరణ నిరాహారదీక్ష జ్ఞాపకార్థం, ఈ సేకరణలోని ఆయన జీవిత చరిత్ర గ్రంథం ద్వారా.",
-      "catalog_nos": [3072],
+      "catalog_nos": [
+        3072
+      ],
       "needs_verification": false
     },
     {
-      "month": 12, "day": 22,
+      "month": 12,
+      "day": 22,
       "title_en": "National Mathematics Day (Ramanujan's birthday)",
       "title_te": "జాతీయ గణిత దినోత్సవం (రామానుజన్ జయంతి)",
       "blurb_en": "Including an essay collection on Ramanujan by the catalog's own co-curator, Prof. Rao Vemuri, alongside the catalog's other Telugu mathematics writing.",
       "blurb_te": "ఈ సేకరణ సహ-నిర్వాహకులు ప్రొ. రావు వేమూరి రచించిన రామానుజన్‌పై వ్యాస సంపుటితో సహా, ఇతర తెలుగు గణిత రచనలు.",
-      "catalog_nos": [9039, 1307, 3335],
+      "catalog_nos": [
+        9039,
+        1307,
+        3335
+      ],
       "needs_verification": false
     },
     {
-      "month": 3, "day": 6, "needs_verification": true,
+      "month": 3,
+      "day": 6,
+      "needs_verification": true,
       "title_en": "Maha Shivaratri",
       "title_te": "మహా శివరాత్రి",
       "blurb_en": "A night of fasting and vigil for Lord Shiva — with a TTD Dharmaprachara Parishat booklet on the festival's meaning and observances.",
       "blurb_te": "శివునికి ఉపవాస, జాగరణ రాత్రి సందర్భంగా, ఈ పండుగ ఆంతర్యం, ఆచారాలపై తితిదే ధర్మప్రచార పరిషత్ ప్రచురించిన గ్రంథం.",
-      "catalog_nos": [208]
+      "catalog_nos": [
+        208
+      ]
     },
     {
-      "month": 4, "day": 15, "needs_verification": true,
+      "month": 4,
+      "day": 15,
+      "needs_verification": true,
       "title_en": "Rama Navami",
       "title_te": "శ్రీరామనవమి",
       "blurb_en": "Lord Rama's birthday — with a TTD Dharmaprachara Parishat booklet on its puranic background and devotional observances.",
       "blurb_te": "శ్రీరాముని జన్మదినం సందర్భంగా, దీని పౌరాణిక నేపథ్యం, భక్తి ఆచారాలపై తితిదే ధర్మప్రచార పరిషత్ ప్రచురించిన గ్రంథం.",
-      "catalog_nos": [205]
+      "catalog_nos": [
+        205
+      ]
     },
     {
-      "month": 8, "day": 24, "needs_verification": true,
+      "month": 8,
+      "day": 24,
+      "needs_verification": true,
       "title_en": "Krishna Janmashtami",
       "title_te": "కృష్ణాష్టమి",
       "blurb_en": "Lord Krishna's birthday — with the complete twelve-Skandha Srimad Bhagavatam and an illustrated children's retelling of the same story.",
       "blurb_te": "శ్రీకృష్ణుని జన్మదినం సందర్భంగా, సంపూర్ణ ద్వాదశ స్కంధ శ్రీమద్భాగవతం, అదే కథను పిల్లలకు చిత్రాలతో వివరించిన గ్రంథం.",
-      "catalog_nos": [1156, 1160]
+      "catalog_nos": [
+        1156,
+        1160
+      ]
     },
     {
-      "month": 11, "day": 14, "needs_verification": false,
+      "month": 11,
+      "day": 14,
+      "needs_verification": false,
       "title_en": "Children's Day (Bal Diwas)",
       "title_te": "బాలల దినోత్సవం",
       "blurb_en": "Marking Jawaharlal Nehru's birthday — a look at the catalog's parenting guides, children's verse, and story readers.",
       "blurb_te": "జవహర్‌లాల్ నెహ్రూ జయంతి సందర్భంగా, ఈ సేకరణలోని శిశు పెంపక గ్రంథాలు, బాలల పద్యాలు, కథా పాఠ్య పుస్తకాలపై ఒక వీక్షణం.",
-      "catalog_nos": [3174, 3180, 3185]
+      "catalog_nos": [
+        3174,
+        3180,
+        3185
+      ]
     }
   ]
 }
