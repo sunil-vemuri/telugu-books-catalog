@@ -10865,22 +10865,6 @@
    "content_format": "essay"
   },
   {
-   "catalog_no": 10180,
-   "category": "వ్యాసాలు & సమీక్షలు",
-   "category_en": "Essays & Criticism",
-   "telugu_title": "మా లిఖ",
-   "english_title": "Maa Likha",
-   "pages": 0,
-   "size_mb": 0,
-   "drive_id": "",
-   "source_type": "external",
-   "external_url": "https://eemaata.com/em/issues/200001/96.html",
-   "source_label": "eemaata",
-   "source_id": "96",
-   "date_added": "2026-12-27",
-   "content_format": "essay"
-  },
-  {
    "catalog_no": 10181,
    "category": "కథలు",
    "category_en": "Stories",
@@ -70846,7 +70830,7 @@
    "source_label": "eemaata",
    "source_id": "42000",
    "date_added": "2026-12-27",
-   "content_format": "essay"
+   "content_format": "audio"
   },
   {
    "catalog_no": 13929,
@@ -70878,7 +70862,7 @@
    "source_label": "eemaata",
    "source_id": "42009",
    "date_added": "2026-12-27",
-   "content_format": "essay"
+   "content_format": "audio"
   },
   {
    "catalog_no": 13931,
@@ -78773,14 +78757,6 @@
    "author_en": "Vinnakota Ravisankar",
    "desc_en": "Essay on how a subject becomes poetry, discussing illumination, contrast, timing, romanticising and sentiment, with examples from Ismail, Siva Reddy, C. Narayana Reddy and Sikhamani.",
    "desc_te": "ఒక వస్తువు కవిత్వంగా ఎలా మారుతుందో ఇస్మాయిల్‌, శివారెడ్డి, సి. నారాయణరెడ్డి, శిఖామణిల కవితల ఉదాహరణలతో, వెలుగు, వైరుధ్యం, సమయస్ఫూర్తి, కాల్పనికత, అనుభూతి వంటి అంశాల ద్వారా వివరించే వ్యాసం."
-  },
-  "10180": {
-   "rights_status": "link-only-unknown",
-   "author_te": "వెల్చేరు నారాయణరావు",
-   "year": "2000",
-   "author_en": "Velcheru Narayana Rao",
-   "desc_en": "Reflection on language and meaning in Pattabhi's verse, drawing on Nannaya, Srinatha and Pingali Surana before a stanza-by-stanza reading of the poem \"Chaina Yuvati\".",
-   "desc_te": "నన్నయ, శ్రీనాథుడు, పింగళి సూరనల ప్రస్తావనతో భాషకూ అర్థానికీ ఉన్న సంబంధాన్ని చర్చించి, పఠాభి \"చైనా యువతి\" కవితను చరణం చరణంగా వ్యాఖ్యానించే వ్యాసం."
   },
   "10181": {
    "rights_status": "link-only-unknown",
