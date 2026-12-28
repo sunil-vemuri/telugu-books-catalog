@@ -2231,9 +2231,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       const FORMAT_INFO = {
-        text: { icon: '📖', en: 'Books & Essays', te: 'పుస్తకాలు & వ్యాసాలు', matches: (f) => f === 'book' || f === 'essay' },
+        book: { icon: '📖', en: 'Books', te: 'పుస్తకాలు', matches: (f) => f === 'book' },
+        essay: { icon: '📄', en: 'Essays & Articles', te: 'వ్యాసాలు', matches: (f) => f === 'essay' },
         audio: { icon: '🎵', en: 'Music & Audio', te: 'సంగీతం & ఆడియో', matches: (f) => f === 'audio' },
         photo: { icon: '🖼️', en: 'Photo Gallery', te: 'చిత్ర మాలిక', matches: (f) => f === 'photo' },
+      };
+      const FORMAT_COUNTS = {
+        book: BOOKS.filter((b) => b.contentFormat === 'book').length,
+        essay: BOOKS.filter((b) => b.contentFormat === 'essay').length,
+        audio: BOOKS.filter((b) => b.contentFormat === 'audio').length,
+        photo: BOOKS.filter((b) => b.contentFormat === 'photo').length,
       };
 
       // Spotlight section — a hand-picked overlay (today's date-triggered pick(s)
@@ -2300,6 +2307,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Project Gutenberg': { en: 'Project Gutenberg', te: 'ప్రాజెక్ట్ గుటెన్‌బర్గ్', url: 'https://www.gutenberg.org' },
         'maganti.org': { en: 'maganti.org', te: 'మాగంటి.ఆర్గ్', url: 'http://www.maganti.org' },
         'Internet Archive (DLI)': { en: 'Internet Archive (Digital Library of India)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (డిజిటల్ లైబ్రరీ ఆఫ్ ఇండియా)', url: 'https://archive.org/details/digitallibraryindia' },
+        'eemaata': { en: 'eemaata (ఈమాట)', te: 'ఈమాట', url: 'https://eemaata.com' },
       };
       const EXTERNAL_SOURCE_LABELS = Array.from(
         new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
@@ -2329,7 +2337,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         en: {
           pageTitle: 'Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం',
           siteTitle: 'Free Telugu Library',
-          siteSubtitle: (n) => `${n.toLocaleString()} free Telugu books, essays, music & photo archives — search, read, listen & view instantly in your browser`,
+          siteSubtitle: (c) => `${c.book.toLocaleString()} free Telugu books, ${c.essay.toLocaleString()} essays & articles, ${c.audio.toLocaleString()} recordings & ${c.photo.toLocaleString()} photo sets — search, read, listen & view instantly in your browser`,
           introSummary: (n, cats) =>
             `It spans <strong>${cats} categories</strong> and every format — epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
           introSource: (labels) => {
@@ -2437,7 +2445,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         te: {
           pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
           siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
-          siteSubtitle: (n) => `${n.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, వ్యాసాలు, సంగీతం & చిత్ర సంపద — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
+          siteSubtitle: (c) => `${c.book.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, ${c.essay.toLocaleString()} వ్యాసాలు, ${c.audio.toLocaleString()} ఆడియో రికార్డింగులు & ${c.photo.toLocaleString()} చిత్ర సంపద — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
           introSummary: (n, cats) =>
             `ఇది <strong>${cats} విభాగాలలో</strong> ప్రతి రూపంలోనూ — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన వంటి అంశాలను కలిగి ఉంది.`,
           introSource: (labels) => {
@@ -2606,7 +2614,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           topicsEn: 'Poets, Stories, Shatakalu, Dramas, Kavyalu',
           topicsTe: 'కవులు, కథలు, శతకాలు, నాటకాలు, కావ్యాలు',
           art: 'collections/literature.jpg',
-          cats: ['Poets', 'Stories', 'Shatakalu (Century Verses)', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
+          cats: ['Poets', 'Stories', 'Essays & Criticism', 'Shatakalu (Century Verses)', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
         },
         {
           id: 'music',
@@ -2910,6 +2918,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Poets': ['#5e2961', '#38153b', 'quill'],
         'Ramayana': ['#b53d1d', '#75210c', 'sun'],
         'Stories': ['#1b6066', '#0e393d', 'book'],
+        'Essays & Criticism': ['#4b5c2e', '#2b351a', 'quill'],
         'Keerthanas (Devotional Songs)': ['#8c244c', '#57132d', 'music'],
         'Biographies': ['#5c3c28', '#362114', 'star'],
         'Vedas': ['#915c10', '#593606', 'scroll'],
@@ -3050,6 +3059,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Stories': [
           'Classic Telugu short-story collections, folklore, Vikramarka & Tenali Rama tales, humorous sketches, and moral narratives.',
           'తెలుగు కథా సంపుటాలు, జానపద కథలు, తెనాలి రామకృష్ణ, విక్రమార్క కథలు మరియు హాస్య-నీతి కథలు.',
+        ],
+        'Essays & Criticism': [
+          'General-interest essays, literary criticism, cultural commentary, tributes and profiles of writers — mostly from contemporary Telugu magazines and journals.',
+          'సాధారణ వ్యాసాలు, సాహిత్య విమర్శ, సాంస్కృతిక వ్యాఖ్యానం, రచయితలపై నివాళులు మరియు పరిచయ వ్యాసాలు — ఎక్కువగా ఆధునిక తెలుగు పత్రికల నుండి.',
         ],
         'Upanishads': [
           'Telugu translations and commentaries on the principal Upanishads (Isha, Kena, Katha, Mundaka, Mandukya, Taittiriya, Chandogya, Brihadaranyaka) — the philosophical heart of Vedanta.',
@@ -3199,7 +3212,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.sortLabel.textContent = t.sortLabel;
         el.subChips.setAttribute('aria-label', t.subCatsLabel);
         el.siteTitle.textContent = t.siteTitle;
-        el.siteSubtitle.textContent = t.siteSubtitle(BOOKS.length);
+        el.siteSubtitle.textContent = t.siteSubtitle(FORMAT_COUNTS);
         el.introSummary.innerHTML = t.introSummary(BOOKS.length, CATEGORIES.length);
         el.introSource.innerHTML = t.introSource(CREDITED_SOURCE_LABELS);
         el.searchInput.placeholder = t.searchPlaceholder;
@@ -3309,7 +3322,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           chip.type = 'button';
           chip.className = 'chip';
           chip.dataset.format = key;
-          chip.innerHTML = `<span aria-hidden="true">${info.icon} </span><span>${state.lang === 'te' ? info.te : info.en}</span>`;
+          const fmtLabel = state.lang === 'te' ? info.te : info.en;
+          chip.innerHTML = `<span aria-hidden="true">${info.icon} </span><span>${fmtLabel} (${FORMAT_COUNTS[key].toLocaleString()})</span>`;
           chip.setAttribute('aria-pressed', String(state.format === key));
           el.formatChips.appendChild(chip);
         });

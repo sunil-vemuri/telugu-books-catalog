@@ -13,7 +13,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/jyotirlinga.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jyotirlinga"
     },
     {
       "catalog_no": 9301,
@@ -27,7 +28,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/vinayaka.doc",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vinayaka"
     },
     {
       "catalog_no": 9302,
@@ -41,7 +43,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/trinetrudu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "trinetrudu"
     },
     {
       "catalog_no": 9303,
@@ -55,7 +58,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/sreerama.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sreerama"
     },
     {
       "catalog_no": 9304,
@@ -69,7 +73,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/venkateswara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "venkateswara"
     },
     {
       "catalog_no": 9305,
@@ -83,7 +88,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/narasimha.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "narasimha"
     },
     {
       "catalog_no": 9306,
@@ -97,7 +103,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/subrahmanya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "subrahmanya"
     },
     {
       "catalog_no": 9307,
@@ -111,7 +118,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/durga.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "durga"
     },
     {
       "catalog_no": 9308,
@@ -125,7 +133,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/aditya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "aditya"
     },
     {
       "catalog_no": 9309,
@@ -139,7 +148,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/navagraha.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "navagraha"
     },
     {
       "catalog_no": 9310,
@@ -153,7 +163,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/suktavali1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "suktavali1"
     },
     {
       "catalog_no": 9311,
@@ -167,7 +178,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/durgasuktam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "durgasuktam"
     },
     {
       "catalog_no": 9312,
@@ -181,7 +193,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sivanandalahari.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivanandalahari"
     },
     {
       "catalog_no": 9313,
@@ -195,7 +208,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/soundaryalahari.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "soundaryalahari"
     },
     {
       "catalog_no": 9314,
@@ -209,7 +223,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/mantrapushpam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mantrapushpam"
     },
     {
       "catalog_no": 9315,
@@ -223,7 +238,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/bhajagovindam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "bhajagovindam"
     },
     {
       "catalog_no": 9316,
@@ -237,7 +253,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/satyanarayanaswami.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "satyanarayanaswami"
     },
     {
       "catalog_no": 9317,
@@ -251,7 +268,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/kanakadhaara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kanakadhaara"
     },
     {
       "catalog_no": 9318,
@@ -265,7 +283,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/saiashtottaram.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "saiashtottaram"
     },
     {
       "catalog_no": 9319,
@@ -279,7 +298,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/gayatriashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gayatriashtottara"
     },
     {
       "catalog_no": 9320,
@@ -293,7 +313,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/namakamchamakam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "namakamchamakam"
     },
     {
       "catalog_no": 9321,
@@ -307,7 +328,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/govindanama.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "govindanama"
     },
     {
       "catalog_no": 9322,
@@ -321,7 +343,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ganeshapancharatna.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ganeshapancharatna"
     },
     {
       "catalog_no": 9323,
@@ -335,7 +358,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/vishnustotram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vishnustotram"
     },
     {
       "catalog_no": 9324,
@@ -349,7 +373,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/sivasahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivasahasram"
     },
     {
       "catalog_no": 9325,
@@ -363,7 +388,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/lalitha.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalitha"
     },
     {
       "catalog_no": 9326,
@@ -377,7 +403,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ramasahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramasahasram"
     },
     {
       "catalog_no": 9327,
@@ -391,7 +418,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ganapatisahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ganapatisahasram"
     },
     {
       "catalog_no": 9328,
@@ -405,7 +433,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/subrahmanyasahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "subrahmanyasahasram"
     },
     {
       "catalog_no": 9329,
@@ -419,7 +448,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/saraswathi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "saraswathi"
     },
     {
       "catalog_no": 9330,
@@ -433,7 +463,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/anjaneyasahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "anjaneyasahasram"
     },
     {
       "catalog_no": 9331,
@@ -447,7 +478,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/durgasahasram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "durgasahasram"
     },
     {
       "catalog_no": 9332,
@@ -461,7 +493,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/kakadaarathi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kakadaarathi"
     },
     {
       "catalog_no": 9333,
@@ -475,7 +508,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/madhyahnaarathi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "madhyahnaarathi"
     },
     {
       "catalog_no": 9334,
@@ -489,7 +523,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/shejarathi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "shejarathi"
     },
     {
       "catalog_no": 9335,
@@ -503,7 +538,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/saibaba/satcharitraindex.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "satcharitraindex"
     },
     {
       "catalog_no": 9336,
@@ -517,7 +553,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/hanuma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "hanuma"
     },
     {
       "catalog_no": 9337,
@@ -531,7 +568,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/hanumanchalisamsr.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "hanumanchalisamsr"
     },
     {
       "catalog_no": 9338,
@@ -545,7 +583,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/purushasuktam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "purushasuktam"
     },
     {
       "catalog_no": 9339,
@@ -559,7 +598,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/narayanasuktam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "narayanasuktam"
     },
     {
       "catalog_no": 9340,
@@ -573,7 +613,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sivapanchakshari.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivapanchakshari"
     },
     {
       "catalog_no": 9341,
@@ -587,7 +628,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/kalabhairava.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kalabhairava"
     },
     {
       "catalog_no": 9342,
@@ -601,7 +643,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sivatandava.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivatandava"
     },
     {
       "catalog_no": 9343,
@@ -615,7 +658,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/suryashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "suryashtottara"
     },
     {
       "catalog_no": 9344,
@@ -629,7 +673,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/chandrashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chandrashtottara"
     },
     {
       "catalog_no": 9345,
@@ -643,7 +688,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/angrakashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "angrakashtottara"
     },
     {
       "catalog_no": 9346,
@@ -657,7 +703,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/budhashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "budhashtottara"
     },
     {
       "catalog_no": 9347,
@@ -671,7 +718,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sukrashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sukrashtottara"
     },
     {
       "catalog_no": 9348,
@@ -685,7 +733,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/rahuashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rahuashtottara"
     },
     {
       "catalog_no": 9349,
@@ -699,7 +748,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ketuashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ketuashtottara"
     },
     {
       "catalog_no": 9350,
@@ -713,7 +763,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/subrahmanyashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "subrahmanyashtottara"
     },
     {
       "catalog_no": 9351,
@@ -727,7 +778,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/valliashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "valliashtottara"
     },
     {
       "catalog_no": 9352,
@@ -741,7 +793,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/devasenashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "devasenashtottara"
     },
     {
       "catalog_no": 9353,
@@ -755,7 +808,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ardhanari.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ardhanari"
     },
     {
       "catalog_no": 9354,
@@ -769,7 +823,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/saniashtottara.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "saniashtottara"
     },
     {
       "catalog_no": 9355,
@@ -783,7 +838,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sivashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivashtottara"
     },
     {
       "catalog_no": 9356,
@@ -797,7 +853,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ramashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramashtottara"
     },
     {
       "catalog_no": 9357,
@@ -811,7 +868,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/anjaneyashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "anjaneyashtottara"
     },
     {
       "catalog_no": 9358,
@@ -825,7 +883,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/venkateshashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "venkateshashtottara"
     },
     {
       "catalog_no": 9359,
@@ -839,7 +898,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/vishnuashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vishnuashtottara"
     },
     {
       "catalog_no": 9360,
@@ -853,7 +913,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/lakshmiashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lakshmiashtottara"
     },
     {
       "catalog_no": 9361,
@@ -867,7 +928,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/krishnashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "krishnashtottara"
     },
     {
       "catalog_no": 9362,
@@ -881,7 +943,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/durgaashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "durgaashtottara"
     },
     {
       "catalog_no": 9363,
@@ -895,7 +958,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/gauriashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gauriashtottara"
     },
     {
       "catalog_no": 9364,
@@ -909,7 +973,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/saraswatiashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "saraswatiashtottara"
     },
     {
       "catalog_no": 9365,
@@ -923,7 +988,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/dakshinamurthy.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "dakshinamurthy"
     },
     {
       "catalog_no": 9366,
@@ -937,7 +1003,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/tulasikavacam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tulasikavacam"
     },
     {
       "catalog_no": 9367,
@@ -951,7 +1018,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/tulasiashtottara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tulasiashtottara"
     },
     {
       "catalog_no": 9368,
@@ -965,7 +1033,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/tulasistavam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tulasistavam"
     },
     {
       "catalog_no": 9369,
@@ -979,7 +1048,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/sivabhujanga.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sivabhujanga"
     },
     {
       "catalog_no": 9370,
@@ -993,7 +1063,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/ganeshaatharva.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ganeshaatharva"
     },
     {
       "catalog_no": 9371,
@@ -1007,7 +1078,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/durgasapta.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "durgasapta"
     },
     {
       "catalog_no": 9372,
@@ -1021,7 +1093,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/IndrakshistOtram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "IndrakshistOtram"
     },
     {
       "catalog_no": 9373,
@@ -1035,7 +1108,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/stotramalika/1875_Devistotra_Kadambam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "1875_Devistotra_Kadambam"
     },
     {
       "catalog_no": 9374,
@@ -1049,7 +1123,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/krishnasatakam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "krishnasatakam"
     },
     {
       "catalog_no": 9375,
@@ -1063,7 +1138,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/krishnasatakam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "krishnasatakam"
     },
     {
       "catalog_no": 9376,
@@ -1077,7 +1153,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/dasarathi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "dasarathi"
     },
     {
       "catalog_no": 9377,
@@ -1091,7 +1168,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/guvvalachenna.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "guvvalachenna"
     },
     {
       "catalog_no": 9378,
@@ -1105,7 +1183,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/vrishadhipa.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vrishadhipa"
     },
     {
       "catalog_no": 9379,
@@ -1119,7 +1198,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/narayanasatakam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "narayanasatakam"
     },
     {
       "catalog_no": 9380,
@@ -1133,7 +1213,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/raghutilakasatakamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "raghutilakasatakamu"
     },
     {
       "catalog_no": 9381,
@@ -1147,7 +1228,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/bhaskara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "bhaskara"
     },
     {
       "catalog_no": 9382,
@@ -1161,7 +1243,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/kalahasti.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kalahasti"
     },
     {
       "catalog_no": 9383,
@@ -1175,7 +1258,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/mahishasura.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mahishasura"
     },
     {
       "catalog_no": 9384,
@@ -1189,7 +1273,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/maninisatakamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "maninisatakamu"
     },
     {
       "catalog_no": 9385,
@@ -1203,7 +1288,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/PDFdocs/kandaneetisatakam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kandaneetisatakam"
     },
     {
       "catalog_no": 9386,
@@ -1217,7 +1303,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/srirama.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "srirama"
     },
     {
       "catalog_no": 9387,
@@ -1231,7 +1318,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/venkatesaprabhusatakamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "venkatesaprabhusatakamu"
     },
     {
       "catalog_no": 9388,
@@ -1245,7 +1333,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/sumati.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sumati"
     },
     {
       "catalog_no": 9389,
@@ -1259,7 +1348,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/gnanaprasunambikasatakamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gnanaprasunambikasatakamu"
     },
     {
       "catalog_no": 9390,
@@ -1273,7 +1363,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/vairagya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vairagya"
     },
     {
       "catalog_no": 9391,
@@ -1287,7 +1378,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/srungara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "srungara"
     },
     {
       "catalog_no": 9392,
@@ -1301,7 +1393,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/neeti.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "neeti"
     },
     {
       "catalog_no": 9393,
@@ -1315,7 +1408,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/surya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "surya"
     },
     {
       "catalog_no": 9394,
@@ -1329,7 +1423,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/satakamulu/AndhraNayakaSatakamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "AndhraNayakaSatakamu"
     },
     {
       "catalog_no": 9395,
@@ -1343,7 +1438,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "1"
     },
     {
       "catalog_no": 9396,
@@ -1357,7 +1453,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "2"
     },
     {
       "catalog_no": 9397,
@@ -1371,7 +1468,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "3"
     },
     {
       "catalog_no": 9398,
@@ -1385,7 +1483,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/4.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "4"
     },
     {
       "catalog_no": 9399,
@@ -1399,7 +1498,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/5.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "5"
     },
     {
       "catalog_no": 9400,
@@ -1413,7 +1513,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/6.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "6"
     },
     {
       "catalog_no": 9401,
@@ -1427,7 +1528,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/7.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "7"
     },
     {
       "catalog_no": 9402,
@@ -1441,7 +1543,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/8.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "8"
     },
     {
       "catalog_no": 9403,
@@ -1455,7 +1558,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/9.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "9"
     },
     {
       "catalog_no": 9404,
@@ -1469,7 +1573,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/10.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "10"
     },
     {
       "catalog_no": 9405,
@@ -1483,7 +1588,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/11.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "11"
     },
     {
       "catalog_no": 9406,
@@ -1497,7 +1603,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/12.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "12"
     },
     {
       "catalog_no": 9407,
@@ -1511,7 +1618,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/13.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "13"
     },
     {
       "catalog_no": 9408,
@@ -1525,7 +1633,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/14.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "14"
     },
     {
       "catalog_no": 9409,
@@ -1539,7 +1648,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/15.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "15"
     },
     {
       "catalog_no": 9410,
@@ -1553,7 +1663,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/16.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "16"
     },
     {
       "catalog_no": 9411,
@@ -1567,7 +1678,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/17.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "17"
     },
     {
       "catalog_no": 9412,
@@ -1581,7 +1693,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/18.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "18"
     },
     {
       "catalog_no": 9413,
@@ -1595,7 +1708,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/19.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "19"
     },
     {
       "catalog_no": 9414,
@@ -1609,7 +1723,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/20.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "20"
     },
     {
       "catalog_no": 9415,
@@ -1623,7 +1738,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/21.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "21"
     },
     {
       "catalog_no": 9416,
@@ -1637,7 +1753,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/22.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "22"
     },
     {
       "catalog_no": 9417,
@@ -1651,7 +1768,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/23.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "23"
     },
     {
       "catalog_no": 9418,
@@ -1665,7 +1783,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/24.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "24"
     },
     {
       "catalog_no": 9419,
@@ -1679,7 +1798,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vedanta/25.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "25"
     },
     {
       "catalog_no": 9420,
@@ -1693,7 +1813,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/samvatsaradi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "samvatsaradi"
     },
     {
       "catalog_no": 9421,
@@ -1707,7 +1828,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/uppupotlalu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "uppupotlalu"
     },
     {
       "catalog_no": 9422,
@@ -1721,7 +1843,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/vanallu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vanallu"
     },
     {
       "catalog_no": 9423,
@@ -1735,7 +1858,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/mustabupata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mustabupata"
     },
     {
       "catalog_no": 9424,
@@ -1749,7 +1873,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/lakshmimangala.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lakshmimangala"
     },
     {
       "catalog_no": 9425,
@@ -1763,7 +1888,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/kedaragauri.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kedaragauri"
     },
     {
       "catalog_no": 9426,
@@ -1777,7 +1903,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/cinnibinni.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "cinnibinni"
     },
     {
       "catalog_no": 9427,
@@ -1791,7 +1918,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/dasarapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "dasarapata"
     },
     {
       "catalog_no": 9428,
@@ -1805,7 +1933,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/dasavatara.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "dasavatara"
     },
     {
       "catalog_no": 9429,
@@ -1819,7 +1948,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/deepavali.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "deepavali"
     },
     {
       "catalog_no": 9430,
@@ -1833,7 +1963,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/eruvaka.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eruvaka"
     },
     {
       "catalog_no": 9431,
@@ -1847,7 +1978,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/eruvaka2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eruvaka2"
     },
     {
       "catalog_no": 9432,
@@ -1861,7 +1993,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/eruvaka3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eruvaka3"
     },
     {
       "catalog_no": 9433,
@@ -1875,7 +2008,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/eruvaka4.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eruvaka4"
     },
     {
       "catalog_no": 9434,
@@ -1889,7 +2023,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/gobbiyalo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gobbiyalo"
     },
     {
       "catalog_no": 9435,
@@ -1903,7 +2038,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/gopujapadamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gopujapadamu"
     },
     {
       "catalog_no": 9436,
@@ -1917,7 +2053,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/naivedyapadam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "naivedyapadam"
     },
     {
       "catalog_no": 9437,
@@ -1931,7 +2068,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/pogadta.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "pogadta"
     },
     {
       "catalog_no": 9438,
@@ -1945,7 +2083,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pandugapatalu/pradheyapupadam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "pradheyapupadam"
     },
     {
       "catalog_no": 9439,
@@ -1959,7 +2098,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/cikkullagauri.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "cikkullagauri"
     },
     {
       "catalog_no": 9440,
@@ -1973,7 +2113,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/gauridevipata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gauridevipata"
     },
     {
       "catalog_no": 9441,
@@ -1987,7 +2128,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/varalakshmipilupu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "varalakshmipilupu"
     },
     {
       "catalog_no": 9442,
@@ -2001,7 +2143,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/nagali.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nagali"
     },
     {
       "catalog_no": 9443,
@@ -2015,7 +2158,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/nagula.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nagula"
     },
     {
       "catalog_no": 9444,
@@ -2029,7 +2173,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/moceti.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "moceti"
     },
     {
       "catalog_no": 9445,
@@ -2043,7 +2188,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "1"
     },
     {
       "catalog_no": 9446,
@@ -2057,7 +2203,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "2"
     },
     {
       "catalog_no": 9447,
@@ -2071,7 +2218,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "3"
     },
     {
       "catalog_no": 9448,
@@ -2085,7 +2233,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/4.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "4"
     },
     {
       "catalog_no": 9449,
@@ -2099,7 +2248,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/5.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "5"
     },
     {
       "catalog_no": 9450,
@@ -2113,7 +2263,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/6.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "6"
     },
     {
       "catalog_no": 9451,
@@ -2127,7 +2278,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/7.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "7"
     },
     {
       "catalog_no": 9452,
@@ -2141,7 +2293,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/8.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "8"
     },
     {
       "catalog_no": 9453,
@@ -2155,7 +2308,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/9.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "9"
     },
     {
       "catalog_no": 9454,
@@ -2169,7 +2323,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/batukamma/10.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "10"
     },
     {
       "catalog_no": 9455,
@@ -2183,7 +2338,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/mangalaharati/sravana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sravana"
     },
     {
       "catalog_no": 9456,
@@ -2197,7 +2353,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/mangalaharati/lalitamangala.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalitamangala"
     },
     {
       "catalog_no": 9457,
@@ -2211,7 +2368,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/ramamangala.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramamangala"
     },
     {
       "catalog_no": 9458,
@@ -2225,7 +2383,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/eedampatulanu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eedampatulanu"
     },
     {
       "catalog_no": 9459,
@@ -2239,7 +2398,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/jayamangalam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jayamangalam"
     },
     {
       "catalog_no": 9460,
@@ -2253,7 +2413,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/jayamangalam.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jayamangalam"
     },
     {
       "catalog_no": 9461,
@@ -2267,7 +2428,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/mangalaharati.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mangalaharati"
     },
     {
       "catalog_no": 9462,
@@ -2281,7 +2443,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/mangalaharatisatakam/mangala1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mangala1"
     },
     {
       "catalog_no": 9463,
@@ -2295,7 +2458,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/mangalaharatisatakam/mangala2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mangala2"
     },
     {
       "catalog_no": 9464,
@@ -2309,7 +2473,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/mangalaharatisatakam/mangala3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mangala3"
     },
     {
       "catalog_no": 9465,
@@ -2323,7 +2488,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/lalipata/lalipata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalipata"
     },
     {
       "catalog_no": 9466,
@@ -2337,7 +2503,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/lalipata/jojo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jojo"
     },
     {
       "catalog_no": 9467,
@@ -2351,7 +2518,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/melukolupulu.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "melukolupulu"
     },
     {
       "catalog_no": 9468,
@@ -2365,7 +2533,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/gandhamo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gandhamo"
     },
     {
       "catalog_no": 9469,
@@ -2379,7 +2548,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/chekkabhajana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chekkabhajana"
     },
     {
       "catalog_no": 9470,
@@ -2393,7 +2563,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/gadusupellam.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gadusupellam"
     },
     {
       "catalog_no": 9471,
@@ -2407,7 +2578,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/suvvipata.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "suvvipata"
     },
     {
       "catalog_no": 9472,
@@ -2421,7 +2593,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vesavivarnana.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vesavivarnana"
     },
     {
       "catalog_no": 9473,
@@ -2435,7 +2608,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/gajulayyapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gajulayyapata"
     },
     {
       "catalog_no": 9474,
@@ -2449,7 +2623,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/gunasarigunnamma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gunasarigunnamma"
     },
     {
       "catalog_no": 9475,
@@ -2463,7 +2638,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/dampullapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "dampullapata"
     },
     {
       "catalog_no": 9476,
@@ -2477,7 +2653,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/ororinamagada.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ororinamagada"
     },
     {
       "catalog_no": 9477,
@@ -2491,7 +2668,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/chalmohanaranga.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chalmohanaranga"
     },
     {
       "catalog_no": 9478,
@@ -2505,7 +2683,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/vanademuda.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vanademuda"
     },
     {
       "catalog_no": 9479,
@@ -2519,7 +2698,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/OctPDFdoc/eedampatulanu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "eedampatulanu"
     },
     {
       "catalog_no": 9480,
@@ -2533,7 +2713,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/kammakotamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kammakotamu"
     },
     {
       "catalog_no": 9481,
@@ -2547,7 +2728,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/kalupupata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kalupupata"
     },
     {
       "catalog_no": 9482,
@@ -2561,7 +2743,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/lalamma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalamma"
     },
     {
       "catalog_no": 9483,
@@ -2575,7 +2758,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/jola1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jola1"
     },
     {
       "catalog_no": 9484,
@@ -2589,7 +2773,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/pendlipata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "pendlipata"
     },
     {
       "catalog_no": 9485,
@@ -2603,7 +2788,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/rokati1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rokati1"
     },
     {
       "catalog_no": 9486,
@@ -2617,7 +2803,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/natlapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "natlapata"
     },
     {
       "catalog_no": 9487,
@@ -2631,7 +2818,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/kotapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kotapata"
     },
     {
       "catalog_no": 9488,
@@ -2645,7 +2833,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/itukabattipata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "itukabattipata"
     },
     {
       "catalog_no": 9489,
@@ -2659,7 +2848,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/rokati2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rokati2"
     },
     {
       "catalog_no": 9490,
@@ -2673,7 +2863,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/alasiti.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "alasiti"
     },
     {
       "catalog_no": 9491,
@@ -2687,7 +2878,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/ceduko.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ceduko"
     },
     {
       "catalog_no": 9492,
@@ -2701,7 +2893,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/yelelo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "yelelo"
     },
     {
       "catalog_no": 9493,
@@ -2715,7 +2908,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/gonguraki.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gonguraki"
     },
     {
       "catalog_no": 9494,
@@ -2729,7 +2923,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/hailesso.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "hailesso"
     },
     {
       "catalog_no": 9495,
@@ -2743,7 +2938,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/viduvane.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "viduvane"
     },
     {
       "catalog_no": 9496,
@@ -2757,7 +2953,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/jalarayyo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jalarayyo"
     },
     {
       "catalog_no": 9497,
@@ -2771,7 +2968,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/jambhaile.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jambhaile"
     },
     {
       "catalog_no": 9498,
@@ -2785,7 +2983,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/kantammo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kantammo"
     },
     {
       "catalog_no": 9499,
@@ -2799,7 +2998,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/rambhajana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rambhajana"
     },
     {
       "catalog_no": 9500,
@@ -2813,7 +3013,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/kasturiranga.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kasturiranga"
     },
     {
       "catalog_no": 9501,
@@ -2827,7 +3028,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/gobbiyallo.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gobbiyallo"
     },
     {
       "catalog_no": 9502,
@@ -2841,7 +3043,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/saresare.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "saresare"
     },
     {
       "catalog_no": 9503,
@@ -2855,7 +3058,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/sitamma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sitamma"
     },
     {
       "catalog_no": 9504,
@@ -2869,7 +3073,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/jayamangalam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jayamangalam"
     },
     {
       "catalog_no": 9505,
@@ -2883,7 +3088,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/kodala.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kodala"
     },
     {
       "catalog_no": 9506,
@@ -2897,7 +3103,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/rayala3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rayala3"
     },
     {
       "catalog_no": 9507,
@@ -2911,7 +3118,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/rayala2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rayala2"
     },
     {
       "catalog_no": 9508,
@@ -2925,7 +3133,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/DecPDFdoc/rayala1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "rayala1"
     },
     {
       "catalog_no": 9509,
@@ -2939,7 +3148,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/ramalali.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramalali"
     },
     {
       "catalog_no": 9510,
@@ -2953,7 +3163,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/tamasha.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tamasha"
     },
     {
       "catalog_no": 9511,
@@ -2967,7 +3178,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/srikrishna.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "srikrishna"
     },
     {
       "catalog_no": 9512,
@@ -2981,7 +3193,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/yelapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "yelapata"
     },
     {
       "catalog_no": 9513,
@@ -2995,7 +3208,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/sriramam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sriramam"
     },
     {
       "catalog_no": 9514,
@@ -3009,7 +3223,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/vadlu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vadlu"
     },
     {
       "catalog_no": 9515,
@@ -3023,7 +3238,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/janatenugu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "janatenugu"
     },
     {
       "catalog_no": 9516,
@@ -3037,7 +3253,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/oodpulu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "oodpulu"
     },
     {
       "catalog_no": 9517,
@@ -3051,7 +3268,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/gajanana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gajanana"
     },
     {
       "catalog_no": 9518,
@@ -3065,7 +3283,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/tolikodi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tolikodi"
     },
     {
       "catalog_no": 9519,
@@ -3079,7 +3298,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/matam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "matam"
     },
     {
       "catalog_no": 9520,
@@ -3093,7 +3313,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/kattubatu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kattubatu"
     },
     {
       "catalog_no": 9521,
@@ -3107,7 +3328,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/sintasettu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sintasettu"
     },
     {
       "catalog_no": 9522,
@@ -3121,7 +3343,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/JanPDFdoc/ramanamamu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramanamamu"
     },
     {
       "catalog_no": 9523,
@@ -3135,7 +3358,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/meluko.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "meluko"
     },
     {
       "catalog_no": 9524,
@@ -3149,7 +3373,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/gurram.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gurram"
     },
     {
       "catalog_no": 9525,
@@ -3163,7 +3388,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/yenkatesa.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "yenkatesa"
     },
     {
       "catalog_no": 9526,
@@ -3177,7 +3403,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/ramarama.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramarama"
     },
     {
       "catalog_no": 9527,
@@ -3191,7 +3418,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/MarPDFdoc/ragada.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ragada"
     },
     {
       "catalog_no": 9528,
@@ -3205,7 +3433,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/pelliendukura.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "pelliendukura"
     },
     {
       "catalog_no": 9529,
@@ -3219,7 +3448,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/koyyodu.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "koyyodu"
     },
     {
       "catalog_no": 9530,
@@ -3233,7 +3463,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/vairagyatattvam.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vairagyatattvam"
     },
     {
       "catalog_no": 9531,
@@ -3247,7 +3478,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/tattvam.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tattvam"
     },
     {
       "catalog_no": 9532,
@@ -3261,7 +3493,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/surpanakha.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "surpanakha"
     },
     {
       "catalog_no": 9533,
@@ -3275,7 +3508,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/ungarama.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ungarama"
     },
     {
       "catalog_no": 9534,
@@ -3289,7 +3523,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/bollavu.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "bollavu"
     },
     {
       "catalog_no": 9535,
@@ -3303,7 +3538,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/kapilapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kapilapata"
     },
     {
       "catalog_no": 9536,
@@ -3317,7 +3553,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/prasapata.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "prasapata"
     },
     {
       "catalog_no": 9537,
@@ -3331,7 +3568,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/yanadi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "yanadi"
     },
     {
       "catalog_no": 9538,
@@ -3345,7 +3583,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/viyyapuralu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "viyyapuralu"
     },
     {
       "catalog_no": 9539,
@@ -3359,7 +3598,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/parvati.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "parvati"
     },
     {
       "catalog_no": 9540,
@@ -3373,7 +3613,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/srisaila.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "srisaila"
     },
     {
       "catalog_no": 9541,
@@ -3387,7 +3628,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/NovPDFdoc/gunturuchinnadana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gunturuchinnadana"
     },
     {
       "catalog_no": 9542,
@@ -3401,7 +3643,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/aadapillaputte.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "aadapillaputte"
     },
     {
       "catalog_no": 9543,
@@ -3415,7 +3658,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/ativavarnana.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ativavarnana"
     },
     {
       "catalog_no": 9544,
@@ -3429,7 +3673,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/erubadite.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "erubadite"
     },
     {
       "catalog_no": 9545,
@@ -3443,7 +3688,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/kolatam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kolatam"
     },
     {
       "catalog_no": 9546,
@@ -3457,7 +3703,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/nacula.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nacula"
     },
     {
       "catalog_no": 9547,
@@ -3471,7 +3718,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/reddocce.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "reddocce"
     },
     {
       "catalog_no": 9548,
@@ -3485,7 +3733,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/savatulakayyam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "savatulakayyam"
     },
     {
       "catalog_no": 9549,
@@ -3499,7 +3748,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/janapadapata/tappidi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tappidi"
     },
     {
       "catalog_no": 9550,
@@ -3513,7 +3763,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/aanandaya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "aanandaya"
     },
     {
       "catalog_no": 9551,
@@ -3527,7 +3778,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/kodi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kodi"
     },
     {
       "catalog_no": 9552,
@@ -3541,7 +3793,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/veedenamma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "veedenamma"
     },
     {
       "catalog_no": 9553,
@@ -3555,7 +3808,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/attaaarallu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "attaaarallu"
     },
     {
       "catalog_no": 9554,
@@ -3569,7 +3823,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/menamamalu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "menamamalu"
     },
     {
       "catalog_no": 9555,
@@ -3583,7 +3838,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/vinayaka.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vinayaka"
     },
     {
       "catalog_no": 9556,
@@ -3597,7 +3853,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/janapadapatalu/chinta/vrellu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vrellu"
     },
     {
       "catalog_no": 9557,
@@ -3611,7 +3868,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/kirtana/annamayya1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "annamayya1"
     },
     {
       "catalog_no": 9558,
@@ -3625,7 +3883,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/kirtana/annamayya2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "annamayya2"
     },
     {
       "catalog_no": 9559,
@@ -3639,7 +3898,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/kirtana/tyagayya1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "tyagayya1"
     },
     {
       "catalog_no": 9560,
@@ -3653,7 +3913,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/kirtana/ramadasu1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ramadasu1"
     },
     {
       "catalog_no": 9561,
@@ -3667,7 +3928,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/singers.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "singers"
     },
     {
       "catalog_no": 9562,
@@ -3681,7 +3943,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/america.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "america"
     },
     {
       "catalog_no": 9563,
@@ -3695,7 +3958,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/nationalhero.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nationalhero"
     },
     {
       "catalog_no": 9564,
@@ -3709,7 +3973,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/nobel.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nobel"
     },
     {
       "catalog_no": 9565,
@@ -3723,7 +3988,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/maharshulu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "maharshulu"
     },
     {
       "catalog_no": 9566,
@@ -3737,7 +4003,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/awards.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "awards"
     },
     {
       "catalog_no": 9567,
@@ -3751,7 +4018,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/bommalu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "bommalu"
     },
     {
       "catalog_no": 9568,
@@ -3765,7 +4033,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/brahmins.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "brahmins"
     },
     {
       "catalog_no": 9569,
@@ -3779,7 +4048,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/chanakya.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chanakya"
     },
     {
       "catalog_no": 9570,
@@ -3793,7 +4063,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/kalamkari.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kalamkari"
     },
     {
       "catalog_no": 9571,
@@ -3807,7 +4078,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/zamindar.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "zamindar"
     },
     {
       "catalog_no": 9572,
@@ -3821,7 +4093,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/nauka.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nauka"
     },
     {
       "catalog_no": 9573,
@@ -3835,7 +4108,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/gajubomma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gajubomma"
     },
     {
       "catalog_no": 9574,
@@ -3849,7 +4123,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/pageconstruct.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "pageconstruct"
     },
     {
       "catalog_no": 9575,
@@ -3863,7 +4138,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/samvatsaralu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "samvatsaralu"
     },
     {
       "catalog_no": 9576,
@@ -3877,7 +4153,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/ankaganitam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ankaganitam"
     },
     {
       "catalog_no": 9577,
@@ -3891,7 +4168,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/chetlu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chetlu"
     },
     {
       "catalog_no": 9578,
@@ -3905,7 +4183,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/jantuvulu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "jantuvulu"
     },
     {
       "catalog_no": 9579,
@@ -3919,7 +4198,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/nammakalu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nammakalu"
     },
     {
       "catalog_no": 9580,
@@ -3933,7 +4213,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/adholokam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "adholokam"
     },
     {
       "catalog_no": 9581,
@@ -3947,7 +4228,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/uspresidents.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "uspresidents"
     },
     {
       "catalog_no": 9582,
@@ -3961,7 +4243,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/sametalu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sametalu"
     },
     {
       "catalog_no": 9583,
@@ -3975,7 +4258,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/signlang.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "signlang"
     },
     {
       "catalog_no": 9584,
@@ -3989,7 +4273,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/newgen/PDFdocs/signnumb.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "signnumb"
     },
     {
       "catalog_no": 9585,
@@ -4003,7 +4288,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita5.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita5"
     },
     {
       "catalog_no": 9586,
@@ -4017,7 +4303,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita1"
     },
     {
       "catalog_no": 9587,
@@ -4031,7 +4318,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita2.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita2"
     },
     {
       "catalog_no": 9588,
@@ -4045,7 +4333,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita3.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita3"
     },
     {
       "catalog_no": 9589,
@@ -4059,7 +4348,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita4.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita4"
     },
     {
       "catalog_no": 9590,
@@ -4073,7 +4363,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita6.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita6"
     },
     {
       "catalog_no": 9591,
@@ -4087,7 +4378,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita7.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita7"
     },
     {
       "catalog_no": 9592,
@@ -4101,7 +4393,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita8.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita8"
     },
     {
       "catalog_no": 9593,
@@ -4115,7 +4408,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita9.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita9"
     },
     {
       "catalog_no": 9594,
@@ -4129,7 +4423,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita10.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita10"
     },
     {
       "catalog_no": 9595,
@@ -4143,7 +4438,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita11.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita11"
     },
     {
       "catalog_no": 9596,
@@ -4157,7 +4453,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita12.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita12"
     },
     {
       "catalog_no": 9597,
@@ -4171,7 +4468,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita13.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita13"
     },
     {
       "catalog_no": 9598,
@@ -4185,7 +4483,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita14.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita14"
     },
     {
       "catalog_no": 9599,
@@ -4199,7 +4498,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita15.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita15"
     },
     {
       "catalog_no": 9600,
@@ -4213,7 +4513,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita16.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita16"
     },
     {
       "catalog_no": 9601,
@@ -4227,7 +4528,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita17.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita17"
     },
     {
       "catalog_no": 9602,
@@ -4241,7 +4543,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita18.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita18"
     },
     {
       "catalog_no": 9603,
@@ -4255,7 +4558,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita19.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita19"
     },
     {
       "catalog_no": 9604,
@@ -4269,7 +4573,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita20.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita20"
     },
     {
       "catalog_no": 9605,
@@ -4283,7 +4588,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita21.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita21"
     },
     {
       "catalog_no": 9606,
@@ -4297,7 +4603,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita22.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita22"
     },
     {
       "catalog_no": 9607,
@@ -4311,7 +4618,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita23.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita23"
     },
     {
       "catalog_no": 9608,
@@ -4325,7 +4633,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita24.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita24"
     },
     {
       "catalog_no": 9609,
@@ -4339,7 +4648,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita25.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita25"
     },
     {
       "catalog_no": 9610,
@@ -4353,7 +4663,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita26.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita26"
     },
     {
       "catalog_no": 9611,
@@ -4367,7 +4678,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita27.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita27"
     },
     {
       "catalog_no": 9612,
@@ -4381,7 +4693,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita28.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita28"
     },
     {
       "catalog_no": 9613,
@@ -4395,7 +4708,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita29.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita29"
     },
     {
       "catalog_no": 9614,
@@ -4409,7 +4723,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/antaokkate.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "antaokkate"
     },
     {
       "catalog_no": 9615,
@@ -4423,7 +4738,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/bangarubalabalikalam.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "bangarubalabalikalam"
     },
     {
       "catalog_no": 9616,
@@ -4437,7 +4753,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/manasayera.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "manasayera"
     },
     {
       "catalog_no": 9617,
@@ -4451,7 +4768,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/nelanavvutonda.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nelanavvutonda"
     },
     {
       "catalog_no": 9618,
@@ -4465,7 +4783,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/padavanadapavoyi.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "padavanadapavoyi"
     },
     {
       "catalog_no": 9619,
@@ -4479,7 +4798,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/ringuringu.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "ringuringu"
     },
     {
       "catalog_no": 9620,
@@ -4493,7 +4813,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/vennelavennela.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "vennelavennela"
     },
     {
       "catalog_no": 9621,
@@ -4507,7 +4828,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/drbhattar/turupudikkuna.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "turupudikkuna"
     },
     {
       "catalog_no": 9622,
@@ -4521,7 +4843,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita30.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita30"
     },
     {
       "catalog_no": 9623,
@@ -4535,7 +4858,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita31.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita31"
     },
     {
       "catalog_no": 9624,
@@ -4549,7 +4873,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita32.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita32"
     },
     {
       "catalog_no": 9625,
@@ -4563,7 +4888,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita33.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita33"
     },
     {
       "catalog_no": 9626,
@@ -4577,7 +4903,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita34.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita34"
     },
     {
       "catalog_no": 9627,
@@ -4591,7 +4918,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita35.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita35"
     },
     {
       "catalog_no": 9628,
@@ -4605,7 +4933,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita36.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita36"
     },
     {
       "catalog_no": 9629,
@@ -4619,7 +4948,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita37.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita37"
     },
     {
       "catalog_no": 9630,
@@ -4633,7 +4963,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita38.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita38"
     },
     {
       "catalog_no": 9631,
@@ -4647,7 +4978,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita39.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita39"
     },
     {
       "catalog_no": 9632,
@@ -4661,7 +4993,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita40.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita40"
     },
     {
       "catalog_no": 9633,
@@ -4675,7 +5008,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita41.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita41"
     },
     {
       "catalog_no": 9634,
@@ -4689,7 +5023,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita42.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita42"
     },
     {
       "catalog_no": 9635,
@@ -4703,7 +5038,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita43.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita43"
     },
     {
       "catalog_no": 9636,
@@ -4717,7 +5053,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita44.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita44"
     },
     {
       "catalog_no": 9637,
@@ -4731,7 +5068,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita45.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita45"
     },
     {
       "catalog_no": 9638,
@@ -4745,7 +5083,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita46.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita46"
     },
     {
       "catalog_no": 9639,
@@ -4759,7 +5098,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita47.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita47"
     },
     {
       "catalog_no": 9640,
@@ -4773,7 +5113,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita48.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita48"
     },
     {
       "catalog_no": 9641,
@@ -4787,7 +5128,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita49.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita49"
     },
     {
       "catalog_no": 9642,
@@ -4801,7 +5143,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita50.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita50"
     },
     {
       "catalog_no": 9643,
@@ -4815,7 +5158,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita51.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita51"
     },
     {
       "catalog_no": 9644,
@@ -4829,7 +5173,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita52.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita52"
     },
     {
       "catalog_no": 9645,
@@ -4843,7 +5188,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lalita53.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "lalita53"
     },
     {
       "catalog_no": 9646,
@@ -4857,7 +5203,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/desa1.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "desa1"
     },
     {
       "catalog_no": 9647,
@@ -4871,7 +5218,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lanka/natanamadave.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "natanamadave"
     },
     {
       "catalog_no": 9648,
@@ -4885,7 +5233,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lanka/hayamma.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "hayamma"
     },
     {
       "catalog_no": 9649,
@@ -4899,7 +5248,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lanka/kasanta.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kasanta"
     },
     {
       "catalog_no": 9650,
@@ -4913,7 +5263,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/lanka/nindupunnami.pdf",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "nindupunnami"
     },
     {
       "catalog_no": 9651,
@@ -4927,7 +5278,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita1.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita1"
     },
     {
       "catalog_no": 9652,
@@ -4941,7 +5293,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita2.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita2"
     },
     {
       "catalog_no": 9653,
@@ -4955,7 +5308,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita3.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita3"
     },
     {
       "catalog_no": 9654,
@@ -4969,7 +5323,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita4.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita4"
     },
     {
       "catalog_no": 9655,
@@ -4983,7 +5338,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita5.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita5"
     },
     {
       "catalog_no": 9656,
@@ -4997,7 +5353,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita6.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita6"
     },
     {
       "catalog_no": 9657,
@@ -5011,7 +5368,8 @@
       "source_type": "external",
       "external_url": "http://www.maganti.org/lalitasangitam/kovlalita7.html",
       "source_label": "maganti.org",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kovlalita7"
     },
     {
       "catalog_no": 9658,
@@ -5027,7 +5385,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/mbsanupama.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mbsanupama"
     },
     {
       "catalog_no": 9659,
@@ -5043,7 +5402,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/gidugu.gif",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "gidugu"
     },
     {
       "catalog_no": 9660,
@@ -5059,7 +5419,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/mbsjanakirama.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "mbsjanakirama"
     },
     {
       "catalog_no": 9661,
@@ -5075,7 +5436,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/addankigopala.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "addanki2"
     },
     {
       "catalog_no": 9662,
@@ -5091,7 +5453,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/addankikuppinchi.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "addanki1"
     },
     {
       "catalog_no": 9663,
@@ -5107,7 +5470,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/choppallis1.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "choppalli1"
     },
     {
       "catalog_no": 9664,
@@ -5123,7 +5487,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/choppallis2.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "choppalli2"
     },
     {
       "catalog_no": 9665,
@@ -5139,7 +5504,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/choppallis3.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "choppalli3"
     },
     {
       "catalog_no": 9666,
@@ -5155,7 +5521,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/choppallis4.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "choppalli4"
     },
     {
       "catalog_no": 9667,
@@ -5171,7 +5538,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/chb1.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chb1"
     },
     {
       "catalog_no": 9668,
@@ -5187,7 +5555,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/chb2.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chb2"
     },
     {
       "catalog_no": 9669,
@@ -5203,7 +5572,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/marati1.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "marati1"
     },
     {
       "catalog_no": 9670,
@@ -5219,7 +5589,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/marati2.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "marati2"
     },
     {
       "catalog_no": 9671,
@@ -5235,7 +5606,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/marungapuri1.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "marungapuri1"
     },
     {
       "catalog_no": 9672,
@@ -5251,7 +5623,8 @@
       "source_label": "maganti.org",
       "content_format": "audio",
       "media_url": "http://www.maganti.org/audiofiles/air/78rpm/marungapuri2.mp3",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "marungapuri2"
     },
     {
       "catalog_no": 9673,
@@ -5267,7 +5640,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/chilakamarti.gif",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "chilakamarti"
     },
     {
       "catalog_no": 9674,
@@ -5283,7 +5657,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/puttaparti.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "puttaparti"
     },
     {
       "catalog_no": 9675,
@@ -5299,7 +5674,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/koku.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "koku"
     },
     {
       "catalog_no": 9676,
@@ -5315,7 +5691,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/viswanadha.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "viswanadha"
     },
     {
       "catalog_no": 9677,
@@ -5331,7 +5708,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/kandukuri.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "kandukuri"
     },
     {
       "catalog_no": 9678,
@@ -5347,7 +5725,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/suravaramu.gif",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "suravaramu"
     },
     {
       "catalog_no": 9679,
@@ -5363,7 +5742,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/sankarambadi.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "sankarambadi"
     },
     {
       "catalog_no": 9680,
@@ -5379,7 +5759,8 @@
       "source_label": "maganti.org",
       "content_format": "photo",
       "media_url": "http://www.maganti.org/chitraindex/pics/sahiti/cpbrown.jpg",
-      "date_added": "2026-12-27"
+      "date_added": "2026-12-27",
+      "source_id": "cpbrown"
     }
   ],
   "descriptions": {
