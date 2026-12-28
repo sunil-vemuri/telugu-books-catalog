@@ -4121,8 +4121,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
       }
 
-      // Delegated clicks on book cards (Read Now, Bookmark, Copy Link, Category badge, Author, Expand desc)
-      el.booksGrid.addEventListener('click', (e) => {
+      // Delegated clicks on book cards (Read Now, Bookmark, Copy Link, Category badge, Author, Expand desc).
+      // Shared between #booksGrid and #spotlightGrid — both render cards via createBookCard().
+      function handleGridClick(e) {
         const descToggle = e.target.closest('[data-desc-toggle]');
         if (descToggle) {
           const t = STRINGS[state.lang];
@@ -4173,7 +4174,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           applyFilterAndSort(true, 'push');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-      });
+      }
+      el.booksGrid.addEventListener('click', handleGridClick);
+      el.spotlightGrid.addEventListener('click', handleGridClick);
 
       // Brand Home link: reset to full unfiltered catalog (preserving language & text size)
       el.brandHomeLink.addEventListener('click', (e) => {
