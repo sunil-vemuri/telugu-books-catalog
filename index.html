@@ -525,6 +525,68 @@
       gap: 14px;
     }
 
+    /* Collapsed stand-in for the grid once a shelf is picked -- keeps the
+       8 big shelf cards from permanently eating vertical space once you've
+       already drilled into one of them; the sub-category chips below take
+       over as the active picker from here. */
+    .collections-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px 8px 8px;
+      margin-bottom: 14px;
+    }
+
+    .collections-breadcrumb-art {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .collections-breadcrumb-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .collections-breadcrumb-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(0.95rem * var(--text-scale));
+      color: var(--text);
+    }
+
+    .collections-breadcrumb-count {
+      font-size: calc(0.8rem * var(--text-scale));
+      color: var(--text-soft);
+    }
+
+    .collections-breadcrumb-change {
+      appearance: none;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--accent);
+      font-family: var(--font-telugu);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .collections-breadcrumb-change:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
     .collection-card {
       appearance: none;
       width: 100%;
@@ -2067,6 +2129,14 @@
 
         <div id="collectionsSection" class="collections-showcase" hidden>
           <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
+          <div id="collectionsBreadcrumb" class="collections-breadcrumb" hidden>
+            <img id="collectionsBreadcrumbArt" class="collections-breadcrumb-art" alt="" width="40" height="40" decoding="async">
+            <div class="collections-breadcrumb-info">
+              <span id="collectionsBreadcrumbTitle" class="collections-breadcrumb-title"></span>
+              <span id="collectionsBreadcrumbCount" class="collections-breadcrumb-count"></span>
+            </div>
+            <button type="button" id="collectionsBreadcrumbChange" class="collections-breadcrumb-change"></button>
+          </div>
           <div id="collectionsGrid" class="collections-grid"></div>
           <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
           <div id="categoryNote" class="category-note" hidden></div>
@@ -2576,6 +2646,7 @@
           homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
           collectionsSub: (cats, groups) => `${groups} curated shelves across ${cats} categories`,
           collectionCount: (n) => `${n.toLocaleString()} items`,
+          changeShelf: '⇄ All collections',
           booksHeading: 'Catalog Results',
           textSizeLabel: 'Text size',
           searchLabel: 'Search by title, author, publisher, or topic',
@@ -2689,6 +2760,7 @@
           homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
           collectionsSub: (cats, groups) => `${cats} విభాగాలను ${groups} ప్రధాన విభాగాలుగా అమర్చాము`,
           collectionCount: (n) => `${n.toLocaleString()} అంశాలు`,
+          changeShelf: '⇄ అన్ని విభాగాలు',
           booksHeading: 'జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
           searchLabel: 'పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
@@ -3070,6 +3142,11 @@
         collectionsSection: document.getElementById('collectionsSection'),
         collectionsSub: document.getElementById('collectionsSub'),
         collectionsGrid: document.getElementById('collectionsGrid'),
+        collectionsBreadcrumb: document.getElementById('collectionsBreadcrumb'),
+        collectionsBreadcrumbArt: document.getElementById('collectionsBreadcrumbArt'),
+        collectionsBreadcrumbTitle: document.getElementById('collectionsBreadcrumbTitle'),
+        collectionsBreadcrumbCount: document.getElementById('collectionsBreadcrumbCount'),
+        collectionsBreadcrumbChange: document.getElementById('collectionsBreadcrumbChange'),
         categoryNote: document.getElementById('categoryNote'),
         booksHeading: document.getElementById('booksHeading'),
         textSizeGroup: document.getElementById('textSizeGroup'),
@@ -4001,7 +4078,24 @@
           card.setAttribute('aria-pressed', String(Boolean(activeGroupId && card.dataset.groupId === activeGroupId)));
         });
 
+        // Once a shelf is picked, the full 8-card grid has done its job (helping
+        // you choose) -- collapse it to a one-line breadcrumb so the sub-category
+        // chips and results take over as the active picker, instead of showing
+        // the whole picker UI stacked on top of itself forever.
+        const breadcrumbGroup = activeGroupId && GROUP_BY_ID.has(activeGroupId) ? GROUP_BY_ID.get(activeGroupId) : null;
+        el.collectionsGrid.hidden = Boolean(breadcrumbGroup);
+        el.collectionsBreadcrumb.hidden = !breadcrumbGroup;
+        if (breadcrumbGroup) {
+          el.collectionsBreadcrumbArt.src = breadcrumbGroup.art;
+          el.collectionsBreadcrumbTitle.textContent = state.lang === 'te' ? breadcrumbGroup.te : breadcrumbGroup.en;
+          el.collectionsBreadcrumbCount.textContent = t.collectionCount(computeGroupCount(breadcrumbGroup));
+          el.collectionsBreadcrumbChange.textContent = t.changeShelf;
+        }
+
         // Render 1-click sub-category pills directly BELOW the 6 illustrated Collection Cards
+        // Rebuilding destroys and recreates every chip, which would otherwise
+        // silently drop keyboard focus on each click -- restore it afterward.
+        const subChipsHadFocus = document.activeElement && el.subChips.contains(document.activeElement);
         el.subChips.innerHTML = '';
         if (activeGroupId && GROUP_BY_ID.has(activeGroupId)) {
           const g = GROUP_BY_ID.get(activeGroupId);
@@ -4041,8 +4135,13 @@
               el.subChips.appendChild(subBtn);
             });
           el.subChips.hidden = false;
+          if (subChipsHadFocus) {
+            const activeChip = el.subChips.querySelector('.chip[aria-pressed="true"]') || el.subChips.firstElementChild;
+            if (activeChip) activeChip.focus();
+          }
         } else {
           el.subChips.hidden = true;
+          if (subChipsHadFocus) el.collectionsBreadcrumbChange.focus();
         }
 
         // Render 1-sentence bilingual orientation note when a specific sub-category is selected
@@ -4632,6 +4731,10 @@
         state.category = alreadyActive ? 'all' : targetCat;
         el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
+        // The clicked card just got hidden (grid collapses to the breadcrumb),
+        // which would otherwise silently drop keyboard focus to <body>.
+        if (!el.collectionsGrid.hidden) return;
+        el.collectionsBreadcrumbChange.focus();
       });
 
       // Sub-category drilldown chips
@@ -4641,6 +4744,13 @@
         state.savedOnly = false;
         state.category = chip.dataset.cat;
         el.categorySelect.value = state.category;
+        applyFilterAndSort(true, 'push');
+      });
+
+      // Collapsed-breadcrumb "back to all shelves" -- re-expands the 8-card grid
+      el.collectionsBreadcrumbChange.addEventListener('click', () => {
+        state.category = 'all';
+        el.categorySelect.value = 'all';
         applyFilterAndSort(true, 'push');
       });
 
