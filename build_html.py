@@ -611,24 +611,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       margin-bottom: 20px;
     }
 
-    .collections-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .collections-heading {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: calc(1.12rem * var(--text-scale));
-      font-weight: 700;
-      color: var(--text);
-    }
-
+    /* No separate heading here -- it would just repeat the "Browse by
+       Collection" home-tab label directly above it. */
     .collections-sub {
-      margin: 0;
+      margin: 0 0 10px;
       font-size: calc(0.84rem * var(--text-scale));
       color: var(--text-soft);
     }
@@ -1232,10 +1218,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .home-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
     .spotlight-section { margin-bottom: 2rem; }
-    .spotlight-header { margin-bottom: 0.75rem; }
-    .spotlight-heading { font-size: 1.25rem; margin: 0 0 0.2rem; }
-    .spotlight-sub { color: var(--text-muted); margin: 0; font-size: 0.92rem; }
-    .spotlight-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+    /* No separate heading here -- it would just repeat whichever spotlight
+       tab is active, directly below. The caption carries the one piece of
+       information the tab label itself doesn't: what this view means. */
+    .spotlight-sub { color: var(--text-soft); margin: 0.4rem 0 0.9rem; font-size: calc(0.84rem * var(--text-scale)); }
+    .spotlight-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; }
     .spotlight-tab {
       appearance: none;
       border: 1px solid var(--border);
@@ -2169,19 +2156,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
 
         <div id="spotlightSection" class="spotlight-section">
-          <div class="spotlight-header">
-            <h2 id="spotlightHeading" class="spotlight-heading">Spotlight</h2>
-            <p id="spotlightSub" class="spotlight-sub"></p>
-          </div>
           <div id="spotlightTabs" class="spotlight-tabs" role="tablist" aria-label="Spotlight view"></div>
-          <div id="spotlightGrid" class="books-grid spotlight-grid"></div>
+          <p id="spotlightSub" class="spotlight-sub"></p>
+          <div id="spotlightGrid" class="books-grid spotlight-grid" role="tabpanel"></div>
         </div>
 
         <div id="collectionsSection" class="collections-showcase" hidden>
-          <div class="collections-header">
-            <h2 id="collectionsHeading" class="collections-heading">Browse by Collection</h2>
-            <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
-          </div>
+          <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
           <div id="collectionsGrid" class="collections-grid"></div>
           <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
           <div id="categoryNote" class="category-note" hidden></div>
@@ -2492,20 +2473,32 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         return getAutoTodayPool();
       }
       function renderSpotlightTabs() {
+        // Rebuilding destroys and recreates every tab button, which would
+        // otherwise silently drop keyboard focus on each switch -- restore it
+        // to the newly-active tab when that's where focus was.
+        const hadFocus = document.activeElement && document.activeElement.classList.contains('spotlight-tab');
         el.spotlightTabs.innerHTML = '';
         const tabs = [];
         if (hasTodayPick()) tabs.push({ id: 'auto', en: 'Today', te: 'ఈ రోజు' });
         tabs.push(...SPOTLIGHT_TAB_DEFS);
         tabs.forEach((tab) => {
+          const isActive = state.spotlightTab === tab.id;
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'spotlight-tab' + (state.spotlightTab === tab.id ? ' active' : '');
+          btn.id = `spotlightTab-${tab.id}`;
+          btn.className = 'spotlight-tab' + (isActive ? ' active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(isActive));
           btn.textContent = state.lang === 'te' ? tab.te : tab.en;
           btn.addEventListener('click', () => {
             state.spotlightTab = tab.id;
             renderSpotlightSection();
           });
           el.spotlightTabs.appendChild(btn);
+          if (isActive) {
+            el.spotlightGrid.setAttribute('aria-labelledby', btn.id);
+            if (hadFocus) btn.focus();
+          }
         });
       }
       function renderSpotlightSection() {
@@ -2519,23 +2512,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           .filter(Boolean)
           .filter((b) => state.format === 'all' || FORMAT_INFO[state.format].matches(b.contentFormat));
         if (spotlightPool.kind === 'calendar_theme') {
-          el.spotlightHeading.textContent = state.lang === 'te' ? spotlightPool.theme.title_te : spotlightPool.theme.title_en;
-          el.spotlightSub.textContent = state.lang === 'te' ? spotlightPool.theme.blurb_te : spotlightPool.theme.blurb_en;
+          // The "Today" tab's own label is generic, so its specific theme name has
+          // nowhere else to appear -- fold it into the caption rather than drop it.
+          const title = state.lang === 'te' ? spotlightPool.theme.title_te : spotlightPool.theme.title_en;
+          const blurb = state.lang === 'te' ? spotlightPool.theme.blurb_te : spotlightPool.theme.blurb_en;
+          el.spotlightSub.textContent = `${title} — ${blurb}`;
         } else if (spotlightPool.kind === 'new_arrivals') {
-          el.spotlightHeading.textContent = t.spotlightHeading;
           el.spotlightSub.textContent = state.lang === 'te' ? 'ఇటీవల చేర్చిన అంశాలు' : 'Recently added to the collection';
         } else if (spotlightPool.kind === 'editors_picks') {
-          el.spotlightHeading.textContent = state.lang === 'te' ? 'సంపాదక ఎంపికలు' : "Editor's Picks";
           el.spotlightSub.textContent = state.lang === 'te'
             ? 'మా సిబ్బంది ప్రస్తుతం ఇష్టపడే రచనలు — కొలిచిన జనాదరణ కాదు, సంపాదకుల ఎంపిక.'
             : 'Staff favorites from the collection right now — an editorial pick, not a measured popularity ranking (yet).';
         } else if (spotlightPool.kind === 'whats_new') {
-          el.spotlightHeading.textContent = state.lang === 'te' ? 'కొత్తవి' : "What's New";
           el.spotlightSub.textContent = state.lang === 'te'
             ? 'ఇటీవల ప్రచురించిన రచనలు — వ్యాసాలు గత నెల సంచిక నుండి, పుస్తకాలు ఈ సంవత్సరం ప్రచురితమైనవి.'
             : 'Recently published, not just recently added — articles from the last month\u2019s issue, books published this year.';
         } else {
-          el.spotlightHeading.textContent = state.spotlightTab === 'classics' ? (state.lang === 'te' ? 'క్లాసిక్స్' : 'Classics') : t.spotlightHeading;
           el.spotlightSub.textContent = state.spotlightTab === 'classics'
             ? (state.lang === 'te' ? 'ఈ సేకరణలోని గుర్తింపు పొందిన, శాశ్వత రచనలు.' : 'Enduring, widely recognized works in the collection.')
             : t.spotlightSub;
@@ -2679,7 +2671,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           },
           skipToBooks: 'Skip to results',
           homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
-          collectionsHeading: 'Browse by Collection',
           collectionsSub: (cats, groups) => `${groups} curated shelves across ${cats} categories`,
           collectionCount: (n) => `${n.toLocaleString()} items`,
           booksHeading: 'Catalog Results',
@@ -2698,7 +2689,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           savedChip: (n) => `Saved (${n})`,
           contemporaryChip: (n) => `Contemporary (${n})`,
           contemporaryChipTitle: (y) => `Works published in ${y} or later`,
-          spotlightHeading: 'Spotlight',
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
           spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
@@ -2794,7 +2784,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           },
           skipToBooks: 'ఫలితాలకు వెళ్ళండి',
           homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
-          collectionsHeading: 'విభాగాల వారీగా చూడండి',
           collectionsSub: (cats, groups) => `${cats} విభాగాలను ${groups} ప్రధాన విభాగాలుగా అమర్చాము`,
           collectionCount: (n) => `${n.toLocaleString()} అంశాలు`,
           booksHeading: 'జాబితా ఫలితాలు',
@@ -2813,7 +2802,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           savedChip: (n) => `సేవ్ చేసినవి (${n})`,
           contemporaryChip: (n) => `సమకాలీనం (${n})`,
           contemporaryChipTitle: (y) => `${y} లేదా ఆ తర్వాత ప్రచురించిన రచనలు`,
-          spotlightHeading: 'ప్రత్యేక వీక్షణం',
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
           spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
@@ -3173,12 +3161,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         homeTabSpotlightLabel: document.getElementById('homeTabSpotlightLabel'),
         homeTabCollectionsLabel: document.getElementById('homeTabCollectionsLabel'),
         spotlightSection: document.getElementById('spotlightSection'),
-        spotlightHeading: document.getElementById('spotlightHeading'),
         spotlightSub: document.getElementById('spotlightSub'),
         spotlightTabs: document.getElementById('spotlightTabs'),
         spotlightGrid: document.getElementById('spotlightGrid'),
         collectionsSection: document.getElementById('collectionsSection'),
-        collectionsHeading: document.getElementById('collectionsHeading'),
         collectionsSub: document.getElementById('collectionsSub'),
         collectionsGrid: document.getElementById('collectionsGrid'),
         categoryNote: document.getElementById('categoryNote'),
@@ -3548,11 +3534,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.skipLink.textContent = t.skipToBooks;
         el.brandHomeLink.setAttribute('aria-label', t.homeLinkAria);
         el.brandHomeLink.title = t.homeLinkAria;
-        el.spotlightHeading.textContent = t.spotlightHeading;
         el.spotlightSub.textContent = t.spotlightSub;
         el.homeTabSpotlightLabel.textContent = t.homeTabSpotlight;
         el.homeTabCollectionsLabel.textContent = t.homeTabCollections;
-        el.collectionsHeading.textContent = t.collectionsHeading;
         el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length, CATEGORY_GROUPS.length);
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
