@@ -314,11 +314,42 @@
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 14px 18px;
+      padding: 10px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .intro-summary-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      list-style: none;
+      font-size: calc(0.88rem * var(--text-scale));
+      font-weight: 600;
+      color: var(--text);
+      padding: 4px 0;
+    }
+
+    .intro-summary-line::-webkit-details-marker {
+      display: none;
+    }
+
+    .intro-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      transition: transform 0.15s ease;
+    }
+
+    .intro-card[open] .intro-chevron {
+      transform: rotate(180deg);
+    }
+
+    .intro-body {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: var(--shadow-sm);
+      padding-top: 8px;
     }
 
     .intro-card p {
@@ -1963,10 +1994,16 @@
 
   <div class="intro-band">
     <div class="container">
-      <div class="intro-card">
-        <p id="introSummary"></p>
-        <p id="introSource" class="intro-source"></p>
-      </div>
+      <details class="intro-card" id="introCard">
+        <summary class="intro-summary-line">
+          <span id="introSummaryLine"></span>
+          <svg class="intro-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="intro-body">
+          <p id="introSummary"></p>
+          <p id="introSource" class="intro-source"></p>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -2512,6 +2549,7 @@
           pageTitle: 'Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం',
           siteTitle: 'Free Telugu Library',
           siteSubtitle: (c) => `${c.book.toLocaleString()} free Telugu books, ${c.essay.toLocaleString()} essays & articles, ${c.audio.toLocaleString()} recordings & ${c.photo.toLocaleString()} photo sets — search, read, listen & view instantly in your browser`,
+          introSummaryLine: (n, cats) => `About this catalog — ${cats} categories, ${n.toLocaleString()} items`,
           introSummary: (n, cats) =>
             `It spans <strong>${cats} categories</strong> and every format — epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
           introSource: (labels) => {
@@ -2627,6 +2665,7 @@
           pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
           siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
           siteSubtitle: (c) => `${c.book.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, ${c.essay.toLocaleString()} వ్యాసాలు, ${c.audio.toLocaleString()} ఆడియో రికార్డింగులు & ${c.photo.toLocaleString()} చిత్ర సంపద — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
+          introSummaryLine: (n, cats) => `ఈ గ్రంథాలయం గురించి — ${cats} విభాగాలు, ${n.toLocaleString()} అంశాలు`,
           introSummary: (n, cats) =>
             `ఇది <strong>${cats} విభాగాలలో</strong> ప్రతి రూపంలోనూ — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన వంటి అంశాలను కలిగి ఉంది.`,
           introSource: (labels) => {
@@ -3034,6 +3073,7 @@
         siteSubtitle: document.getElementById('siteSubtitle'),
         introSummary: document.getElementById('introSummary'),
         introSource: document.getElementById('introSource'),
+        introSummaryLine: document.getElementById('introSummaryLine'),
         langEnBtn: document.getElementById('langEnBtn'),
         langTeBtn: document.getElementById('langTeBtn'),
         searchLabel: document.getElementById('searchLabel'),
@@ -3408,6 +3448,7 @@
         el.subChips.setAttribute('aria-label', t.subCatsLabel);
         el.siteTitle.textContent = t.siteTitle;
         el.siteSubtitle.textContent = t.siteSubtitle(FORMAT_COUNTS);
+        el.introSummaryLine.textContent = t.introSummaryLine(BOOKS.length, CATEGORIES.length);
         el.introSummary.innerHTML = t.introSummary(BOOKS.length, CATEGORIES.length);
         el.introSource.innerHTML = t.introSource(CREDITED_SOURCE_LABELS);
         el.searchInput.placeholder = t.searchPlaceholder;
