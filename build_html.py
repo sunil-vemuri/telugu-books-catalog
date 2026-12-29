@@ -654,9 +654,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     /* One horizontal row merges Spotlight and the 8 collection shelves into
        a single selector -- picking among them is one decision, not two
-       separate systems (a home-tab choice, then an 8-card grid to scan). */
+       separate systems (a home-tab choice, then an 8-card grid to scan).
+       Fixed-width, icon-on-top tiles (rather than text-length-driven pills)
+       so more choices fit in the same horizontal space before scrolling. */
     .home-selector {
       display: flex;
+      align-items: flex-start;
       gap: 10px;
       overflow-x: auto;
       padding: 2px 0 16px;
@@ -666,18 +669,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .home-selector-tile {
       appearance: none;
       flex-shrink: 0;
-      display: inline-flex;
+      width: 94px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 9px;
-      padding: 6px 16px 6px 6px;
+      gap: 6px;
+      padding: 12px 6px 10px;
       border: 1.5px solid var(--border-strong);
-      border-radius: 999px;
+      border-radius: 14px;
       background: var(--surface);
       color: var(--text);
       font-family: var(--font-telugu);
-      font-weight: 600;
-      font-size: calc(0.88rem * var(--text-scale));
-      white-space: nowrap;
       cursor: pointer;
       transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
@@ -693,30 +695,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: var(--accent);
     }
 
-    .home-selector-tile-spotlight {
-      padding-left: 14px;
-    }
-
     .home-selector-icon {
-      font-size: 1.05rem;
+      font-size: 1.6rem;
       line-height: 1;
     }
 
     .home-selector-art {
-      width: 30px;
-      height: 30px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       object-fit: cover;
       flex-shrink: 0;
       background: #faf6f0;
     }
 
+    .home-selector-label {
+      font-weight: 600;
+      font-size: calc(0.74rem * var(--text-scale));
+      line-height: 1.22;
+      text-align: center;
+    }
+
     .home-selector-divider {
       width: 1px;
       align-self: stretch;
-      min-height: 28px;
       background: var(--border);
       flex-shrink: 0;
+      margin: 6px 0;
     }
 
     .home-selector-tile-saved {
@@ -3428,9 +3433,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const spotlightTile = document.createElement('button');
         spotlightTile.type = 'button';
         spotlightTile.id = 'homeSelectorSpotlight';
-        spotlightTile.className = 'home-selector-tile home-selector-tile-spotlight';
+        spotlightTile.className = 'home-selector-tile';
         spotlightTile.setAttribute('aria-pressed', 'false');
-        spotlightTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">✨</span><span>${t.spotlightHeading}</span>`;
+        spotlightTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">✨</span><span class="home-selector-label">${t.spotlightHeading}</span>`;
         el.homeSelector.appendChild(spotlightTile);
 
         CATEGORY_GROUPS.forEach((g) => {
@@ -3444,10 +3449,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           img.className = 'home-selector-art';
           img.src = g.art;
           img.alt = '';
-          img.width = 30;
-          img.height = 30;
+          img.width = 40;
+          img.height = 40;
           img.decoding = 'async';
           const label = document.createElement('span');
+          label.className = 'home-selector-label';
           label.textContent = state.lang === 'te' ? g.te : g.en;
           tile.append(img, label);
           el.homeSelector.appendChild(tile);
@@ -3463,7 +3469,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         savedTile.id = 'savedChip';
         savedTile.className = 'home-selector-tile home-selector-tile-saved';
         savedTile.dataset.savedToggle = '1';
-        savedTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        savedTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
         savedTile.setAttribute('aria-pressed', String(state.savedOnly));
         el.homeSelector.appendChild(savedTile);
 
@@ -3805,7 +3811,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         // Sync saved tile label/pressed state
         const savedChip = document.getElementById('savedChip');
         if (savedChip) {
-          savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+          savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
           savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         }
         const activeChildGroupId =
@@ -4125,7 +4131,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         // Update saved chip count
         const savedChip = document.getElementById('savedChip');
-        if (savedChip) savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        if (savedChip) savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
 
         // Update modal bookmark button if open for this book
         if (state.activeBook && state.activeBook.no === bookNo && el.previewDialog.open) {
