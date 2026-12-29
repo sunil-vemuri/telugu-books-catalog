@@ -4640,12 +4640,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         if (chip.dataset.contemporaryToggle) {
           state.contemporaryOnly = !state.contemporaryOnly;
+          // This filter only applies to the main grid, not the Spotlight tab's own
+          // pools — without switching tabs here, toggling it while on Spotlight
+          // would silently change nothing visible on screen.
+          if (state.contemporaryOnly) state.homeTab = 'collections';
           applyFilterAndSort(true, 'push');
           return;
         }
         state.savedOnly = false;
         state.contemporaryOnly = false;
         state.category = chip.dataset.cat;
+        state.homeTab = 'collections';
         el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
       });
