@@ -1,0 +1,3369 @@
+{
+  "_comment": "Master inventory of known Telugu content, evaluated for two INDEPENDENT purposes, not a single ladder: (1) the reader-facing web catalog -- gated only by 'is this real, working, book-like, and appropriate for readers', NEVER by confirmed rights, since the catalog only ever links out and never rehosts (same model as the existing 3,438 Free Gurukul / Google Drive entries); and (2) a future Hugging Face AI-training dataset -- gated strictly by confirmed, individually-verified open rights, and not limited to 'books' at all. An item can sit in more than one bucket, or none. Buckets: 'catalog' (fits the reader catalog), 'ai_dataset' (confirmed-open, ready to use for AI training), 'ai_permission_needed' (valuable for AI training but rights unconfirmed or restricted -- top of the outreach list), 'not_applicable' (known, doesn't fit either use right now). rights_status values match DATA_LICENSE.md's taxonomy: confirmed-open, link-only-unknown, restricted.",
+  "sources": {
+    "telugu_wikisource": {
+      "name": "Telugu Wikisource",
+      "base_url": "https://te.wikisource.org",
+      "site_license": "CC BY-SA 4.0 applies to the transcription itself; underlying-work rights vary per item and are tracked individually below.",
+      "surveyed": "2026-12-27 -- full 'downloadable books' category (వర్గం:దింపుకొనదగిన పుస్తకాలు), 87 of 87 items reviewed (2 broken links).",
+      "items": [
+        {
+          "title_te": "సూర్యశతకము (తెలుగు)",
+          "title_en": "Suryashatakam",
+          "url": "https://te.wikisource.org/wiki/సూర్యశతకము_(తెలుగు)",
+          "author": "Dasu Sriramulu",
+          "year": "1902",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Already shipped in external_books.json."
+        },
+        {
+          "title_te": "వేమన పద్యములు (సి.పి.బ్రౌన్)",
+          "title_en": "Verses of Vemana, trans. C.P. Brown",
+          "url": "https://te.wikisource.org/wiki/వేమన_పద్యములు_(సి.పి.బ్రౌన్)",
+          "author": "Vemana, trans. C.P. Brown",
+          "year": "1911",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Already shipped, labeled as English translation. Low value for Telugu-language AI training specifically despite confirmed-open rights."
+        },
+        {
+          "title_te": "సమర్థ రామదాసు",
+          "title_en": "Samartha Ramadasu",
+          "url": "https://te.wikisource.org/wiki/సమర్థ_రామదాసు",
+          "author": "Chilakamarthi Lakshminarasimham",
+          "year": "1996",
+          "bucket": [],
+          "rights_status": "confirmed-open",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #2806 సమర్ధ రామదాసు, same author (Chilakamarthi Lakshminarasimham) — same work under a spelling variant. Already shipped in external_books.json."
+        },
+        {
+          "title_te": "సంపూర్ణ నీతిచంద్రిక",
+          "url": "https://te.wikisource.org/wiki/సంపూర్ణ_నీతిచంద్రిక",
+          "author": "Bulusu Sitarama Sastri",
+          "year": "1955",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Pilot-excluded earlier for unconfirmed author death year -- that bar only matters for ai_dataset, not catalog. RECOMMEND reconsidering for catalog inclusion now."
+        },
+        {
+          "title_te": "రాధికాసాంత్వనము (ముద్దుపళని)",
+          "title_en": "Radhika Santvanam",
+          "url": "https://te.wikisource.org/wiki/రాధికాసాంత్వనము_(ముద్దుపళని)",
+          "author": "Muddupalani",
+          "year": "composed 18th c., this ed. 1953",
+          "bucket": [
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Significant historically-controversial classical work (banned-then-restored). Content-sensitivity (explicit shringara) is a catalog-fit question independent of rights -- hold pending your editorial call."
+        },
+        {
+          "title_te": "అంటువ్యాధులు",
+          "author": "Achanta Lakshmipathi",
+          "year": "1915 (2nd ed.)",
+          "url": "https://te.wikisource.org/wiki/అంటువ్యాధులు",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Page states author died 1962 -- PD in India since 2023. Public-health textbook."
+        },
+        {
+          "title_te": "అక్కన్న మాదన్నల చరిత్ర",
+          "author": "Vedam Venkataraya Sastri",
+          "year": "1949/1962 printing",
+          "url": "https://te.wikisource.org/wiki/అక్కన్న_మాదన్నల_చరిత్ర",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Imprint explicitly says 'All Rights Reserved'; PD template unverified. History."
+        },
+        {
+          "title_te": "అభాగ్యోపాఖ్యానము",
+          "author": "Kandukuri Veeresalingam",
+          "year": "1898 (2nd ed.)",
+          "url": "https://te.wikisource.org/wiki/అభాగ్యోపాఖ్యానము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: satirical, includes adultery/bawdy content -- editorial review before adding. Death year not stated on page (externally d.1919, unverified on-page)."
+        },
+        {
+          "title_te": "అళియ రామరాయలు",
+          "author": "Chilukuri Veerabhadra Rao",
+          "year": "1931",
+          "url": "https://te.wikisource.org/wiki/అళియ_రామరాయలు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "History/Vijayanagara biography. Death year not stated on page."
+        },
+        {
+          "title_te": "ఆండ్రూ కార్నెగీ (జీవితచరిత్ర)",
+          "author": "Vavilala Somayajulu",
+          "year": "1955",
+          "url": "https://te.wikisource.org/wiki/ఆండ్రూ_కార్నెగీ_(జీవితచరిత్ర)",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Page explicitly says contact rights holder for anything beyond reading. Foreign-subject biography, lower AI priority."
+        },
+        {
+          "title_te": "ఆంధ్ర గుహాలయాలు",
+          "author": "Devireddy Subramanyam Reddy",
+          "year": "1988",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్ర_గుహాలయాలు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "DLI non-free notice. Archaeology/history monograph."
+        },
+        {
+          "title_te": "ఆంధ్ర గ్రంథాలయం/సంపుటం 2",
+          "year": "1941",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్ర_గ్రంథాలయం/సంపుటం_2",
+          "bucket": [
+            "not_applicable"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Periodical index (contributors incl. S.R. Ranganathan), not a single book. Revisit if we ever add periodical support."
+        },
+        {
+          "title_te": "ఆంధ్ర గ్రంథాలయం/సంపుటము 1",
+          "year": "1939-40",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్ర_గ్రంథాలయం/సంపుటము_1",
+          "bucket": [
+            "not_applicable"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Periodical index, same as above."
+        },
+        {
+          "title_te": "ఆంధ్ర మహనీయులు",
+          "author": "Chilukuri Veerabhadra Rao",
+          "year": "1952",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్ర_మహనీయులు",
+          "bucket": [
+            "not_applicable"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Transcription looks incomplete (only 2 of many biographies present). Revisit if the site completes it."
+        },
+        {
+          "title_te": "ఆంధ్ర రచయితలు",
+          "author": "Madhunapantula Satyanarayana Sastri",
+          "year": "1950",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్ర_రచయితలు",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #2889 ఆంధ్ర రచయితలు -1, same author. Featured text, ~70 author biographies, DLI marks OUT_OF_COPYRIGHT but death year not stated on page -- high value, worth individual verification."
+        },
+        {
+          "title_te": "ఆంధ్రుల చరిత్రము - ప్రథమ భాగము",
+          "author": "Chilukuri Veerabhadra Rao",
+          "year": "1910",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్రుల_చరిత్రము_-_ప్రథమ_భాగము",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Page states author died 1939. History, Part 1 of 3."
+        },
+        {
+          "title_te": "ఆంధ్రుల సాంఘిక చరిత్ర",
+          "author": "Suravaram Pratapareddy",
+          "year": "1949",
+          "url": "https://te.wikisource.org/wiki/ఆంధ్రుల_సాంఘిక_చరిత్ర",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Page marks author deceased but gives no year. High-value social history."
+        },
+        {
+          "title_te": "కంకణము",
+          "author": "Bhogaraju Narayanamurti",
+          "year": "1930",
+          "url": "https://te.wikisource.org/wiki/కంకణము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "PD template conflicts with title page's own 'కాపీరైటు-రిజిస్టర్డు' notice."
+        },
+        {
+          "title_te": "కన్యాశుల్కము",
+          "title_en": "Kanyasulkam",
+          "author": "Gurajada Apparao",
+          "year": "1897/1909 work, 1961 printing",
+          "url": "https://te.wikisource.org/wiki/కన్యాశుల్కము",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #2296, same author. Landmark Telugu play, very high value, but death year not stated on page. Stage-rights warning in front matter is about performance, not text reuse."
+        },
+        {
+          "title_te": "కుటుంబ నియంత్రణ పద్ధతులు",
+          "author": "Dr. G. Samaram",
+          "year": "1989",
+          "url": "https://te.wikisource.org/wiki/కుటుంబ_నియంత్రణ_పద్ధతులు",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "SAFETY FLAG: includes traditional abortion-method descriptions. Hold from both buckets pending your explicit review."
+        },
+        {
+          "title_te": "కృషీవలుడు",
+          "author": "Duvvuri Ramireddy",
+          "year": "1924 (2nd ed.)",
+          "url": "https://te.wikisource.org/wiki/కృషీవలుడు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Poetry collection, PD-old-70 template, death year not stated on page."
+        },
+        {
+          "title_te": "కృష్ణమూర్తి తత్వం పరిచయ సంపుటం",
+          "author": "Jiddu Krishnamurti, trans. Sarojini Premchand",
+          "year": "1998",
+          "url": "https://te.wikisource.org/wiki/కృష్ణమూర్తి_తత్వం_పరిచయ_సంపుటం",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "restricted",
+          "note": "Krishnamurti died 1986 -- clearly in-copyright (Krishnamurti Foundation India credited). Fine to link for readers, not AI-eligible."
+        },
+        {
+          "title_te": "కొలనుపాక పురావస్తు ప్రదర్శనశాల",
+          "author": "S. Ramakantam",
+          "year": "1976",
+          "url": "https://te.wikisource.org/wiki/కొలనుపాక_పురావస్తు_ప్రదర్శనశాల",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "AP Government museum-series publication; DLI non-free. Worth checking Govt Open Data License-India status."
+        },
+        {
+          "title_te": "కోనంగి",
+          "author": "Adivi Bapiraju",
+          "year": "work c.1940s, 2010 printing",
+          "url": "https://te.wikisource.org/wiki/కోనంగి",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author died 1952 per bio timeline, but the 2010 reprint asserts its own '© కె. బాపిరాజు' notice -- conflict to resolve before ai_dataset."
+        },
+        {
+          "title_te": "గణపతి",
+          "author": "Chilakamarti Lakshmi Narasimham",
+          "year": "1966 (2-part ed.)",
+          "url": "https://te.wikisource.org/wiki/గణపతి",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: caste-related satire of Brahmin families -- editorial review suggested. Death year not stated on page."
+        },
+        {
+          "title_te": "గణపతిముని చరిత్ర సంగ్రహం",
+          "author": "Poluri Hanumajjanakiramasarma",
+          "year": "1992",
+          "url": "https://te.wikisource.org/wiki/గణపతిముని_చరిత్ర_సంగ్రహం",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "DLI non-free, devotional biography (Sri Ramana Satsang)."
+        },
+        {
+          "title_te": "గీతా పరిచయము",
+          "author": "Prabodhananda Yogeeswarulu",
+          "year": "2004",
+          "url": "https://te.wikisource.org/wiki/గీతా_పరిచయము",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "CONTENT FLAG: publisher's back-catalog listed in the book includes sectarian/polemical titles about other faiths. Hold pending your review."
+        },
+        {
+          "title_te": "గీతాంజలి (ఆదిపూడి సోమనాథరావు అనువాదం)",
+          "title_en": "Gitanjali, trans. Adipudi Somanatha Rao",
+          "author": "Rabindranath Tagore, trans. Adipudi Somanatha Rao",
+          "year": "1913",
+          "url": "https://te.wikisource.org/wiki/గీతాంజలి_(ఆదిపూడి_సోమనాథరావు_అనువాదం)",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Translation into Telugu -- label clearly if added. No PD template found on page."
+        },
+        {
+          "title_te": "గుత్తా",
+          "author": "Prabodhananda Yogeeswarulu",
+          "year": "2012",
+          "url": "https://te.wikisource.org/wiki/గుత్తా",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "CC BY-SA claimed but recent (2012) and unverified with publisher. Low AI priority for now."
+        },
+        {
+          "title_te": "గురుజాడలు/కథానికలు",
+          "author": "Gurajada Apparao",
+          "url": "https://te.wikisource.org/wiki/గురుజాడలు/కథానికలు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: moderate (communal rivalry, slurs, courtesan subplot). Landmark author though -- high value if cleared."
+        },
+        {
+          "title_te": "గురుజాడలు/కవితలు",
+          "author": "Gurajada Apparao",
+          "url": "https://te.wikisource.org/wiki/గురుజాడలు/కవితలు",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #2912 (Gurajada collected poetry, ed. Setti Eswara Rao) — same poems, already in the catalog via a scholarly edition. Poetry collection, no sensitivity flagged."
+        },
+        {
+          "title_te": "గురుజాడలు/వ్యాసములు",
+          "author": "Gurajada Apparao",
+          "url": "https://te.wikisource.org/wiki/గురుజాడలు/వ్యాసములు",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): overlaps existing catalog #2104/#2911 (Gurajada miscellaneous-writings collections, ed. Avasarala Suryarao). Essays/literary criticism, low sensitivity."
+        },
+        {
+          "title_te": "గోన గన్నారెడ్డి",
+          "author": "Adivi Bapiraju",
+          "year": "1946 work, 1978 (5th ed.)",
+          "url": "https://te.wikisource.org/wiki/గోన_గన్నారెడ్డి",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Historical novel. Death year (1952) not restated on this page."
+        },
+        {
+          "title_te": "చక్కట్ల దండ",
+          "author": "Dasu Sriramulu",
+          "year": "composed 1894, printed 1930/1984",
+          "url": "https://te.wikisource.org/wiki/చక్కట్ల_దండ",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: some crude/caste-stereotype language. Satakam, moral verse."
+        },
+        {
+          "title_te": "చలిజ్వరము",
+          "author": "Dr. A. Lakshmipathi",
+          "year": "1915 (2nd ed.)",
+          "url": "https://te.wikisource.org/wiki/చలిజ్వరము",
+          "bucket": [],
+          "rights_status": "confirmed-open",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #1344 చలి జ్వరము, same author -- spacing variant of an identical title. Page states author died 1962 -- PD in India since 2023. Public-health text on malaria/fever."
+        },
+        {
+          "title_te": "చిన్ననాటి ముచ్చట్లు",
+          "author": "Dr. K.N. Kesari",
+          "year": "1953",
+          "url": "https://te.wikisource.org/wiki/చిన్ననాటి_ముచ్చట్లు",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Page states author born 1875, died 1953 -- PD in India. Childhood memoir."
+        },
+        {
+          "title_te": "జగత్తు - జీవము",
+          "author": "Vasantha Rao Venkata Rao",
+          "year": "1944",
+          "url": "https://te.wikisource.org/wiki/జగత్తు_-_జీవము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Page explicitly says reading only, contact rights holder for other use -- fine for link-only catalog, good outreach target for AI."
+        },
+        {
+          "title_te": "జీవశాస్త్ర సంగ్రహము",
+          "author": "Dr. A. Lakshmipathi",
+          "year": "1909 (2nd ed.)",
+          "url": "https://te.wikisource.org/wiki/జీవశాస్త్ర_సంగ్రహము",
+          "bucket": [],
+          "rights_status": "confirmed-open",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3302 జీవ శాస్త్ర సంగ్రహము, same author -- spacing variant. Same author as అంటువ్యాధులు/చలిజ్వరము, died 1962 -- PD in India. Biology textbook, ~400 pages."
+        },
+        {
+          "title_te": "జ్యోతిష్య శాస్త్రము",
+          "author": "Prabodhananda Yogeeswarulu",
+          "year": "2013",
+          "url": "https://te.wikisource.org/wiki/జ్యోతిష్య_శాస్త్రము",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "CC BY-SA claimed but recent, unverified. Astrology, not science despite the title."
+        },
+        {
+          "title_te": "తిట్ల జ్ఞానము - దీవెనల అజ్ఞానము",
+          "author": "Prabodhananda Yogeeswarulu",
+          "year": "2009",
+          "url": "https://te.wikisource.org/wiki/తిట్ల_జ్ఞానము_-_దీవెనల_అజ్ఞానము",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: mild crude-insult satire. Recent, license unverified -- not AI-eligible for now."
+        },
+        {
+          "title_te": "తెలుగు నవల",
+          "author": "Akkiraju Ramapati Rao",
+          "year": "1975",
+          "url": "https://te.wikisource.org/wiki/తెలుగు_నవల",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "AP Sahitya Akademi publication, DLI non-free. Literary-history reference on the Telugu novel, not a novel itself."
+        },
+        {
+          "title_te": "తెలుగు వాక్యం",
+          "author": "Chekuri Ramarao",
+          "year": "1975",
+          "url": "https://te.wikisource.org/wiki/తెలుగు_వాక్యం",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #1619, same author. AP Sahitya Akademi publication, DLI non-free. Linguistics monograph."
+        },
+        {
+          "title_te": "తెలుగునాడు అను ఆంధ్రవీధిలో బ్రాహ్మణ ప్రశంస",
+          "author": "Dasu Sriramulu",
+          "year": "1899/1929",
+          "url": "https://te.wikisource.org/wiki/తెలుగునాడు_అను_ఆంధ్రవీధిలో_బ్రాహ్మణ_ప్రశంస",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "CONTENT FLAG (high): caste/sect ridicule, sexualized depictions, crude insults. Hold from both buckets pending your explicit review."
+        },
+        {
+          "title_te": "తెలుగువారి జానపద కళారూపాలు",
+          "author": "Mikkilineni Radhakrishna Murthy",
+          "year": "1992",
+          "url": "https://te.wikisource.org/wiki/తెలుగువారి_జానపద_కళారూపాలు",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3246, same author. Cultural-history reference, no rights notice found."
+        },
+        {
+          "title_te": "నా కలం - నా గళం",
+          "author": "Turlapati Kutumba Rao",
+          "year": "2012",
+          "url": "https://te.wikisource.org/wiki/నా_కలం_-_నా_గళం",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Recent, conflicting CC BY-SA/PD tags -- low AI priority for now. Autobiography, political anecdotes."
+        },
+        {
+          "title_te": "నా జీవిత యాత్ర/ప్రథమ ఖండం",
+          "title_en": "My Life's Journey, Vol. 1",
+          "author": "Tanguturi Prakasam",
+          "url": "https://te.wikisource.org/wiki/నా_జీవిత_యాత్ర/ప్రథమ_ఖండం",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3068 already covers the complete 4-volume memoir as one Drive PDF. Major historical memoir, 4 volumes (this is vol.1 of 4). Death year not stated on page."
+        },
+        {
+          "title_te": "నా జీవిత యాత్ర/ద్వితీయ ఖండం",
+          "title_en": "My Life's Journey, Vol. 2",
+          "author": "Tanguturi Prakasam",
+          "url": "https://te.wikisource.org/wiki/నా_జీవిత_యాత్ర/ద్వితీయ_ఖండం",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3068 already covers the complete 4-volume memoir as one Drive PDF. Vol. 2 of 4, same author/status as Vol. 1."
+        },
+        {
+          "title_te": "నా జీవిత యాత్ర/తృతీయ ఖండం",
+          "title_en": "My Life's Journey, Vol. 3",
+          "author": "Tanguturi Prakasam",
+          "url": "https://te.wikisource.org/wiki/నా_జీవిత_యాత్ర/తృతీయ_ఖండం",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3068 already covers the complete 4-volume memoir as one Drive PDF. Vol. 3 of 4, PD template verbatim-confirmed but still no death year stated."
+        },
+        {
+          "title_te": "నా జీవిత యాత్ర/చతుర్థ ఖండం",
+          "title_en": "My Life's Journey, Vol. 4 (appendix)",
+          "author": "Tenneti Viswanatham",
+          "year": "1972",
+          "url": "https://te.wikisource.org/wiki/నా_జీవిత_యాత్ర/చతుర్థ_ఖండం",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #3068 already covers the complete 4-volume memoir as one Drive PDF. Different author from Vols 1-3 (an appendix volume). DLI + CC BY-SA, no PD template."
+        },
+        {
+          "title_te": "నారాయణరావు (నవల)",
+          "author": "Adivi Bapiraju",
+          "year": "1963 (7th ed.)",
+          "url": "https://te.wikisource.org/wiki/నారాయణరావు_(నవల)",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Novel in 4 parts. Death year (1952) not restated on this page."
+        },
+        {
+          "title_te": "నైతికమార్గం",
+          "author": "Fr. P. Jojayya",
+          "year": "2012",
+          "url": "https://te.wikisource.org/wiki/నైతికమార్గం",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Content: mild (sexuality/alcohol/drugs advice). Recent, unverified -- low AI priority."
+        },
+        {
+          "title_te": "ప్రాణాయామము",
+          "author": "Swami Sivananda, trans. Digavalli Seshagiri Rao",
+          "year": "1945",
+          "url": "https://te.wikisource.org/wiki/ప్రాణాయామము",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #457, same author+translator. Translation into Telugu, source language not stated on page. DLI non-free."
+        },
+        {
+          "title_te": "బహుముఖ ప్రజ్ఞాశాలి మహాకవి దాసు శ్రీరాములు",
+          "author": "Dasu Achyuta Rao",
+          "year": "1974",
+          "url": "https://te.wikisource.org/wiki/బహుముఖ_ప్రజ్ఞాశాలి_మహాకవి_దాసు_శ్రీరాములు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Biography of Dasu Sriramulu (author of our already-shipped Suryashatakam). Gating death year is this 1974 author's, not stated."
+        },
+        {
+          "title_te": "బారిష్టరు పార్వతీశం - ప్రథమ భాగము",
+          "author": "Mokkapati Narasimha Sastri",
+          "year": "1924 work, 1957 (4th ed.)",
+          "url": "https://te.wikisource.org/wiki/బారిష్టరు_పార్వతీశం_-_ప్రథమ_భాగము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Classic humorous novel, high value. Front matter explicitly reserves rights to the author; DLI non-free."
+        },
+        {
+          "title_te": "బెంజమిను ఫ్రాంక్లిను జీవితచరిత్రము",
+          "author": "Pasumarti Srinivasa Rao",
+          "year": "1913",
+          "url": "https://te.wikisource.org/wiki/బెంజమిను_ఫ్రాంక్లిను_జీవితచరిత్రము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Foreign-subject biography, lower AI priority. Possibly derived from an English biography."
+        },
+        {
+          "title_te": "భృంగరాజ మహిమము",
+          "author": "Dasu Sriramulu",
+          "year": "1902/1907, 1989 reprint",
+          "url": "https://te.wikisource.org/wiki/భృంగరాజ_మహిమము",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "SAFETY FLAG (high): presents herbal/mineral preparations as cures for TB, leprosy, snakebite, eye disease, with dosing. Hold from both buckets pending your review."
+        },
+        {
+          "title_te": "భోగీరలోయ, ఇతర కథలు",
+          "author": "Adivi Bapiraju",
+          "year": "1952",
+          "url": "https://te.wikisource.org/wiki/భోగీరలోయ,_ఇతర_కథలు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Short-story anthology, 6 stories. No rights notice found on page."
+        },
+        {
+          "title_te": "మన జీవితాలు - జిడ్డు కృష్ణమూర్తి వ్యాఖ్యానాలు",
+          "author": "Jiddu Krishnamurti, trans. Abburi Chayadevi",
+          "year": "orig. 1956 (KFA), trans. 1997 (KFI)/2001 ed.",
+          "url": "https://te.wikisource.org/wiki/మన_జీవితాలు_-_జిడ్డు_కృష్ణమూర్తి_వ్యాఖ్యానాలు",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #647 మన జీవితాలు, same translation. Krishnamurti died 1986, translation explicitly copyrighted by Krishnamurti Foundation India/Pragathi Publishers. Fine to link, not AI-eligible."
+        },
+        {
+          "title_te": "మహేంద్రజాలం",
+          "author": "Usha Padmasri",
+          "year": "1993",
+          "url": "https://te.wikisource.org/wiki/మహేంద్రజాలం",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "SAFETY FLAG (moderate): magic tricks framed as cures (toothache, deafness) and fire stunts -- injury risk if imitated. 'All rights reserved' on page too. Hold from both buckets."
+        },
+        {
+          "title_te": "మాటా మన్నన",
+          "author": "Gorrepati Venkatasubbayya",
+          "year": "1959",
+          "url": "https://te.wikisource.org/wiki/మాటా_మన్నన",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Partly derivative of English self-help works (Dale Carnegie, Betty Norris) -- not fully original. Lower AI priority for that reason."
+        },
+        {
+          "title_te": "మారిషస్లో తెలుగు తేజం",
+          "url": "https://te.wikisource.org/wiki/మారిషస్లో_తెలుగు_తేజం",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "NEEDS MANUAL CHECK: constructed URL returned 404. Title may have changed or need a search on-site."
+        },
+        {
+          "title_te": "ముసలమ్మ మరణము",
+          "author": "Kattamanchi Ramalinga Reddy",
+          "year": "1940",
+          "url": "https://te.wikisource.org/wiki/ముసలమ్మ_మరణము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Poetry, a widow's death/grief. PD claim but death year not stated on page."
+        },
+        {
+          "title_te": "రాజశేఖర చరిత్రము (ఎమెస్కో)",
+          "author": "Kandukuri Veeresalingam",
+          "year": "serialized from 1875, this ed. 1987",
+          "url": "https://te.wikisource.org/wiki/రాజశేఖర_చరిత్రము_(ఎమెస్కో)",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Landmark social-reform novel, very high value. Underlying 1875-78 text is PD; this specific 1987 EMESCO edition's own rights unverified (conservatively)."
+        },
+        {
+          "title_te": "రామానుజన్ నుండి ఇటూ, అటూ",
+          "author": "Vemuri Venkateswara Rao",
+          "year": "2016",
+          "url": "https://te.wikisource.org/wiki/రామానుజన్_నుండి_ఇటూ,_అటూ",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "FLAG: author name matches Prof. Rao Vemuri (maganti.org byline, our own co-curator). If confirmed same person, this is a second already-CC-BY-SA-4.0-licensed work of his -- ask him directly. Math/Ramanujan essay."
+        },
+        {
+          "title_te": "లిటిల్ మాస్టర్స్ సులభ వ్యాకరణము",
+          "year": "1998",
+          "url": "https://te.wikisource.org/wiki/లిటిల్_మాస్టర్స్_సులభ_వ్యాకరణము",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #1569 సులభ వ్యాకరణము, same \"Little Masters\" series/author. Author-credit discrepancy on page (two different names). DLI non-free. Grammar reference, lower priority."
+        },
+        {
+          "title_te": "లండన్లో తెలుగు వైభవ స్మృతులు",
+          "url": "https://te.wikisource.org/wiki/లండన్లో_తెలుగు_వైభవ_స్మృతులు",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "NEEDS MANUAL CHECK: constructed URL returned 404."
+        },
+        {
+          "title_te": "శివతాండవము",
+          "author": "Puttaparthi Narayanacharyulu",
+          "year": "1985",
+          "url": "https://te.wikisource.org/wiki/శివతాండవము",
+          "bucket": [],
+          "rights_status": "restricted",
+          "note": "DUPLICATE, NOT ADDED (cross-catalog audit 2026-12-27): existing catalog #2284 శివ తాండవం, same author -- spacing variant. Notable devotional poem. DLI non-free (reading only)."
+        },
+        {
+          "title_te": "శ్రాద్ధసంశయ విఛ్చేది",
+          "author": "Dasu Sriramulu",
+          "year": "1989",
+          "url": "https://te.wikisource.org/wiki/శ్రాద్ధసంశయ_విఛ్చేది",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "CONTENT FLAG: caste-polemical argument over Vaisya/Brahmin ritual rights. Hold from both buckets pending your review."
+        },
+        {
+          "title_te": "శ్రీ వేమనయోగి జీవితము",
+          "author": "Panchagnula Adinarayana Sastri",
+          "year": "1917",
+          "url": "https://te.wikisource.org/wiki/శ్రీ_వేమనయోగి_జీవితము",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Biography of the poet-saint Vemana. PD claim, death year not stated on page."
+        },
+        {
+          "title_te": "సత్యశోధన",
+          "title_en": "The Story of My Experiments with Truth (Satyashodhana)",
+          "author": "M.K. Gandhi, trans. Vemuri Radhakrishnamurthy",
+          "year": "1999 (Navajivan Trust)",
+          "url": "https://te.wikisource.org/wiki/సత్యశోధన",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Very high value if cleared. Navajivan Trust (Gandhi's own publishing trust) is a legitimate, approachable org for permission."
+        },
+        {
+          "title_te": "సి.నా.రె. శతకం",
+          "author": "Gumma Sambasiva Rao",
+          "year": "2013",
+          "url": "https://te.wikisource.org/wiki/సి.నా.రె._శతకం",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "FALSE ALARM RESOLVED: NOT by poet C. Narayana Reddy (d.2017) despite the title's initials -- credited to a different author, Gumma Sambasiva Rao. Page says license info not stated; recent, low AI priority."
+        },
+        {
+          "title_te": "సుప్రసిద్ధుల జీవిత విశేషాలు",
+          "author": "Janamaddi Hanumacchastri",
+          "year": "1994 (page) / 1988 (DLI metadata, conflicting)",
+          "url": "https://te.wikisource.org/wiki/సుప్రసిద్ధుల_జీవిత_విశేషాలు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Biography collection (~25 subjects incl. Ambedkar, C.V. Raman). DLI metadata conflicts with page's reading-only notice."
+        },
+        {
+          "title_te": "సుమిత్ర చరిత్రము",
+          "author": "Kandukuri Veeresalingam",
+          "year": "1958 printing",
+          "url": "https://te.wikisource.org/wiki/సుమిత్ర_చరిత్రము",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Page's own PD notice states author died 1919 -- clearly PD. Social-reform novel."
+        },
+        {
+          "title_te": "హిమబిందు",
+          "author": "Adivi Bapiraju",
+          "year": "work c.1944, 2010 printing",
+          "url": "https://te.wikisource.org/wiki/హిమబిందు",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author died 1952 per bio, but same 2010-reprint '© కె. బాపిరాజు' conflict as కోనంగి (same author/publisher) -- resolve before ai_dataset."
+        },
+        {
+          "title_te": "ఆంధ్రప్రదేశ్ బడ్జెట్ ప్రసంగం (7 speeches, 2019-20 through 2023-24 + 2 VOA editions)",
+          "url": "https://te.wikisource.org/wiki/వర్గం:దింపుకొనదగిన_పుస్తకాలు",
+          "bucket": [
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "AP Government budget speeches. Not a 'book' -- excluded from catalog. Government/Crown copyright (~60yr term) likely applies; check Government Open Data License-India status before assuming open."
+        },
+        {
+          "title_te": "సమాచార హక్కు చట్టం, 2005",
+          "title_en": "Right to Information Act, 2005",
+          "url": "https://te.wikisource.org/wiki/సమాచార_హక్కు_చట్టం,_2005",
+          "bucket": [
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Not a 'book' -- excluded from catalog. Statute text is exempt from copyright under Indian Copyright Act s.52(1)(q). Clean AI-training candidate."
+        },
+        {
+          "title_te": "సర్వేపల్లి రామయ్య Vs జిల్లా కలెక్టరు చిత్తూరు సివిల్ అప్పీల్ 7461-2009 SC తీర్పు 2019-03-14",
+          "title_en": "Supreme Court judgment",
+          "url": "https://te.wikisource.org/wiki/వర్గం:దింపుకొనదగిన_పుస్తకాలు",
+          "bucket": [
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Not a 'book' -- excluded from catalog. Judicial pronouncements are exempt from copyright under Indian Copyright Act s.52(1)(q)(iv). Clean AI-training candidate."
+        },
+        {
+          "title_te": "ఎందరో వికీమీడియన్లు / వికీపీడియా గురించి మీకు తెలుసా? / వికీపీడియా స్వయంశిక్షణ / వికీపీడియాలో రచనలు చేయుట",
+          "title_en": "4 Wikipedia/Wikimedia community essays",
+          "url": "https://te.wikisource.org/wiki/వర్గం:దింపుకొనదగిన_పుస్తకాలు",
+          "bucket": [
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "Not 'books' -- excluded from catalog. Genuine original wiki-community content under the site's own CC BY-SA 4.0, not an externally-sourced copyrighted work."
+        }
+      ]
+    },
+    "project_gutenberg_telugu": {
+      "name": "Project Gutenberg - Telugu language",
+      "base_url": "https://www.gutenberg.org/browse/languages/te",
+      "site_license": "Project Gutenberg License (US); each ebook individually marked 'Public domain in the USA' only -- no independent confirmation of worldwide/India PD status shown on the page",
+      "surveyed": "2026-12-27: full language-browse page fetched, only 6 titles total, all by one author (Mahidhara Ramamohan Rao, 1909-2000)",
+      "items": [
+        {
+          "title_te": "అగ్నిగుండం",
+          "title_en": "Agnigundam",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/39561",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Gutenberg: 'Public domain in the USA' only. Author d. 2000 -> not yet PD in India under 60yr rule. Fine for catalog (link-out); not confirmed-open for AI dataset use."
+        },
+        {
+          "title_te": "ఈ దారి ఎక్కడికి? (రధచక్రాలు - ఉత్తరగాధ)",
+          "title_en": "Ee Daari Ekkadiki?",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/50178",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Same author/rights situation as the other 5 Gutenberg titles."
+        },
+        {
+          "title_te": "ఓనమాలు",
+          "title_en": "Onamaalu",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/41845",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Same author/rights situation as the other 5 Gutenberg titles."
+        },
+        {
+          "title_te": "కత్తుల వంతెన",
+          "title_en": "Kattula Vantena",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/43220",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Same author/rights situation as the other 5 Gutenberg titles."
+        },
+        {
+          "title_te": "కొల్లాయి గట్టితే నేమి?",
+          "title_en": "Kollayi Gattite Nemi?",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/40687",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Best-known of the 6 -- historical novel of the independence movement. Same rights situation."
+        },
+        {
+          "title_te": "శుభలేఖ",
+          "title_en": "Subhalekha",
+          "author": "Mahidhara Ramamohan Rao",
+          "url": "https://www.gutenberg.org/ebooks/39004",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Same author/rights situation as the other 5 Gutenberg titles."
+        }
+      ]
+    },
+    "dli_archive_org": {
+      "name": "Digital Library of India (DLI) & crowd-uploaded Telugu collections, via archive.org",
+      "base_url": "https://archive.org/details/digitallibraryindia (DLI mirror) and https://archive.org/details/booksbylanguage_telugu (separate crowd-uploaded collection)",
+      "site_license": "Per-item only, not site-wide. archive.org's structured 'licenseurl'/'rights' metadata fields are almost always empty/null on DLI-collection items (confirmed via /metadata/ API spot-checks) -- any PD claim lives only as a scanned stamp on the title page image, same inconsistent pattern already seen via Wikisource's DLI-sourced items in this file (search existing entries for 'DLI non-free' / 'DLI marks OUT_OF_COPYRIGHT'). The separate booksbylanguage_telugu collection DOES carry real per-item CC licenseurl tags (self-applied by the uploader, not independently verified by archive.org) -- a genuine mix of 'publicdomain mark' and restrictive by-nc-nd licenses side by side.",
+      "surveyed": "2026-12-27 -- breadth survey only (NOT item-by-item; far too large). dli.gov.in/dli.ernet.in (the original DLI site) is effectively dead -- Wikipedia lists DLI as inactive, and no working modern access path was found; archive.org's 'digitallibraryindia' collection is the de facto living mirror, with permanent, individually-linkable /details/<identifier> URLs (e.g. archive.org/details/in.ernet.dli.2015.70512) -- so link-out catalog use is fully viable despite the dead original site. Counts via archive.org's advancedsearch API: digitallibraryindia collection with language:tel = 18,219 items (huge -- roughly 5x the size of this catalog's entire current 3,489-book base); of those, ~2,942 are dated pre-1923 (strong-but-not-certain PD signal by age alone), ~9,387 are dated 1924-1965 (the murky India 60-years-post-death zone, exactly the same death-year-unknown problem already seen throughout this file's Wikisource entries), and the remainder are post-1965 (modern, presumptively in-copyright). Separately, the crowd-uploaded booksbylanguage_telugu collection has 14,529 items total, of which 1,241 carry an explicit 'publicdomain mark' CC tag and 366 carry a restrictive by-nc-nd/by-nc-sa tag (catalog-fine, AI-blocked) -- but this collection is visibly uneven in curation quality: many items are informal personal uploads (uploader handles like 'nani1only@gmail.com', a bulk 'SaiRealAttitudeManagement' devotional-ebook dump, kalagnanam/prediction pamphlets) rather than institutional scans. A notable sub-collection, telugu-cinema-collection (1,237 items), is a large archive of old Telugu film song booklets 1933-1981 -- directly analogous to maganti.org's much-smaller Pattern D (93 film songbooks) but ~13x bigger; same murky film/publisher copyright caveat applies. Content quality/usability is good across the board: DLI items consistently expose EPUB, PDF, and full OCR text layers (DjVuTXT/hOCR/chOCR), not just raw unreadable scan images, though OCR fidelity on old Telugu-script scans was not independently verified here and should be spot-checked before any AI-training use (noisy OCR is a real risk for this script/era). Both collections' archive.org detail pages are a stable, permanent linking target, so NOTHING here is blocked by the access-pattern concern that gated the original DLI site -- the only real gating factor is the same per-item rights-verification bottleneck already dominating this file's existing Wikisource entries, just at an order of magnitude larger scale. FIRST CURATION BATCH (2026-12-27): 180 items individually processed from the pre-1923 digitallibraryindia Telugu slice (fetched via bulk advancedsearch API, sorted oldest-first, covering 1782-1892) -- same per-item depth as the Telugu Wikisource survey, not another aggregate characterization. Per item: parsed DLI's embedded dc.* Dublin Core metadata (title/author/rights-holder/publisher/pages), ran duplicate detection against the existing live catalog (3,350 titles) and external_books.json/maganti_preview_books.json (431 titles), applied keyword-based content-sensitivity screening (caught and corrected two false positives from naive substring matching -- \"రతిీ\" matching inside unrelated words like \"ప్రతి\"/prati-), and assigned rights_status/bucket. Results: 1 exact duplicate caught; 1 genuine content flag (shringara-themed anthology) held for review; 4 items whose catalogued \"1879\" date is almost certainly wrong (they are Telugu translations of Russian literature by a 20th-century translator -- a real DLI date-metadata reliability problem, not just a rights question) held pending correction; 2 items (both by Charles Philip Brown, already independently death-year-confirmed elsewhere in this project) marked confirmed-open; 1 item with an explicitly named active rights holder (TTD, Tirupati) marked restricted; the remaining 172 are classical/devotional/grammatical works by named-but-unverified 19th-century authors or anonymous texts, bucketed catalog + ai_permission_needed with rights_status link-only-unknown -- most are statistically very likely public domain by now (a named author publishing pre-1900 would need a 95+ year lifespan to still be in copyright) but were NOT upgraded to confirmed-open without an independently verified death year, per this project's existing verification standard. A secondary finding: for the oldest/most obscure classical titles, DLI's own \"English title\" field is usually a phonetic transliteration, not a translation -- producing trustworthy translated titles at this volume would need real scholarly review per item, so title_en was left blank rather than guessed wherever DLI offered no usable transliteration.",
+      "items": [
+        {
+          "title_te": "తెలుగు-ఇంగ్లీషు నిఘంటువు",
+          "title_en": "Telugu-English Dictionary",
+          "year": "1900",
+          "url": "https://archive.org/details/in.ernet.dli.2015.70512",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "DLI scan, pre-1923. Strong circumstantial PD signal by age alone, but no on-page death-year confirmation (same bar this file applies elsewhere) -- not labeled confirmed-open without individual verification. Reference dictionary, high general value."
+        },
+        {
+          "title_te": "విగ్రాహారాధన విధాయని",
+          "year": "1885",
+          "url": "https://archive.org/details/in.ernet.dli.2015.372558",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "DLI scan, 1885 -- 19th c. religious/philosophical tract. Same age-vs-verification gap as the dictionary above."
+        },
+        {
+          "title_te": "ఆంధ్రపత్రిక-సంవత్సరాది సంచిక (1921-22)",
+          "title_en": "Andhra Patrika Annual Special Issue (1921-22)",
+          "year": "1921",
+          "url": "https://archive.org/details/in.ernet.dli.2015.372595",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "EDITORIAL CALL NEEDED: periodical special issue, not a standalone book -- same category this file marked not_applicable for the Wikisource ఆంధ్ర గ్రంథాలయం periodical-index entries. A themed annual issue is more book-like than a bare index though; left bucket empty pending your call rather than deciding unilaterally."
+        },
+        {
+          "title_te": "నానకు చరిత్ర",
+          "title_en": "History of Guru Nanak",
+          "year": "1938",
+          "url": "https://archive.org/details/in.ernet.dli.2015.371316",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "DLI scan, 1938 -- squarely in the 1924-1965 murky zone (author death year unknown, India's 60yr rule unresolved either way). Biography/religious history."
+        },
+        {
+          "title_te": "శతకసముచ్చయము - ద్వితీయ భాగము",
+          "title_en": "Shatakasamuchayamu, Part 2 (anthology of century-verse poems)",
+          "year": "1933",
+          "url": "https://archive.org/details/in.ernet.dli.2015.448426",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Classic-poetry anthology, same 1924-1965 murky-zone caveat as the item above. High-value genre match for this catalog's existing Shatakalu category."
+        },
+        {
+          "title_te": "తెలుగు రాతప్రతుల వివరణాత్మక కేటలాగ్ - వాల్యూమ్ III",
+          "title_en": "Descriptive Catalogue of Telugu Manuscripts, Vol. III",
+          "year": "1931",
+          "url": "https://archive.org/details/in.ernet.dli.2015.325378",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Government Oriental Manuscripts Library publication -- same 'AP Government/institutional, DLI non-free' pattern this file already flags elsewhere for similar government-series works."
+        },
+        {
+          "title_te": "పదమూడు ఉత్తమ కథలు",
+          "title_en": "Thirteen Best Stories",
+          "year": "1997",
+          "url": "https://archive.org/details/in.ernet.dli.2015.448322",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "restricted",
+          "note": "Modern (1997) short-story anthology -- clearly in-copyright, catalog-link-only, not an AI-dataset candidate without direct permission."
+        },
+        {
+          "title_te": "అగ్ని ధార",
+          "year": "1972",
+          "url": "https://archive.org/details/in.ernet.dli.2015.448354",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "restricted",
+          "note": "Modern-era (1972) work, presumptively in-copyright. Same treatment as the 1997 item above."
+        },
+        {
+          "title_te": "భారతి",
+          "title_en": "Bharati Telugu Literary Magazine",
+          "year": "1924",
+          "url": "https://archive.org/details/BharatiTeluguMagazine",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "From the separate booksbylanguage_telugu collection, not DLI. Uploader-applied 'publicdomain mark' CC tag; converging with its 1924 date (100+ years old, any contributors near-certainly deceased decades ago) is enough to mark confirmed-open by this file's usual convergence standard. Influential literary magazine -- high value if periodical-format is acceptable (see editorial-call note above)."
+        },
+        {
+          "title_te": "ప్రపంచకార్మికోద్యమచరిత్ర",
+          "title_en": "History of the World Labour Movement",
+          "year": "1943",
+          "url": "https://archive.org/details/412cacaed584db64d57148131cabb939ee509811",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "booksbylanguage_telugu, PD-marked by uploader but that tag alone isn't independently verified -- no corroborating age/death-year signal here (1943, author unknown), so held at link-only-unknown rather than confirmed-open."
+        },
+        {
+          "title_te": "Yogavasistha Telugu Translation, Book 2 of 8",
+          "year": "2017",
+          "url": "https://archive.org/details/YogavasisthaTeluguTranslationBook2Of8",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "PD-marked by uploader, but a 2017 translation of an ancient text cannot itself be public domain by age -- the translator's own rights are almost certainly still active regardless of the self-applied tag. Good example of why this collection's license tags need individual scrutiny, not blanket trust."
+        },
+        {
+          "title_te": "బాలల బొమ్మల నెహ్రూజీ",
+          "title_en": "Nehru-ji, an illustrated book for children",
+          "year": "1964",
+          "url": "https://archive.org/details/a6e1c61f2d6266e6d04db974eff06c099ba5755d",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "PD-marked by uploader, 1964 -- plausible but unverified (author/illustrator unknown). Children's biography, matches this catalog's existing Children's category."
+        },
+        {
+          "title_te": "SaiRealAttitudeManagement Telugu Devotional Spiritual Free eBooks (Bhagavatham / Puranalu / Vedalu / Gitalu / etc. -- a multi-volume devotional eBook dump)",
+          "year": "2014",
+          "url": "https://archive.org/details/SaiRealAttitudeManagement-Telugu-Devotional-Spiritual-Free-eBooks-Bhagavatham",
+          "bucket": [
+            "catalog"
+          ],
+          "rights_status": "restricted",
+          "note": "Explicit CC BY-NC-ND license -- fine to link (catalog never needed rights), but legally blocked from ai_dataset use (ND forbids derivative/training use, NC forbids most commercial AI training). Representative of a large personal-uploader devotional-ebook series within booksbylanguage_telugu; uneven compilation quality, worth a content/curation-quality look before featuring prominently."
+        },
+        {
+          "title_te": "ఒక వ్యక్తి రెండు కోణములు",
+          "year": "unknown",
+          "url": "https://archive.org/details/20230812_20230812_2345",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "NEEDS MANUAL CHECK: auto-generated-looking identifier/timestamp, no year or clear authorship metadata -- flagging as a representative example of the collection's long tail of low-signal, hard-to-vet personal uploads rather than adding it outright."
+        },
+        {
+          "title_te": "Irugu Porugu (1963) -- Song Booklet",
+          "year": "1963",
+          "url": "https://archive.org/details/Irugu_Porugu_1963-Song_Booklet",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "From the telugu-cinema-collection sub-collection (1,237 old Telugu film song booklets, 1933-1981) -- directly analogous to maganti.org's much smaller Pattern D (93 film songbooks), same murky film-studio/publisher copyright caveat. A single source this size could more than double this catalog's current music/lyrics content on its own."
+        },
+        {
+          "title_te": "Iddaru Mithrulu (1961) -- Song Booklet",
+          "year": "1961",
+          "url": "https://archive.org/details/Iddaru_Mithrulu_1961-Song_Booklet",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "Second telugu-cinema-collection sample, same caveats as the item above."
+        },
+        {
+          "title_te": "నా సాహిత్యోపన్యాసాలు",
+          "author": "Dr. Devulapalli Ramanuja Rao",
+          "year": 1782,
+          "url": "https://archive.org/details/dli.language.2003",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Dr. Devulapalli Ramanuja Rao', 1782. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "A dictionary of the Teloogoo language, : commonly termed the Gentoo, peculiar to the Hindoos of the north eastern provinces of the Indian Peninsula",
+          "author": "Campbell, A.D.",
+          "year": 1821,
+          "url": "https://archive.org/details/dli.csl.7717",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Campbell, A.D.', 1821. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Sri Madhandhra Mahabharatham",
+          "author": "Lakshminarasimha Sastry",
+          "year": 1837,
+          "url": "https://archive.org/details/dli.ernet.330337",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Lakshminarasimha Sastry', 1837. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "A Grammar of the Telugu language",
+          "author": "Brown, Charles Philip",
+          "year": 1840,
+          "url": "https://archive.org/details/dli.CiXIV43",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "British civil servant and scholar (1798-1884, death year independently established -- see this project's own maganti.org photo-gallery entry on his memorial). Long out of copyright."
+        },
+        {
+          "title_te": "Tha tales of Vikramarka",
+          "author": "Gooroomoorte, Ravepate",
+          "year": 1850,
+          "url": "https://archive.org/details/dli.ministry.27299",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Gooroomoorte, Ravepate', 1850. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Vakyavali or exercises in idioms, English and Telugu",
+          "author": "Brown, Charles Philip",
+          "year": 1852,
+          "url": "https://archive.org/details/dli.ministry.27407",
+          "bucket": [
+            "catalog",
+            "ai_dataset"
+          ],
+          "rights_status": "confirmed-open",
+          "note": "British civil servant and scholar (1798-1884, death year independently established -- see this project's own maganti.org photo-gallery entry on his memorial). Long out of copyright."
+        },
+        {
+          "title_te": "ఇంగ్లీషు తెలుగు నిఘంటువు (ఇంగ్లీషు సామెతలు, వాక్యబంధాలు తెలుగులో, ఆంగ్ల ఉచ్ఛారణతో) (A Dictionary English And Telugu Explaining English Idoms And Phrases In Telugu)",
+          "title_en": "A Dictionary English And Telugu Explaining English Idoms And Phrases In Telugu",
+          "author": "Charles Philip Brown",
+          "year": 1852,
+          "url": "https://archive.org/details/in.ernet.dli.2015.108849",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dictionary/lexicon, author 'Charles Philip Brown', 1852. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Ṣrī Kalyāna Kaumudi",
+          "author": "Lingana Sōmayāji, Rāyaprōlu",
+          "year": 1856,
+          "url": "https://archive.org/details/dli.ministry.30693",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Lingana Sōmayāji, Rāyaprōlu', 1856. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "న్యాయ భాస్కర",
+          "title_en": "Nyaayabhaaskara",
+          "author": "Anan’taachaaryai",
+          "year": 1859,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373006",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Anan’taachaaryai', 1859. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "కామందకంబ",
+          "title_en": "Kaaman'dakan'banu Raajashaasra San'grahamu",
+          "author": "Tad’akamal’la Ven’kat’akrxshhnd-a Raavu",
+          "year": 1860,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372807",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Tad’akamal’la Ven’kat’akrxshhnd-a Raavu', 1860. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "చంద్రాలోకము",
+          "title_en": "Chan'draalookamu",
+          "author": "Dan’puuru Vein’kat’asubbaa Shaastrulu",
+          "year": 1863,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372953",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Dan’puuru Vein’kat’asubbaa Shaastrulu', 1863. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీకన్యకాపరమేశ్వరీదండకము",
+          "title_en": "Shriikanyakaaparameishvariidan'd'akamu",
+          "author": "Dan’puuru Ven’kat’asubbaashaastrulu",
+          "year": 1864,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372818",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Dan’puuru Ven’kat’asubbaashaastrulu', 1864. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ మచ్ఛ్రుత ప్రకాశికాయుక్త శ్రీ భాష్యం,ఆధ్యాయం 1-4",
+          "title_en": "Sri Maccrta Prakasikaukta Sri Bhasyam",
+          "author": "Chengadhara Nayakulu",
+          "year": 1868,
+          "url": "https://archive.org/details/in.ernet.dli.2015.491408",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chengadhara Nayakulu', 1868. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమచ్ఛ్రతప్రకాశియుక్త శ్రీభాష్యమ్",
+          "title_en": "Shriimachchhrataprakaashiyukta Shriibhaashhyam",
+          "author": "Raajagoopaalaachaaryulu",
+          "year": 1868,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373024",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Raajagoopaalaachaaryulu', 1868. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "యతీన్ద్రమతదీపిక",
+          "title_en": "Yatiindramatadiipika",
+          "author": "Shriinivaasaachaaryulu",
+          "year": 1868,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372927",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriinivaasaachaaryulu', 1868. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "హిందూధర్మశాస్త్ర సంగ్రహము",
+          "title_en": "Hin'duudharmashaastra San'grahamu",
+          "author": "Taamas Laun’sd’an",
+          "year": 1869,
+          "url": "https://archive.org/details/in.ernet.dli.2015.370896",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dharma-shastra (law/conduct treatise), author 'Taamas Laun’sd’an', 1869. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమద్దశోపనిషద్భాష్యమ్ ఛాందోగ్యోపనిషద్గ్రంథము",
+          "title_en": "Shriimaddashoopanishhadbhaashhyam Chhaan'doogyoopanishhadgran'thamu",
+          "author": "Shriinivaasaachaaryulu",
+          "year": 1869,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372966",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Shriinivaasaachaaryulu', 1869. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "గోపాల విలాసము",
+          "title_en": "Goopaala Vilaasamu Yakshhagaanamu",
+          "author": "Paakanaat’i Gand-apati Red’d’i",
+          "year": 1870,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372827",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Paakanaat’i Gand-apati Red’d’i', 1870. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "పునర్జన్మ జ్ఞానప్రదీపిక",
+          "title_en": "10174 Punajnjaanapradiipika",
+          "year": 1870,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332871",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1870. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "కాలామృతవు (కన్నడపాఠ్యం తెలుగులిపిలో)",
+          "title_en": "Kaalaamrxtavu",
+          "author": "Bhaa Tirumalaachaarya",
+          "year": 1870,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372547",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Bhaa Tirumalaachaarya', 1870. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "రఘువంశాఖ్యమ్మహాకావ్యమ్ ఆదశసర్గమ్",
+          "title_en": "Raghuvan'shaakhyammahaakaavyam Aadashasargam",
+          "author": "Koolachalamallinaatha Suuri",
+          "year": 1870,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373035",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional kavya (classical poem), author 'Koolachalamallinaatha Suuri', 1870. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆర్యాసప్తశతి",
+          "title_en": "10180 Aaryaasaptashati",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332211",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1871. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ప్రసన్న రాఘవాఖ్యమిదంనాటకం",
+          "title_en": "Prasanna Raaghavaakhyamidan'naat'akan'",
+          "author": "Jayadeiva Kavi",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372983",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Jayadeiva Kavi', 1871. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సాహిత్య రత్నాకరే సవ్యాఖ్యానే",
+          "title_en": "Saahitya Ratnaakara",
+          "author": "Dei.su.baalasubrahmand-ya Shaastri",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372830",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary, author 'Dei.su.baalasubrahmand-ya Shaastri', 1871. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సాహిత్యరత్నాకరామను అలంకార శాస్త్రము",
+          "title_en": "Saahityaratnaakaramanu Alan'kaara Shaastramu",
+          "author": "Tiruvein’gad’aachaaryulu",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.491555",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Tiruvein’gad’aachaaryulu', 1871. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరువాయ్ మొళి",
+          "title_en": "Tiruvaay Moji Itar'kuvyaakhyaanamaaka",
+          "author": "Shriinivaasaachaaryar",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372997",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriinivaasaachaaryar', 1871. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "రుక్మాంగదచరిత్రము నాటకము",
+          "title_en": "Rukmaan'gadacharitramu Naat'akamu",
+          "author": "Ven’kat’asubbaashaastrulu",
+          "year": 1871,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372829",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Ven’kat’asubbaashaastrulu', 1871. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "నామలింగానుశాసనమను నిఘంటువు",
+          "title_en": "Naamalin'gaanushaasanamanunighan't'uvu",
+          "author": "Amarasin’hud’u",
+          "year": 1872,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372839",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dictionary/lexicon, author 'Amarasin’hud’u', 1872. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శివానందలహరీస్తోత్రము",
+          "title_en": "Shivaanan'dalahariistootramu",
+          "author": "Shivaanan’dalahariistootramu",
+          "year": 1872,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372854",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional hymn (stotram), author 'Shivaanan’dalahariistootramu', 1872. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సీతారామాంజనేయ సంవాదము",
+          "title_en": "Sita Ramanjaneya Samvadhamu",
+          "author": "P Lingamurthy",
+          "year": 1873,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373207",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DUPLICATE, NOT ADDED: title matches an item already in the live catalog or external_books.json/maganti_preview_books.json."
+        },
+        {
+          "title_te": "Progressive grammar of the telugu language",
+          "author": "Arden, A H",
+          "year": 1873,
+          "url": "https://archive.org/details/dli.ministry.05425",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Arden, A H', 1873. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ భోజమహారాజు",
+          "title_en": "Shrii Bhoojamahaaraaju",
+          "author": "Pil’laariset’t’i Raaghavayya",
+          "year": 1873,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373055",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Pil’laariset’t’i Raaghavayya', 1873. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శీతారామాంజనేయ సంవాదము",
+          "title_en": "Shiitaaraamaan'janeiya San'vaadamu",
+          "author": "Parashuraamapan’tulu Lin’gamuurti",
+          "year": 1873,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372881",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Parashuraamapan’tulu Lin’gamuurti', 1873. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "మహాపాతకపురకథ",
+          "title_en": "Mahaapaatakapuura Kadha",
+          "year": 1874,
+          "url": "https://archive.org/details/in.ernet.dli.2015.331241",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1874. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "విద్యాసంగ్రహము",
+          "title_en": "10179 Vidyaasan'grahamu",
+          "year": 1874,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332212",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1874. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "కర్మ సంగ్రహము",
+          "title_en": "10178 Karma San'grahamu",
+          "year": 1874,
+          "url": "https://archive.org/details/in.ernet.dli.2015.371286",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1874. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "నీలకంఠ విజయాఖ్యాం చంపూ కావ్యం",
+          "title_en": "Niilakan't'havijayaakhyan'chan'pukaavyan'",
+          "author": "Bhaaradvaajavellaala Mahaadeivasuuri",
+          "year": 1874,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372985",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Bhaaradvaajavellaala Mahaadeivasuuri', 1874. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "చంపుభాగవతము",
+          "title_en": "Chan'pubhaagavatamu",
+          "author": "Vaavil’la Raamasvaami Shaastrulu",
+          "year": 1874,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373002",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vaavil’la Raamasvaami Shaastrulu', 1874. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సచ్చరిత్రసుధానిథి",
+          "title_en": "Sachcharitrasudhaanithi",
+          "author": "Shrii Viiraraaghavaachaarya",
+          "year": 1875,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372552",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Shrii Viiraraaghavaachaarya', 1875. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శృంగారరసమంజరి",
+          "title_en": "10873 Shrxn'gaararasaman'jari",
+          "year": 1875,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332240",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "Content flag: classical shringara (romantic/erotic aesthetic) or courtesan-theme literature -- hold for editorial review, same precedent as other shringara-flagged items in this file."
+        },
+        {
+          "title_te": "ప్రభోధచంద్రోదయాఖ్యం నాటకమ్",
+          "title_en": "Prabhoodhachan'droodayaakhyan' Naat'akam",
+          "author": "Prabhoodhachan’droodayaakhyan’ Naat’akam",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372871",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional play (nataka), author 'Prabhoodhachan’droodayaakhyan’ Naat’akam', 1876. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమద్దశోపనిషత్",
+          "title_en": "10898 Shriimaddashoopanishhat",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332213",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1876. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "నలుగురు ఫకీరుల చరిత్రము",
+          "title_en": "Chaar Darviishhu",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330902",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Not Available', 1876. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ప్రతిధ్వనులు (నాటికల సంపుటి)",
+          "title_en": "Prati Dvanulu Srvya Natikalu",
+          "author": "Sri_potukuchi_sambasivarao_ba",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.328975",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sri_potukuchi_sambasivarao_ba', 1876. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వినాయక సరస్వతీ వరలక్ష్మీ అనంతపద్మనాభ... వ్రతకల్పః",
+          "title_en": "Vinaayaa Sarasvatii Varalakshhmii Anan'tapadmanaabha Vratakalan'",
+          "author": "Yatiraajula Naayud’u",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372910",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional ritual/vrata manual, author 'Yatiraajula Naayud’u', 1876. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "భరతరసప్రకరణము",
+          "title_en": "Bharatarasaprakarandamu",
+          "author": "Tiruvein’kat’aachaaryulu",
+          "year": 1876,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372992",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Tiruvein’kat’aachaaryulu', 1876. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "రామదాసు చరిత్రము",
+          "title_en": "Raamadaasu Charitramu",
+          "author": "Shriiharibhajanashin’garidaasu",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.497564",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Shriiharibhajanashin’garidaasu', 1877. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరుమాలై",
+          "title_en": "Tirumalay",
+          "author": "Patti Ramanujulu Nayakavar Kalaal",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.389328",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Patti Ramanujulu Nayakavar Kalaal', 1877. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "కావ్యదర్పణము",
+          "title_en": "10225 Kaavya Darpandamu",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332830",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1877. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "గీతగోవిందం అను అష్టపది",
+          "title_en": "Giitagovin'da An'dhraa Ashht'tapadi",
+          "author": "Jayadeva",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.498044",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Jayadeva', 1877. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమత్స్యపురాణమ్",
+          "title_en": "Shriimatsyapuraandam",
+          "author": "Puvvaad’a Vein’kat’araayaaryeind-a",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373015",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional Purana, author 'Puvvaad’a Vein’kat’araayaaryeind-a', 1877. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "రఘువంశాఖ్యం మహాకావ్యమ్",
+          "title_en": "Raghuvan'shaakhyan' Mahaakaavyam",
+          "author": "Koolachelaallinaadha Suuri",
+          "year": 1877,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372864",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional kavya (classical poem), author 'Koolachelaallinaadha Suuri', 1877. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వేంకటరమణ శతకము",
+          "title_en": "10033 Avataarika",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333004",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional century-verse poem (shatakam), author 'Not Available', 1878. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "వేంకటాద్రి స్వాములవారి చరిత్ర",
+          "title_en": "10538 Vein'kat'aadri Svaamulavaari Charitra",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332555",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Not Available', 1878. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "తత్త్వబోధిని",
+          "title_en": "10554 Tattvaboodhini",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332540",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1878. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీ రామాయణాఖ్య గ్రంథః",
+          "title_en": "Shrii Raamaayandaakhya Gran'than'",
+          "author": "Sarasvatii Tiruvein’kat’aachaaryeind-a",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372769",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sarasvatii Tiruvein’kat’aachaaryeind-a', 1878. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ మద్రామాయణ యక్షగాన విలాసము",
+          "title_en": "10885 Shrii Mad Raamaayandayaqsagaana Vilaasamu",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332227",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1878. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "రఘువంశములోని 14-19 సర్గములు",
+          "title_en": "10553 Raghuvan'shamulooni 14 19 Sargamulu",
+          "year": 1878,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332541",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1878. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "నిర్ణయ సింధువు",
+          "title_en": "Nirndayasin'dhunaamakagran'than'",
+          "author": "Viiraraaghavasvaami Shaastri",
+          "year": 1879,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373039",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Viiraraaghavasvaami Shaastri', 1879. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Yūddapraṇayaṁ",
+          "author": "Turgēnīv, IṢ, Sirimūrti",
+          "year": 1879,
+          "url": "https://archive.org/details/dli.ministry.31131",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DATE METADATA LOOKS WRONG: catalogued as 1879, but this is a Telugu translation of 19th/20th-c. Russian literature (Turgenev/Pushkin/Gorky-era authors) via a 20th-century translator name pattern -- Soviet-era Russian-to-Telugu translation publishing (e.g. via Progress Publishers/Visalandhra) was a mid-20th-century phenomenon, not 1879. Treat this item's 'date' field as unreliable; translator's copyright status unclear. Hold pending manual date correction."
+        },
+        {
+          "title_te": "Allōnērēḍu",
+          "author": "Rāmakruṣhaṇaśāstri, Mallādi",
+          "year": 1879,
+          "url": "https://archive.org/details/dli.ministry.27587",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Rāmakruṣhaṇaśāstri, Mallādi', 1879. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Tolivalapu",
+          "author": "Turgenīv, Siri Mūrty",
+          "year": 1879,
+          "url": "https://archive.org/details/dli.ministry.30922",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DATE METADATA LOOKS WRONG: catalogued as 1879, but this is a Telugu translation of 19th/20th-c. Russian literature (Turgenev/Pushkin/Gorky-era authors) via a 20th-century translator name pattern -- Soviet-era Russian-to-Telugu translation publishing (e.g. via Progress Publishers/Visalandhra) was a mid-20th-century phenomenon, not 1879. Treat this item's 'date' field as unreliable; translator's copyright status unclear. Hold pending manual date correction."
+        },
+        {
+          "title_te": "శ్రీభాష్యము నందు జిజ్ఞాసాధికరణము",
+          "title_en": "10555 Shrutapradiipika",
+          "year": 1879,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332539",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1879. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "Ispēṭu rāṇi",
+          "author": "Puṣhkin, Alegjāndar, Gōpālakriṣhṇa, Renṭāla",
+          "year": 1879,
+          "url": "https://archive.org/details/dli.ministry.28943",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DATE METADATA LOOKS WRONG: catalogued as 1879, but this is a Telugu translation of 19th/20th-c. Russian literature (Turgenev/Pushkin/Gorky-era authors) via a 20th-century translator name pattern -- Soviet-era Russian-to-Telugu translation publishing (e.g. via Progress Publishers/Visalandhra) was a mid-20th-century phenomenon, not 1879. Treat this item's 'date' field as unreliable; translator's copyright status unclear. Hold pending manual date correction."
+        },
+        {
+          "title_te": "Vijayadwajaṁ",
+          "author": "Makarenkō, Gōpālakrishṇa, Renṭāla",
+          "year": 1879,
+          "url": "https://archive.org/details/dli.ministry.31060",
+          "bucket": [],
+          "rights_status": "link-only-unknown",
+          "note": "DATE METADATA LOOKS WRONG: catalogued as 1879, but this is a Telugu translation of 19th/20th-c. Russian literature (Turgenev/Pushkin/Gorky-era authors) via a 20th-century translator name pattern -- Soviet-era Russian-to-Telugu translation publishing (e.g. via Progress Publishers/Visalandhra) was a mid-20th-century phenomenon, not 1879. Treat this item's 'date' field as unreliable; translator's copyright status unclear. Hold pending manual date correction."
+        },
+        {
+          "title_te": "విష్ణు కీర్తనలు",
+          "title_en": "10440 Bhakti Kiirtanalu",
+          "year": 1879,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332655",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional song(s) (keertana), author 'Not Available', 1879. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీస్కాందె మహాపురాణే బ్రహ్మోత్తరఖండె",
+          "title_en": "Brahmoottarakhan'd'an'",
+          "author": "Vaavil’la Raamasvaami Shaastrind-aa",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373008",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional Purana, author 'Vaavil’la Raamasvaami Shaastrind-aa', 1880. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ కాంచీ మహాత్మ్యగ్రంథం",
+          "title_en": "Shrii Kaan'chii Mahaatmyagran'than'",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372832",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1880. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీమద్దశోపనిషత్",
+          "title_en": "Shriimaddashoopanishhat",
+          "author": "Yanamadala Vein’kat’aachaaryeind-a",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372809",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Yanamadala Vein’kat’aachaaryeind-a', 1880. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సాంఖ్య వేదాంత ప్రాసాదీయ భాష్యముక్తాఫలే",
+          "title_en": "Sankhya Vedantha Prasadiya Bashya Mukhta Phalamu",
+          "author": "Rajni Venkatachalapathy",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.329568",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Rajni Venkatachalapathy', 1880. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "జగదీశీయ చతుర్థ లక్షణియామ్",
+          "title_en": "10051 Jagadiishiiyadhiidhiti Vyaakhyaanam",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332987",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1880. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "బోధానందగీతా నామక శ్రీబ్రహ్మవిద్యావిలాసము",
+          "title_en": "Bodananda Geetha Namaka Ari Bramhavidyavilasamu",
+          "author": "Chandragiri Subbaiah Chetty",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.386905",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chandragiri Subbaiah Chetty', 1880. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీశారదరామాయణము",
+          "title_en": "10993 Shriiraamaayandan'",
+          "year": 1880,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332075",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1880. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "వేదాంతసారము",
+          "title_en": "10224 Veidaan'tasaaramu",
+          "year": 1881,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332831",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1881. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "పరాంకుశదాసుకీర్తనలు",
+          "title_en": "10392 Paraan'kushadaasukiirtanalu",
+          "year": 1881,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332195",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional song(s) (keertana), author 'Not Available', 1881. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీ గుణరత్న కోశః",
+          "title_en": "Shrii Gundaratna Kosha",
+          "author": "Patti Raamaanuja",
+          "year": 1881,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372870",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Patti Raamaanuja', 1881. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తారశశాంకవిజయము",
+          "title_en": "Taarashashaan'kavijayan'bamu",
+          "author": "Vein’kat’apat’ikavi Sheishhamu",
+          "year": 1881,
+          "url": "https://archive.org/details/in.ernet.dli.2015.371183",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vein’kat’apat’ikavi Sheishhamu', 1881. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ వైద్యనాథదీక్షితైః స్మృతిముక్తాఫలె వర్ణాశ్రమదర్మకాండః",
+          "title_en": "Shrii Vaidyanaathadiikshhitai Smrxtimuktaaphale Varndaashramadarmakaan'd'an'",
+          "author": "Vaavil’la Raamasvaami",
+          "year": 1882,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372993",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vaavil’la Raamasvaami', 1882. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Maradalu",
+          "author": "Rāo, Ayyadēvara Purusōttama",
+          "year": 1882,
+          "url": "https://archive.org/details/dli.ministry.29454",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Rāo, Ayyadēvara Purusōttama', 1882. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వేదార్ధ ప్రకాశక భాష్య సహితము",
+          "title_en": "Vedhartha Prakashakya Bhasya Sahithayam",
+          "author": "Subramanya Sastry",
+          "year": 1882,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330320",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Subramanya Sastry', 1882. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "జానకీపరిణయనాటకే",
+          "title_en": "Janaki Parinayana",
+          "author": "Sree Krishna Sastri",
+          "year": 1882,
+          "url": "https://archive.org/details/in.ernet.dli.2015.385634",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sree Krishna Sastri', 1882. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరుమంగయాళ్వార్ చరిత్ర",
+          "title_en": "Sri Tirumangayalvar Charitra",
+          "author": "Laxmanadas",
+          "year": 1882,
+          "url": "https://archive.org/details/in.ernet.dli.2015.387442",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Laxmanadas', 1882. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శుద్ధనిర్గుణతత్వకందార్ధదరువులు",
+          "title_en": "10880 Shuddhanirgundatatvakan'daardhadaruvulu",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332232",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1883. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "అష్టోత్తరశతోపనిషదం",
+          "title_en": "Ashht'oottarashatoopanishhadan'",
+          "author": "Subrahmand-ya Shaastri",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372819",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Subrahmand-ya Shaastri', 1883. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "నానార్ధరత్నమాల",
+          "title_en": "Naanaartharatnamaala",
+          "author": "Vaan’daari Paapanna Shaastrulu",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330400",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vaan’daari Paapanna Shaastrulu', 1883. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రాద్ధూణ్డః",
+          "title_en": "Shraaddhuundd'an'",
+          "author": "Shriinivaasaraaghavaachaaryai",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372772",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriinivaasaraaghavaachaaryai', 1883. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "యాజుషప్రయోగ చింతామణి",
+          "title_en": "Yaajushhaprayooga Chin'taamandi",
+          "author": "Mulukut’la Raamalin’ga Shaastri",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372792",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Mulukut’la Raamalin’ga Shaastri', 1883. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీరామాయణాఖ్యోయంగ్రంథః",
+          "title_en": "Sri Ramayanakyoyam Granthaha 1883",
+          "author": "సరస్వతీ తిరువేంకటాచార్య(సం.)",
+          "year": 1883,
+          "url": "https://archive.org/details/in.ernet.dli.2015.386001",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "restricted",
+          "note": "DLI metadata names an active rights holder ('TTD,Tirupati') -- treat as restricted, not public domain."
+        },
+        {
+          "title_te": "Digirandi ḍ̤igirandi drutarāstrabhuviki",
+          "author": "Nandi, NṚ",
+          "year": 1883,
+          "url": "https://archive.org/details/dli.ministry.28493",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Nandi, NṚ', 1883. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సతీహిత సంగ్రహము",
+          "title_en": "10545 Satiihita San'grahamu",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332549",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1884. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "Śrīlalitōpākhānam",
+          "author": "Lakṣhminrūsiṁha Śāstri, Janaswāmi",
+          "year": 1884,
+          "url": "https://archive.org/details/dli.ministry.30718",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Lakṣhminrūsiṁha Śāstri, Janaswāmi', 1884. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ గరుడపురాణమ్",
+          "title_en": "Shrii Garud'apuraandam",
+          "author": "Mulukut’la Vein’kat’appayya Sharma",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372886",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional Purana, author 'Mulukut’la Vein’kat’appayya Sharma', 1884. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ధర్మశాస్త్రం",
+          "title_en": "Dharmashaastram",
+          "author": "Shriinivaasa Raaghavaachaaryai",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372988",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dharma-shastra (law/conduct treatise), author 'Shriinivaasa Raaghavaachaaryai', 1884. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "మదాలస చరిత్రము",
+          "title_en": "Madalasa Charitramu",
+          "author": "Kondeti Ramakrishnayya",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.394874",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Kondeti Ramakrishnayya', 1884. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్రటీకాసహిత బ్రహ్మసూత్రములు",
+          "title_en": "10552 Aan'dhrat'iikaasahita Brahmasuutramulu",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332542",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional sutra text, author 'Not Available', 1884. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "గాధాధర్యాం",
+          "title_en": "Gaadaadharyaan'",
+          "author": "Ji Raamasvaami Shaastri",
+          "year": 1884,
+          "url": "https://archive.org/details/in.ernet.dli.2015.497319",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Ji Raamasvaami Shaastri', 1884. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సంగీత జ్ఞానకళానుభవము",
+          "title_en": "Sangita Kalanubhavam",
+          "author": "Venkataramanaiah",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.395445",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Venkataramanaiah', 1885. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీభారతీసారరత్నావళి",
+          "title_en": "Sri Bharatasara Rathnavali",
+          "author": "Subramanyam Reddy",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.391228",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Subramanyam Reddy', 1885. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "విగ్రాహారాధన విధాయని",
+          "title_en": "Vigraahaaraadhana Vidhaayani",
+          "author": "Periyasvaamitirumalaachaaryand-a",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372558",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Periyasvaamitirumalaachaaryand-a', 1885. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "హంసస్వరకైవల్య చింతామణి",
+          "title_en": "10733 Han'sasvarakaivalya Chin'taamandi",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332375",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1885. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీకాళహస్తీశ్వరాపదాననామదినమణిః",
+          "title_en": "Shriikaal'ahastiishvaraapadaananaamadinashhandi",
+          "author": "Baruuru Tyaagaraaya Shaastri",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372831",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Baruuru Tyaagaraaya Shaastri', 1885. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్రనామసంగ్రహంబను నిఘంటువు",
+          "title_en": "Aan'dhranaamasan'grahan'banu Nighan't'uvu",
+          "author": "Laqs-amanakavi",
+          "year": 1885,
+          "url": "https://archive.org/details/in.ernet.dli.2015.370914",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dictionary/lexicon, author 'Laqs-amanakavi', 1885. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ గీతాధనసార సంగ్రహము",
+          "title_en": "100145 Shrii Giitaadhanasaara San'grahamu",
+          "year": 1886,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332895",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1886. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "భోజచరిత్రమ్",
+          "title_en": "10981 Shriibhoojaraaju Charitramu",
+          "year": 1886,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332088",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional history/biographical account, author 'Not Available', 1886. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "బాలామనోరంజని",
+          "title_en": "10559 Baalaamanooran'jani",
+          "year": 1886,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332534",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1886. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "విష్వక్సేన విఘ్నేశ్వర పూజలు",
+          "title_en": "10655 Vishhvakseina Vighneishvara Puujalu",
+          "year": 1886,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332440",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1886. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీమద్భ్రహ్మసూత్రాణి",
+          "title_en": "Shriimadbhrahmasuutraandi",
+          "author": "Maagad’i Shrii Rang-kanaathaachaarya",
+          "year": 1886,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372560",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional sutra text, author 'Maagad’i Shrii Rang-kanaathaachaarya', 1886. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "పాండురంగ మహాత్మ్యము",
+          "title_en": "Panduranga Mahatyamu",
+          "author": "Tennali Ramakrishna Kavi",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.385560",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional mahatmyam (sacred-site/deity glorification text), author 'Tennali Ramakrishna Kavi', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సంధ్యావందనభాష్యమ్",
+          "title_en": "San'dhyaavan'danabhaashhyam",
+          "author": "Vishvanaatha Shaastri",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372998",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Vishvanaatha Shaastri', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "మోక్షధర్మము",
+          "title_en": "11026 Meqsadharmamu",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332712",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1887. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీవేదాన్తసారసహితదీపం",
+          "title_en": "Shriiveidaantasaarasahitadiipan'",
+          "author": "Sannidhi Tirumalaachaaryai",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373027",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sannidhi Tirumalaachaaryai', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీవిష్ణుపురాణే సవ్యాఖ్యానే",
+          "title_en": "Shriivishhndupuraandan'",
+          "author": "Shriiveidavyaasamaharshhi",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372534",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary, author 'Shriiveidavyaasamaharshhi', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "దైవలీల చంపూకావ్యము",
+          "title_en": "Dhaiva Leela",
+          "author": "Siddhaiah Kavi",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372484",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional kavya (classical poem), author 'Siddhaiah Kavi', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శిశుపాలవధము",
+          "title_en": "Shishupalavadhamu",
+          "author": "Gopinadha Venkata Kavendrulu",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.386719",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Gopinadha Venkata Kavendrulu', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సత్రాజిత్తు నాటకము లేక సత్యభామ పరిణయము",
+          "title_en": "Shrii Paraan'baayainama",
+          "author": "Dhuul’ipaal’a Krxshhnd-akavivarucheitas",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.370910",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional play (nataka), author 'Dhuul’ipaal’a Krxshhnd-akavivarucheitas', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శిశుపాలవధ మహాకావ్యము (ఆంధ్రమాఘము)",
+          "title_en": "Sishupalavadha Mahakavyamu Andhramaghamu",
+          "author": "Gopinatha Venkatakavindra",
+          "year": 1887,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373303",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional kavya (classical poem), author 'Gopinatha Venkatakavindra', 1887. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరుకుఱున్దాణ్డకమ్ తిరునెడున్దాణ్డకమ్",
+          "title_en": "Tirukkurndandakam Tirunedundakam",
+          "author": "చిత్రకూటమ్ కన్దాడై తిరువేఙ్కటాచార్య(పరిశోధన)",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.392866",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'చిత్రకూటమ్ కన్దాడై తిరువేఙ్కటాచార్య(పరిశోధన)', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సౌందర్యలహరీ",
+          "title_en": "Saun'daryalaharii",
+          "author": "Mahishuuri Goopaalashaastri",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333430",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Mahishuuri Goopaalashaastri', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ప్రతాపరుద్రీయము",
+          "title_en": "Prataaparudriiyamu",
+          "author": "Tiruvein’kat’aachaaryulu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333297",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Tiruvein’kat’aachaaryulu', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "నాస్తికధ్వాంత భాస్కరము",
+          "title_en": "Naastikadhvaan'tabhaaskaramu",
+          "author": "Velugoot’i Sarvajnj-a Kumaareichein’dra Bhuupaala",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330385",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Velugoot’i Sarvajnj-a Kumaareichein’dra Bhuupaala', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శీమద్రామాయణము బాలకాండము",
+          "title_en": "Shiimadraamaayandamu Baalakaan'd'amu",
+          "author": "Chedalavaad’a Sun’dararaama Shaastrulu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373034",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chedalavaad’a Sun’dararaama Shaastrulu', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "Sri Halāsya Mahatmyamu",
+          "author": "Jagannādha Dāsu, Tirumalasetti",
+          "year": 1888,
+          "url": "https://archive.org/details/dli.ministry.30690",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Jagannādha Dāsu, Tirumalasetti', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "గద్యత్రయమ్",
+          "title_en": "Gadyatrayam",
+          "author": "Maad’abhuushhi Viiraraaghavaachaaryai",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372950",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Maad’abhuushhi Viiraraaghavaachaaryai', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆత్మవిలక్షణసారము",
+          "title_en": "10288 Aatmavilaqsandasaaramu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332770",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1888. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శంఖధర్మశాస్త్రము",
+          "title_en": "Shan'khadharmashaastramu",
+          "author": "Pal’le Chen’chala Raavu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372891",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional dharma-shastra (law/conduct treatise), author 'Pal’le Chen’chala Raavu', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ తత్వజ్ఞానోపేత శ్రీ భగవద్గుణ కీర్తనలు",
+          "title_en": "10729 Shrii Tatvajnjaanoopeita Shrii Bhagavadgunda Kiirtanalu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332378",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional song(s) (keertana), author 'Not Available', 1888. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీభాగవతసార ముక్తావళి",
+          "title_en": "Sri Bagavathasara Mukthavali",
+          "author": "Subramanyamu Reddy",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.329769",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Subramanyamu Reddy', 1888. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "అచలగ్రంధము",
+          "title_en": "10533 Achalagran'dhamu",
+          "year": 1888,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332561",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1888. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "గౌతమీ మహాత్మ్యము",
+          "title_en": "Gouthami Mahathmyamu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373076",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional mahatmyam (sacred-site/deity glorification text), author 'Not Available', 1889. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శీమద్రామాయణము సుందరకాండము",
+          "title_en": "Shiimadraamaayandamu Sun'darakaan'd'amu",
+          "author": "Chedalavaad’a Sun’dararaamashaastrulu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372943",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chedalavaad’a Sun’dararaamashaastrulu', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్ర శ్రీభాష్యము",
+          "title_en": "10796 Aadhrashriibhaashhyamu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332311",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1889. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "సర్వమత సారసంగ్రహము",
+          "title_en": "Sarvamata Saarasan'grahamu",
+          "author": "Velugoot’i Kumaara Yaachein’dra Bhuupaala",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330410",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Velugoot’i Kumaara Yaachein’dra Bhuupaala', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ గీతా భాష్యత్రయ సారము",
+          "title_en": "10037 Shrii Giitaa Bhaashhyatraya Saramu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333000",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1889. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "సామాన్య నిరుక్తి",
+          "title_en": "Saamaanya Nirukti",
+          "author": "Shrii Ven’kat’anarasin’haachaaryai",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373058",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shrii Ven’kat’anarasin’haachaaryai', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమద్రామాయణము-బాలకాండము",
+          "title_en": "Raamaayandamu Baalaa Kaan'd'amu",
+          "author": "Vaalmiiki Maharshi",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.487547",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vaalmiiki Maharshi', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "హిందూ మతమ్",
+          "title_en": "Hindu Matham",
+          "author": "M.buchaiah Pantulu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.388224",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'M.buchaiah Pantulu', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "విజయ విలాస నాటకము",
+          "title_en": "Vijaya Vilaasa Naat'akamu",
+          "author": "Chilakavalli Vein’kat’a Raamaachaaryulu",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372918",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional play (nataka), author 'Chilakavalli Vein’kat’a Raamaachaaryulu', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "యాజుష ప్రయోగచింతామణిర్నామ",
+          "title_en": "Yaajushha Prayoogachin'taamandirnaama",
+          "author": "Mulukut’la Raamalin’ga Shaastri",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372930",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Mulukut’la Raamalin’ga Shaastri', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "నిర్గుణవాద నిరాకరణము",
+          "title_en": "Sri Veluguti Navagna Kumaraya Chendra Bhupala",
+          "author": "Sundara Ramashastri",
+          "year": 1889,
+          "url": "https://archive.org/details/in.ernet.dli.2015.395883",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sundara Ramashastri', 1889. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ససూత్రైకాగ్నికాండమంత్ర భాష్యం",
+          "title_en": "Sasuutraikaagnikaan'd'aman'tra Bhaashhyan'",
+          "author": "Vaavil’la Raamasvaamishaastri",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373014",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional sutra text, author 'Vaavil’la Raamasvaamishaastri', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్ర శ్రీభాష్యము",
+          "title_en": "10226 Aan'dra Shrii Bhaashhyamu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332829",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ధాతు పాఠ:",
+          "title_en": "Dhatu Pataha",
+          "author": "Swami Dayananda Saraswathi",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.394373",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Swami Dayananda Saraswathi', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "కృష్ణయజుర్వేద తైత్తిరీయసంహితాయాం మంత్రభాగః",
+          "title_en": "Taittiriiyasan'hitaayaan'",
+          "author": "Lakqs-miinarasin’haa",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.491596",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Lakqs-miinarasin’haa', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీమద్రామాయణము-అరణ్యకాండము ప్రతిపదాంధ్రటీకాతాత్పర్యసహితము",
+          "title_en": "Raamaayandamu Araandya Kaan'd'amu",
+          "author": "Vaalmiiki Maharshi",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.498040",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Vaalmiiki Maharshi', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శీమద్రామాయణము అయోధ్యకాండము",
+          "title_en": "Shiimadraamaayandamu Ayoodhyakaan'd'amu",
+          "author": "Chedalavaad’a Sun’dararaama Shaastrulu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373025",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chedalavaad’a Sun’dararaama Shaastrulu', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వైశ్యధర్మప్రకాశిక",
+          "title_en": "Vaishya Dharma Prasikhaa",
+          "author": "A.lakshmi Narasimham",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.387518",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'A.lakshmi Narasimham', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "సందిగ్ధతత్వరాద్ధాంతము",
+          "title_en": "Sri Velugooti Sarvagnakumariyechebdra Boopala",
+          "author": "Sunsara Rama Sastry",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.395881",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Sunsara Rama Sastry', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ప్రాకృతశబ్ద ప్రదీపికా",
+          "title_en": "Praakrxtashabda Pradiipikaa",
+          "author": "Ven’kat’aachaarya",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372824",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Ven’kat’aachaarya', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "పక్షతాదీధితిః",
+          "title_en": "Pakshhataadiidhitin'",
+          "author": "Shriimatkrxshhnd-abhat’t’a",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372843",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriimatkrxshhnd-abhat’t’a', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్రశ్రీభాష్యము",
+          "title_en": "10994 Aan'dhrashriibhaashhyamu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332074",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "భగవద్విషయొనిషత్తులు",
+          "title_en": "10059 Bhagavadvishhayonishhattulu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332979",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ఆంధ్ర శ్రీభాష్యము",
+          "title_en": "10230 Aan'dra Shriibhaashhyamu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332825",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "చతుర్థశలక్షణీ",
+          "title_en": "Chaturthashalakshhandii",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372975",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ఈశ్వరసంహితా",
+          "title_en": "Iishvarasan'hitaa",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373028",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "తర్క సంగ్రహము",
+          "title_en": "10058 Tarka San'grahamu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332980",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ఆంధ్ర శ్రీభాష్యము",
+          "title_en": "10227 Aan'dhra Shriibhaashhyamu",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332828",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary (bhashyam), author 'Not Available', 1890. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "సంకల్ప ప్రశ్నలు",
+          "title_en": "San'kalpaprashnalu",
+          "author": "Gurumuurti ,kakaani",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.487546",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Gurumuurti ,kakaani', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "మార్కండేయవిలాసము",
+          "title_en": "Markandeya Vilaasamu",
+          "author": "V.papayya Shasthri",
+          "year": 1890,
+          "url": "https://archive.org/details/in.ernet.dli.2015.391944",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'V.papayya Shasthri', 1890. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీరంగనాయక్యష్టోత్తర శతనామ స్తోత్రము, నామములు",
+          "title_en": "10478 Shriiran'ganaayakyashht'aattara Shaataanamamu",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332618",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional hymn (stotram), author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "కవిరహస్యమ్",
+          "title_en": "10045 Kavirahasyam",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332994",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "భగవద్గీతాయోగశాస్త్రము",
+          "title_en": "Bhagavadgiitaayoogashaastramu",
+          "author": "Mannava Buchchayya Pan’tulu",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.330361",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Mannava Buchchayya Pan’tulu', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వధూవిజయము",
+          "title_en": "Vadu Vijayamau",
+          "author": "P.krishna Murthy Sastry",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.387508",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'P.krishna Murthy Sastry', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఉత్తరహరిశ్చంద్రోపాఖ్యానము",
+          "title_en": "Uttama Harichandro Pakyanamu",
+          "author": "Grandachintamani",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.392650",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Grandachintamani', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరుమాలై పద్యములు",
+          "title_en": "10432 Tirumaalai Padyamulu",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332663",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "శ్రీ రాజయోగసారము",
+          "title_en": "Shrii Raajayoogasaaramu",
+          "author": "Tarigon’d’a Ven’kamaan’ba",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333423",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Tarigon’d’a Ven’kamaan’ba', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "నవగ్రహ స్తోత్రం",
+          "title_en": "Navagrahastootramu",
+          "author": "Kotta Purushhoottamayya",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372863",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Kotta Purushhoottamayya', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఉత్తరహరిశ్చంద్రోపాఖ్యానము",
+          "title_en": "Uttama Harichandro Pakyanamu",
+          "author": "Grandachintamani",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.387493",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Grandachintamani', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆంధ్ర రఘువంశము మొదటి భాగము",
+          "title_en": "Andhra Raghuvamsamupart1",
+          "author": "V.v.deva Sastry",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.388376",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'V.v.deva Sastry', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "వధూవిజయము",
+          "title_en": "Vadu Vijayamau",
+          "author": "P.krishna Murthy Sastry",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.390821",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'P.krishna Murthy Sastry', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "పెద్దబాలశిక్ష",
+          "title_en": "Peddabaalashikshha",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372858",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "గురుధర్మ సారావళి",
+          "title_en": "Gurudharmasaaraaval'iyanu Advaita Kiirtanalu",
+          "author": "Chun’d’uuru Raaghavayya",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372880",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Chun’d’uuru Raaghavayya', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆహ్నికకాణ్డం",
+          "title_en": "Aahnikakaandd'an'",
+          "author": "Naaraayand-aarya",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372937",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Naaraayand-aarya', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "రసికజనమనోభిరామము",
+          "title_en": "Rasikajanamamobhiramamu",
+          "author": "Timmakavi",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.386499",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Timmakavi', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఆపస్తంబ ధర్మ సూత్రమ్(ఉజ్జ్వలాఖ్యానం)",
+          "title_en": "Aapastambadharmasuutra",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372836",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional sutra text, author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ద్వాత్రింశద్రహస్యంగల్, సంపుటం 1, సంచిక 2",
+          "title_en": "Dvaatrin'shadrahasyan'gal San'put'an' 1 San'chika 2",
+          "author": "Shriinivaasaachaarya",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372946",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriinivaasaachaarya', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "ఉపనిషత్సార గీతములు",
+          "title_en": "10031 Upanishhatsaara Giitamulu",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.333006",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional Upanishad text, author 'Not Available', 1891. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "ఆహ్నికకాణ్డః",
+          "title_en": "Aahnikakaandd'an'",
+          "author": "Dod’d’abeiri Naaraayand-a Shaastri",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372812",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Dod’d’abeiri Naaraayand-a Shaastri', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "తిరువాయ్ మొజిక్కు",
+          "title_en": "Tiruvaay Mojikku",
+          "author": "Shriinivaasaachaaryar",
+          "year": 1891,
+          "url": "https://archive.org/details/in.ernet.dli.2015.373003",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Author 'Shriinivaasaachaaryar', 1891. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        },
+        {
+          "title_te": "శ్రీ రుక్మిణీ కళ్యాణ సంకీర్తనలు",
+          "title_en": "10293 Shrii Rukmindii Kal'yaanda Charitra",
+          "year": 1892,
+          "url": "https://archive.org/details/in.ernet.dli.2015.332206",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional devotional song(s) (keertana), author 'Not Available', 1892. Anonymous/author not recorded in DLI metadata -- life-plus-60-years test cannot be applied without a named author."
+        },
+        {
+          "title_te": "సవ్యాఖ్యానే యాదవాభ్యుదయే",
+          "title_en": "Yaadavaabhyudayaakhya Kaavyaratne",
+          "author": "Veidaan’taachaarya",
+          "year": 1892,
+          "url": "https://archive.org/details/in.ernet.dli.2015.372779",
+          "bucket": [
+            "catalog",
+            "ai_permission_needed"
+          ],
+          "rights_status": "link-only-unknown",
+          "note": "Classical/devotional commentary, author 'Veidaan’taachaarya', 1892. Statistically very likely public domain by now (a named author publishing before 1900 would need to have lived past 95+ to still be in copyright under India's death-plus-60-years rule), but no specific death year independently confirmed here -- kept as link-only-unknown per this project's verification standard, not upgraded to confirmed-open."
+        }
+      ]
+    }
+  }
+}

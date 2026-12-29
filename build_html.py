@@ -33,7 +33,8 @@ def build_compact_payload(
 
     # Compact tuple per book:
     # [catalog_no, cat_idx, telugu_title, english_title, pages, size_mb, drive_id,
-    #  source_type, external_url, source_label, content_format, media_url, date_added]
+    #  source_type, external_url, source_label, content_format, media_url, date_added,
+    #  sources]
     # source_type defaults to "drive" (Google Drive-hosted PDF, the original model);
     # "external" means externalUrl is a direct link with no in-browser preview
     # (e.g. a Telugu Wikisource page) — see external_books.json.
@@ -46,6 +47,11 @@ def build_compact_payload(
     # itself was originally published. The former drives a "recently added" view; the
     # latter would drive "recently published," which for this catalog rarely applies
     # since almost everything here is a digitization of older public-domain work.
+    # sources: optional list of additional {url, label} read/view/listen links for the
+    # same underlying work hosted elsewhere (e.g. the same book scanned by DLI *and*
+    # mirrored on a foundation's own site). The primary source stays in external_url/
+    # source_label/driveId as before; this list is purely additive extras, compacted
+    # to [[url, label], ...] so entries without alternates cost nothing extra.
     rows = [
         [
             b["catalog_no"],
@@ -61,6 +67,7 @@ def build_compact_payload(
             b.get("content_format", ""),
             b.get("media_url", ""),
             b.get("date_added", ""),
+            [[s.get("url", ""), s.get("label", "")] for s in b.get("sources", [])],
         ]
         for b in books
     ]
@@ -1172,6 +1179,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .spotlight-header { margin-bottom: 0.75rem; }
     .spotlight-heading { font-size: 1.25rem; margin: 0 0 0.2rem; }
     .spotlight-sub { color: var(--text-muted); margin: 0; font-size: 0.92rem; }
+    .spotlight-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+    .spotlight-tab {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .spotlight-tab:hover { color: var(--text); border-color: var(--text-muted); }
+    .spotlight-tab.active { color: #fff; background: var(--accent); border-color: var(--accent); }
     .spotlight-grid { margin-bottom: 0; }
     .spotlight-empty { color: var(--text-muted); font-size: 0.92rem; padding: 1rem 0; }
 
@@ -1562,6 +1584,52 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--bg-subtle);
       border-color: var(--text-soft);
       color: var(--text);
+    }
+
+    .modal-alt-sources {
+      flex-basis: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-alt-sources-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-alt-source {
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-alt-source:hover {
+      background: var(--bg);
+      border-color: var(--text-soft);
+    }
+
+    .source-icon {
+      border-radius: 3px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .source-icon-fallback {
+      flex-shrink: 0;
     }
 
     /* Load more */
@@ -2019,6 +2087,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <h2 id="spotlightHeading" class="spotlight-heading">Spotlight</h2>
             <p id="spotlightSub" class="spotlight-sub"></p>
           </div>
+          <div id="spotlightTabs" class="spotlight-tabs" role="tablist" aria-label="Spotlight view"></div>
           <div id="spotlightGrid" class="books-grid spotlight-grid"></div>
         </div>
 
@@ -2088,6 +2157,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="modal-footer">
       <span id="modalHint">Reading inside your browser — no download needed.</span>
       <a id="modalFooterDriveLink" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <div id="modalAltSources" class="modal-alt-sources" hidden>
+        <span id="modalAltSourcesLabel" class="modal-alt-sources-label"></span>
+      </div>
     </div>
   </dialog>
 
@@ -2114,7 +2186,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const DATA = JSON.parse(document.getElementById('catalog-data').textContent);
       // Named "Spotlight" (not "Featured") to avoid colliding with the unrelated
       // pre-existing "Sort: Featured" default-ordering mode below.
-      const SPOTLIGHT_RAW = JSON.parse(document.getElementById('featured-data').textContent || '{"entries":[],"calendar_themes":[]}');
+      const SPOTLIGHT_RAW = JSON.parse(document.getElementById('featured-data').textContent || '{"entries":[],"calendar_themes":[],"editors_picks":[]}');
       const CATEGORIES = DATA.categories;
       const DESCRIPTIONS = DATA.descriptions || {};
       const REAL_COVERS = DATA.covers || {};
@@ -2139,7 +2211,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // Precompute normalized search strings for instant, forgiving Telugu + English matching
       const BOOKS = DATA.books.map((row) => {
-        const [no, catIdx, te, en, pages, sizeMb, driveId, sourceType, externalUrl, sourceLabel, contentFormatRaw, mediaUrl, dateAdded] = row;
+        const [no, catIdx, te, en, pages, sizeMb, driveId, sourceType, externalUrl, sourceLabel, contentFormatRaw, mediaUrl, dateAdded, altSourcesRaw] = row;
         const contentFormat = contentFormatRaw || 'book';
         const cat = CATEGORIES[catIdx];
         const meta = DESCRIPTIONS[String(no)] || null;
@@ -2170,6 +2242,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           contentFormat,
           mediaUrl: mediaUrl || '',
           dateAdded: dateAdded || '',
+          altSources: (altSourcesRaw || []).map(([url, label]) => ({ url, label })),
           authorEn,
           authorTe,
           year,
@@ -2185,14 +2258,59 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       // never removes or filters anything, it just flags specific existing
       // catalog_no entries for extra prominence (homepage spotlight + a filter chip).
       const SPOTLIGHT_BY_NO = new Map(SPOTLIGHT_RAW.entries.map((e) => [e.catalog_no, e]));
+      const EDITORS_PICKS_BY_NO = new Map((SPOTLIGHT_RAW.editors_picks || []).map((e) => [e.catalog_no, e]));
       BOOKS.forEach((b) => {
-        b.spotlighted = SPOTLIGHT_BY_NO.has(b.no);
+        b.spotlighted = SPOTLIGHT_BY_NO.has(b.no) || EDITORS_PICKS_BY_NO.has(b.no);
       });
 
-      function getSpotlightBlurb(book, lang) {
-        const se = SPOTLIGHT_BY_NO.get(book.no);
+      function getSpotlightBlurb(book, lang, map = SPOTLIGHT_BY_NO) {
+        const se = map.get(book.no);
         if (!se) return '';
         return lang === 'te' ? se.blurb_te : se.blurb_en;
+      }
+
+      // "What's New" — recency by original publication, not by date_added (that's a
+      // separate, already-existing "New Arrivals" fallback). Essays get true month
+      // precision from eemaata's own /issues/YYYYMM/ URL convention; books mostly only
+      // carry a bare year, so "a few months" degrades to "this calendar year" for them
+      // rather than claiming false precision.
+      const NOW = new Date();
+      const CUR_YM = NOW.getFullYear() * 12 + NOW.getMonth();
+      function issueYm(url) {
+        const m = /\/(\d{4})(\d{2})\//.exec(url || '');
+        if (!m) return null;
+        const y = Number(m[1]), mo = Number(m[2]);
+        if (y < 1990 || y > NOW.getFullYear() + 1 || mo < 1 || mo > 12) return null;
+        return y * 12 + (mo - 1);
+      }
+      function getWhatsNewPool() {
+        const essays = BOOKS.filter((b) => {
+          if (b.contentFormat !== 'essay') return false;
+          const ym = issueYm(b.externalUrl);
+          return ym != null && CUR_YM - ym <= 1 && CUR_YM - ym >= 0;
+        });
+        const booksRecent = BOOKS.filter((b) => {
+          if (b.contentFormat !== 'book') return false;
+          return b.yearNum && b.yearNum === NOW.getFullYear();
+        });
+        const combined = [...essays, ...booksRecent].sort((a, b) => {
+          const ka = issueYm(a.externalUrl) ?? (a.yearNum * 12);
+          const kb = issueYm(b.externalUrl) ?? (b.yearNum * 12);
+          return kb - ka;
+        });
+        return {
+          kind: 'whats_new',
+          entries: combined.slice(0, 24).map((b) => ({ catalog_no: b.no, blurb_en: '', blurb_te: '', date_trigger: null })),
+        };
+      }
+      function whatsNewReason(book, lang) {
+        const ym = issueYm(book.externalUrl);
+        const MONTHS_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        if (ym != null) {
+          const y = Math.floor(ym / 12), mo = ym % 12;
+          return lang === 'te' ? `${y}-${String(mo + 1).padStart(2, '0')} సంచిక` : `${MONTHS_EN[mo]} ${y} issue`;
+        }
+        return lang === 'te' ? `${book.year} ప్రచురణ` : `Published ${book.year}`;
       }
 
       // Resolve today's spotlight pool, highest priority first: (1) a calendar_theme
@@ -2243,15 +2361,73 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         photo: BOOKS.filter((b) => b.contentFormat === 'photo').length,
       };
 
-      // Spotlight section — a hand-picked overlay (today's date-triggered pick(s)
-      // if any, else the full curated pool, else a "New Arrivals" fallback), rendered
-      // with the same card component as the main grid. Called from renderBooks() on
-      // every state change (not just populateControls()) so the Format chips — the
-      // one real filter that still applies here — actually affect what's on screen.
+      // "Contemporary works" quick filter — a rolling window (not a fixed year)
+      // so the filter stays meaningful as the site ages between rebuilds.
+      const CONTEMPORARY_YEARS_WINDOW = 25;
+      const CONTEMPORARY_YEAR_THRESHOLD = new Date().getFullYear() - CONTEMPORARY_YEARS_WINDOW;
+      const CONTEMPORARY_COUNT = BOOKS.filter((b) => b.yearNum && b.yearNum >= CONTEMPORARY_YEAR_THRESHOLD).length;
+
+      // Spotlight section has several switchable lenses, not just one auto-picked
+      // pool: "Today" (an occasion/anniversary match for the visitor's local date,
+      // shown only when one actually exists), "Editor's Picks" (hand-picked, no
+      // claim of measured popularity — an "NYT Best Sellers" framing until the site
+      // has a real popularity signal), "Classics" (the original curated `entries`
+      // pool, recognized/canonical works), and "What's New" (computed, by original
+      // publication recency — NOT by date_added, which is the separate "New Arrivals"
+      // fallback below).
+      function getAutoTodayPool() {
+        return getTodaysSpotlightPool();
+      }
+      const SPOTLIGHT_TAB_DEFS = [
+        { id: 'editors_picks', en: "Editor's Picks", te: 'సంపాదక ఎంపికలు' },
+        { id: 'classics', en: 'Classics', te: 'క్లాసిక్స్' },
+        { id: 'whats_new', en: "What's New", te: 'కొత్తవి' },
+      ];
+      function hasTodayPick() {
+        const today = getAutoTodayPool();
+        return today.kind === 'calendar_theme' || today.kind === 'date';
+      }
+      // Default lens, resolved once on first render (not at top-level script scope —
+      // `state` isn't declared yet here): today's occasion if one genuinely matches,
+      // else Editor's Picks. A manual tab click always overrides this afterward.
+      let spotlightDefaultResolved = false;
+      function resolveSpotlightDefaultOnce() {
+        if (spotlightDefaultResolved) return;
+        spotlightDefaultResolved = true;
+        if (state.spotlightTab === 'auto' && !hasTodayPick()) {
+          state.spotlightTab = 'editors_picks';
+        }
+      }
+      function resolveSpotlightPool() {
+        if (state.spotlightTab === 'auto') return getAutoTodayPool();
+        if (state.spotlightTab === 'editors_picks') return { kind: 'editors_picks', entries: SPOTLIGHT_RAW.editors_picks || [] };
+        if (state.spotlightTab === 'classics') return { kind: 'curated', entries: SPOTLIGHT_RAW.entries };
+        if (state.spotlightTab === 'whats_new') return getWhatsNewPool();
+        return getAutoTodayPool();
+      }
+      function renderSpotlightTabs() {
+        el.spotlightTabs.innerHTML = '';
+        const tabs = [];
+        if (hasTodayPick()) tabs.push({ id: 'auto', en: 'Today', te: 'ఈ రోజు' });
+        tabs.push(...SPOTLIGHT_TAB_DEFS);
+        tabs.forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'spotlight-tab' + (state.spotlightTab === tab.id ? ' active' : '');
+          btn.textContent = state.lang === 'te' ? tab.te : tab.en;
+          btn.addEventListener('click', () => {
+            state.spotlightTab = tab.id;
+            renderSpotlightSection();
+          });
+          el.spotlightTabs.appendChild(btn);
+        });
+      }
       function renderSpotlightSection() {
+        resolveSpotlightDefaultOnce();
         const t = STRINGS[state.lang];
+        renderSpotlightTabs();
         el.spotlightGrid.innerHTML = '';
-        const spotlightPool = getTodaysSpotlightPool();
+        const spotlightPool = resolveSpotlightPool();
         const spotlightBooks = spotlightPool.entries
           .map((e) => BOOK_BY_NO.get(e.catalog_no))
           .filter(Boolean)
@@ -2262,9 +2438,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         } else if (spotlightPool.kind === 'new_arrivals') {
           el.spotlightHeading.textContent = t.spotlightHeading;
           el.spotlightSub.textContent = state.lang === 'te' ? 'ఇటీవల చేర్చిన అంశాలు' : 'Recently added to the collection';
+        } else if (spotlightPool.kind === 'editors_picks') {
+          el.spotlightHeading.textContent = state.lang === 'te' ? 'సంపాదక ఎంపికలు' : "Editor's Picks";
+          el.spotlightSub.textContent = state.lang === 'te'
+            ? 'మా సిబ్బంది ప్రస్తుతం ఇష్టపడే రచనలు — కొలిచిన జనాదరణ కాదు, సంపాదకుల ఎంపిక.'
+            : 'Staff favorites from the collection right now — an editorial pick, not a measured popularity ranking (yet).';
+        } else if (spotlightPool.kind === 'whats_new') {
+          el.spotlightHeading.textContent = state.lang === 'te' ? 'కొత్తవి' : "What's New";
+          el.spotlightSub.textContent = state.lang === 'te'
+            ? 'ఇటీవల ప్రచురించిన రచనలు — వ్యాసాలు గత నెల సంచిక నుండి, పుస్తకాలు ఈ సంవత్సరం ప్రచురితమైనవి.'
+            : 'Recently published, not just recently added — articles from the last month\u2019s issue, books published this year.';
         } else {
-          el.spotlightHeading.textContent = t.spotlightHeading;
-          el.spotlightSub.textContent = t.spotlightSub;
+          el.spotlightHeading.textContent = state.spotlightTab === 'classics' ? (state.lang === 'te' ? 'క్లాసిక్స్' : 'Classics') : t.spotlightHeading;
+          el.spotlightSub.textContent = state.spotlightTab === 'classics'
+            ? (state.lang === 'te' ? 'ఈ సేకరణలోని గుర్తింపు పొందిన, శాశ్వత రచనలు.' : 'Enduring, widely recognized works in the collection.')
+            : t.spotlightSub;
         }
         if (spotlightBooks.length === 0) {
           const empty = document.createElement('p');
@@ -2274,10 +2462,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           return;
         }
         spotlightBooks.forEach((b, i) => {
-          // Every card in this section should visibly say why it's here today —
+          // Every card in this section should visibly say why it's here —
           // a calendar_theme has no per-book blurb of its own, so fall back to the
-          // theme's own title+blurb as the badge tooltip; individual curated/date
-          // entries already carry their own per-book blurb via getSpotlightBlurb.
+          // theme's own title+blurb as the badge tooltip; curated/date/editors_picks
+          // entries carry their own per-book blurb; what's-new is computed.
           let reason = '';
           if (spotlightPool.kind === 'calendar_theme') {
             const theme = spotlightPool.theme;
@@ -2286,6 +2474,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             reason = `${title} — ${blurb}`;
           } else if (spotlightPool.kind === 'date' || spotlightPool.kind === 'curated') {
             reason = getSpotlightBlurb(b, state.lang);
+          } else if (spotlightPool.kind === 'editors_picks') {
+            reason = getSpotlightBlurb(b, state.lang, EDITORS_PICKS_BY_NO);
+          } else if (spotlightPool.kind === 'whats_new') {
+            reason = whatsNewReason(b, state.lang);
           }
           el.spotlightGrid.appendChild(createBookCard(b, i, { spotlightReason: reason }));
         });
@@ -2302,13 +2494,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const PHOTO_ACTION_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
       const ACTION_ICONS = { book: BOOK_ACTION_ICON, essay: BOOK_ACTION_ICON, audio: AUDIO_ACTION_ICON, photo: PHOTO_ACTION_ICON };
       const SOURCE_INFO = {
-        'Free Gurukul': { en: 'Free Gurukul Education Foundation', te: 'ఉచిత గురుకుల విద్యా ఫౌండేషన్', url: 'https://www.freegurukul.org' },
-        'Telugu Wikisource': { en: 'Telugu Wikisource', te: 'తెలుగు వికీసోర్స్', url: 'https://te.wikisource.org' },
-        'Project Gutenberg': { en: 'Project Gutenberg', te: 'ప్రాజెక్ట్ గుటెన్‌బర్గ్', url: 'https://www.gutenberg.org' },
-        'maganti.org': { en: 'maganti.org', te: 'మాగంటి.ఆర్గ్', url: 'http://www.maganti.org' },
-        'Internet Archive (DLI)': { en: 'Internet Archive (Digital Library of India)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (డిజిటల్ లైబ్రరీ ఆఫ్ ఇండియా)', url: 'https://archive.org/details/digitallibraryindia' },
-        'eemaata': { en: 'eemaata (ఈమాట)', te: 'ఈమాట', url: 'https://eemaata.com' },
+        'Free Gurukul': { en: 'Free Gurukul Education Foundation', te: 'ఉచిత గురుకుల విద్యా ఫౌండేషన్', url: 'https://www.freegurukul.org', icon: 'data:image/png;base64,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' },
+        'Telugu Wikisource': { en: 'Telugu Wikisource', te: 'తెలుగు వికీసోర్స్', url: 'https://te.wikisource.org', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAJ7ElEQVR42pWXe5Ac1XXGf+fc7p6Zfa9WWkmrJ5KwEAhiymXJz0C5UDkYYhUmK4KdRzkJlZddDo5FiFMwbFyu2LFTKjkux3Ylf2DjkNJiEluQKFESLGRiQAqRhCSEkazXrqSV9jm7szPT3fee/DGLIDyd+193V91z+jvf+c53hLc4/Tt2uMEtWzzAx//ise5I7YPq9Ea8bVC11cHoNgNgUpDjGrlnI9Enhi+O/vjxL31iAqC/f4cbHGze8UZH3uxD2UwHRMInyts7ktZ3/B7KnYi8M4piQp7RyHISJxiACKqKx5E2GpQK0YG29pZHzh1/4euDX/7dqVf/yNsmYGYiAiD2G1/64c0uir8cxYVrzTwhT0MIZiEEXTSvjaHRaXGqCJgPgb6e9rDxqsVyzZqluvPELMcOHjmaTU9t/e7nb/tnMDEDEbGfC4Hf/Mud97koeUBE1GepN4NamjmA/hvWcdP1K3j6hXP84Kmf0tFW4M4br2b5wk7mtRcZnWn47c+Ok1Zrbuyl4z73WfnBe2794tsgYLLDBrWffvvtv3rsq3Gh9e6sXjMw82aaRI5Vi7u57ooFfGTjagBeGEv56dkxNixrY3FPOwA+GMfOTfHwsSqGhYtHjohqLL5R2/63n7vls4MMyhbpD9BEQl+pObJFtvjN93//8znFu6cq02G2kUstCzrb8Nz2/rXc+6vvuRwcoJ55nhkX6q6EzQV3KjS8YQbBRGt1L1OVmZBJ4TMfvf+Re7fIFl+2V348mqu7ikj43r/t//DpS7UBkLpZUV6uW+SUjWsXSprlzszm6mgsKIrcdmUrvSXD5zkGOI2InEpqKl1J8OuXd3kfvKk6Y3HxC3fuPvDcx0V2vRxTyuWyAtz9wN1dIyend7e2FK+p1Rs5Iu5ycYB66jXWOcYZZhiRikQq5AHzIYiIEKlK3RsnJzPtKUq+sC3yBlgwXywkyWy98fyiK9o3bXtg2+RlBAYGBsJzI8vvaG9tWTavq3B+pq1z4WSKFp2avao9ApY3idPsE7NguJjZCyNh7MQZRQQzQwUKTvAItTQXEJxK0tXZNr6od96y8YnpO3Z+e+BvyuWyCsCmX/tK61StcLieycqlC0ps/OBVPDWc0sgDKs1whdjh9BXOWjMDNHJUz48y9NzzIILMfTOD3AeWL+kizwPD5ydpbW2h1NoOlp3snk6v3b17azUCmKomN2scr2xz3s6cn+LXewvynl/oY8/hi0QqRGI8P1xlxisioCI4wAQkBErdrSTFhJBlTXxUSNOctat72Vb+KI00Z+sXfsjwyAyxBjOJr6h0hA8DjyqAqt6iLjZv+GIhkh2PH+Wlo0N86ubVbL19HX96x3o+trEPDYG+FqXVGd6aVLYQiApF2hf1kmc5qIBAmnnedd1SOtuLLO7t4Mb3X0m9noGIV03McLcCuHfd+q0WifN7VN2S4DNzTnV8ssbTB4Z45sAQY5U6F8ZqFCXwy+/u42PvW8pYpc7hoSqlYoQFAxEKHa00pmZoTM+iIoRgtLYkfGDDKlpKMWeHJ3jymZN0tJcMUQ3BZ8vW3/S9KIryFWYsCSFHEDGDJHYUEseZ4Sn+7uH9uEjxeeCLWzexamknm9+9mOnZnL3HK7S2xE0UikX6rr+GiVNDzI5OkLuM2dSozjbo6W7Bqc7pnkgIOYgtFR+viCTx8yzIPLMAYgJNJptBHCuFpICqMFGp00g9PhgG/M6mlYicZu+JCsUkwnzAFQvMX7caywNpvcFdH1lNT2eJ3AcQkCZJxSwAzEsjetQyaRGRwhyWrxlMTXULBhaMRpajwImzk5w4P81dm65gXW9CZJ6CGsEHxBszMxPc9aElXLeik8w3ueLzQBRFcxcHU5GC5JQi0yBK1JS2tzneB3JvLOwssXP/GaZnU+69fR1pFjh2doptu84QfJ16bZJ3rpmPSPPSEIzMhDiJsMthRFSCKkjNvE8RlTfPoQlOCEYwo60Uc/2qHnbsOc6+YyO0FCOuXt7Bb93Qx/TMBKVigiAEM1SEPA9cvFQlUjcHtErwIRV1syrejZoyJqJgYm/lW5wqKkI9zVm7pIt39HXx8BMv8V+Hz1MoxHzg6vks7E6IoznRajYIWZ4zdH4KFymGmIiCMqo+jOp0fPGswLBqRJN6bw6Cc4KqkBRjnArvXddLKYn5x6d+xk+OnKeYxFy5uJvRSq0p1nPEswAXR6uoCoaZaoQgw9WWxlk9OjgwY+gRRA0Re4v4TQRUiJyS+sCSea30zWvB+8D3nzzBsdNj/Mr71lBKIkYmazhtKufkTIPZNEMQMAxRM+zooYe2Vpt+QPxjwWcihnuz8CKCRk2VazSa3XD8QoXxap1SIaIYR9Qyz3Ureli/oofxmToqzWRfPDVOiKKmSAou+FQkyM7LhqReSP8lhOy0OHd5zryOg3MzoPloJJHj1GiFg0OXuFCt0tGesKK3nZGpGuPTdRZ0lMi8x6lQqWcvsz8gEcHnp2ot9V0AWi6X9dBDW6sCf60uEQP/eqMKsVOefPoU9XpOsZSQ5oFDp0c5M1Zh34kRTo9PEWlzGjYyz6mLU7QUYrLcc260im+6AnMuFkS2H3poa7VcLqsOAOVyWfN6+qDPakecSyIz+z9JBDOKxYi9+07zHz/5GfM7Suw7McKug6dpK8bETqnnzUFUqWVcnKzxnSeOkeae/9x/lmNnJ3EWvLqCy7PaYcv5brlc1gFAGRgIAwPw3499bjQE/tiCD9LUBHttK6rCjp2HGR2vMjZTZ3KmgYhQzzzVek4piTl7qcK5yRn+5+Ql/uibe9hz6DxYsHo1F8ObSNi6758+PTYwAAwMhDlTOhDK5bLue/TT/+p9XnZRQU0kYIRXGSIKScSpoQke3XWUlX2drFjUiQRjzYIO7rzxKpJIeXF4gjQLFJ1SmU5BsUIxptjaonmW3vf04Gd2NW3gQABeYf2ePXvo79/hdq//5N5FF37cFcel91rIMcPmjE6TC5HjxZOj9LSXKGTG2OkpelCuXdZD3JbwtccPMlapsaq7k5W9XQSw+qz3YxdGtz/7yPj9/f1/qN/4xqfsbReTjbd//T6JtCyo83nqm+rdNKpmhvdGpM2VrDLbYMWSLv78sx/iwMlRvvOjY35ZVwdJ4kxwUdpIZ3NY9Q9/tnkEM3m13rxBAjb3TmxD/9duAf1K5ArrzAIhT4NhJk2SNLtTwHuzzvYCC3pawmw1l45FPVrsacfMY7knD9nfF3zhD771JzdVfu7VjP4djsEtfsMvlTukdf7vo3qHiFyvGhNCNufNw8tzjWDgg4J5VMJzy9f27m/vbps2/L8/eM/mXf/v7fi1q/UNm7d11ZPoFzG90SxsAFsjSPccauOInIjUPYPTH83MFvYe/MEnJ98g1utE7n8Be3MUtdMyj0YAAAAASUVORK5CYII=' },
+        'Project Gutenberg': { en: 'Project Gutenberg', te: 'ప్రాజెక్ట్ గుటెన్‌బర్గ్', url: 'https://www.gutenberg.org', icon: 'data:image/png;base64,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' },
+        'maganti.org': { en: 'maganti.org', te: 'మాగంటి.ఆర్గ్', url: 'http://www.maganti.org', icon: 'data:image/png;base64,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' },
+        'Internet Archive (DLI)': { en: 'Internet Archive (Digital Library of India)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (డిజిటల్ లైబ్రరీ ఆఫ్ ఇండియా)', url: 'https://archive.org/details/digitallibraryindia', icon: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEsklEQVR42sWXu24USxCGv77szOzsGrMhNwmQLQTCAQROEK9ATgbBEiBEBPl5AoR4BRJICYgIsYSEkG1ZaA2JRWBkJIy1MOzcu09w1K0dewwGfM4pybJ2prr7r7+q/6oRZ8+etfymCSEAsPa3t0D/irOUEikl1lqMMRRFAUAQBP5dXdcYYw4HgJQSpRTGGOq6Jk1TkiRBKYXWmpMnTwKwublJWZZUVUUcx3S7XZRSKKWw1lLX9b4s7QvAWsu3b99I0xStNUEQMDc3x8LCApcuXWJxcZG5uTkANjY2WFlZ4c2bN7x//57RaMR4PCbLMrTW9Pt9Op1Oexp314AQgrIs6XQ6XLhwgYWFBRYXF7l8+TKnTp06EK3b29uMRiNev37N27dvWV1d5dOnTwRBsIeJBgAhBEVRcPfuXa5evcrx48cZDAYA5HlOWZaUZYm1Fillowhd3rXWdDodwjAkCAKSJOHLly8sLy9z//79PUzo3dEbY3j+/DkAaZpS17V/5/5+ZC5CY4wHGkURL1688L+ni3QPgKqqOHr0KPfu3eMw7dWrV5RlSbfb3Z8BhzDPc9bW1qiqil6vh1IKgKqqmEwmKKXo9/uNfCZJgjGm4V/XNd+/f0drTVmW/grvC8AYQxzHrKys8OTJE06fPs2DBw/Y2dnBGMOJEye4ffs2o9GIx48fE4Yh1lqKouDmzZvMz8/z8OFDPn/+jLWWY8eOcefOHdbX11leXqbX6+3RCNlGV1VV3Lp1i+FwyPz8PFprhBBcvHiR4XDIjRs3kFLS7XbpdrtIKRkOhwyHQ86dO+c14Pz58/65K96f6oC1FqUURVFQ1zVRFGGMwRjjlS7P88ZmUkrKsqSu60aUWmvvv1/x6v0U0KlZEAS+osMwRCnFzMyMVzlXN9Pq5/y11iil/LvWs9oYEEKgtfZRuIiCIGhov2NBKYWU/2zl6sJaSxzHrf4/BRCGoReMOI690ERR1OgRrnCjKGqAcwe5Z1EUHQyAEAJrrUfsDpuO1P2fptR1wukWvTul+9WA/JGa/Rcm+Z9NthVgnue+B5Rl6XuAG0DquqYsS79uegipqsrvtbsvHIgB144dAHeH3XN3iDvQSbcDNw04z3MAsiyjruv2+mgDYK1tHOYKbJoBx9ZuBhxwKSVZlnlQB2bA0Td9mAPgQKVp2tB0a62nvqoqz4ADU1VVA/APldAtTNPU59EJk8ulO1wI4ft7kiTe1wlTURTe/5dmQjfxusJL0xQpJdvb2x5MlmWEYehznKYpQggmkwlpmtLpdBiPxw2QbaYGg8Ffu+mPoogkSVhdXeXdu3eEYchgMEAIwcePH3n58iVfv35ldnaWmZkZjhw5ws7ODmtra6yvrzf8Nzc3WVpa4sOHD60sNGZCpRTj8ZgrV67w9OlTiqKg1+s1FrgBw0XvrCxL8jyn3++3+l+/fp2lpSVmZ2d9bbQOJGEYsrW1xaNHjxrF5Rdo7Wf9to+W3d8AbpbY2toiDMM9qfAMuHkwjmOePXvWGEb/xKb7yLVr15hMJj6IPSlwvf3MmTOtM/yffEMWRcHGxgbGmEZQou3jNMuyQ29IQgjfzn96Dd0gcdjWdhX1QR3/LfsbY/f3gPz4ufsAAAAASUVORK5CYII=' },
+        'eemaata': { en: 'eemaata (ఈమాట)', te: 'ఈమాట', url: 'https://eemaata.com', icon: 'data:image/png;base64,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' },
       };
+
+      function sourceIconHtml(label) {
+        const info = SOURCE_INFO[label];
+        if (info && info.icon) {
+          return `<img src="${info.icon}" alt="" width="14" height="14" class="source-icon">`;
+        }
+        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="source-icon-fallback"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
+      }
       const EXTERNAL_SOURCE_LABELS = Array.from(
         new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
       );
@@ -2368,6 +2568,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatPhoto: 'Photo',
           quickAll: 'All Items',
           savedChip: (n) => `Saved (${n})`,
+          contemporaryChip: (n) => `Contemporary (${n})`,
+          contemporaryChipTitle: (y) => `Works published in ${y} or later`,
           spotlightHeading: 'Spotlight',
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
@@ -2393,6 +2595,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           toastSaved: (title) => `Saved "${title}"`,
           toastRemoved: (title) => `Removed "${title}" from your saved items`,
           toastAuthorFilter: (a) => `Showing results matching "${a}"`,
+          toastOpeningExternal: (label) => `Opening on ${label}…`,
           emptySavedTitle: 'Nothing saved yet',
           emptySavedHint: 'Click the bookmark icon on any item to save it here for later.',
           backToTop: 'Back to top',
@@ -2420,6 +2623,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           loadingPreview: 'Loading preview from Google Drive...',
           noPreviewAvailable: (label) => `No in-browser preview for this one — it's hosted on ${label}.`,
           slowPreviewHint: (mb) => `This is a large file (${mb} MB) — it may take a little longer to load.`,
+          iosPreviewHint: "iPhone/iPad Safari can sometimes show this preview blank — if nothing appears above, use the link below.",
           modalHint: 'Reading inside your browser — no download required.',
           modalHintExternal: 'Hosted on another site — opens in a new tab.',
           modalHintAudio: (label) => `Listening inline — the original is hosted on ${label}.`,
@@ -2427,6 +2631,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `Listen on ${label} ↗` : fmt === 'photo' ? `View on ${label} ↗` : `Read the full text on ${label} ↗`,
+          altSourcesLabel: 'Also available on:',
           closeLabel: 'Close preview',
           footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Dr. Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
           footerSources: (labels) => {
@@ -2438,9 +2643,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 : l;
               return `${name} (${(SOURCE_COUNTS.get(l) || 0).toLocaleString()})`;
             });
-            return `<strong>Sources:</strong> This catalog is an independent searchable web index linking out to books from ${parts.join(', ')}.`;
+            return `<strong>Sources:</strong> This catalog is an independent searchable web index linking out to content — books, essays, audio, and photos — from ${parts.join(', ')}.`;
           },
-          footerDisclaimer: 'No files are hosted on this site. Books link out directly to their original source; copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
+          footerDisclaimer: 'No files are hosted on this site. Everything links out directly to its original source; copyrights to the underlying works and cover artwork remain strictly with their respective authors, translators, publishers, performers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
         },
         te: {
           pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
@@ -2476,6 +2681,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatPhoto: 'ఫోటో',
           quickAll: 'అన్నీ',
           savedChip: (n) => `సేవ్ చేసినవి (${n})`,
+          contemporaryChip: (n) => `సమకాలీనం (${n})`,
+          contemporaryChipTitle: (y) => `${y} లేదా ఆ తర్వాత ప్రచురించిన రచనలు`,
           spotlightHeading: 'ప్రత్యేక వీక్షణం',
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
@@ -2501,6 +2708,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           toastSaved: (title) => `"${title}" సేవ్ చేయబడింది`,
           toastRemoved: (title) => `"${title}" సేవ్ చేసినవాటి నుండి తొలగించబడింది`,
           toastAuthorFilter: (a) => `"${a}" కి సరిపోలిన ఫలితాలు చూపబడుతున్నాయి`,
+          toastOpeningExternal: (label) => `${label}లో తెరుచుకుంటోంది…`,
           emptySavedTitle: 'ఇంకా ఏమీ సేవ్ చేయలేదు',
           emptySavedHint: 'తర్వాత కోసం సేవ్ చేయడానికి ఏదైనా అంశం పై ఉన్న బుక్‌మార్క్ గుర్తును క్లిక్ చేయండి.',
           backToTop: 'పైకి వెళ్ళు',
@@ -2528,6 +2736,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           loadingPreview: 'Google Drive నుండి లోడ్ అవుతోంది...',
           noPreviewAvailable: (label) => `దీనికి బ్రౌజర్‌లో ప్రివ్యూ లేదు — ఇది ${label}లో లభ్యం.`,
           slowPreviewHint: (mb) => `ఇది పెద్ద ఫైల్ (${mb} MB) — లోడ్ కావడానికి కొంచెం ఎక్కువ సమయం పట్టవచ్చు.`,
+          iosPreviewHint: 'iPhone/iPad Safariలో ఈ ప్రివ్యూ ఖాళీగా కనిపించవచ్చు — పైన ఏమీ కనిపించకపోతే, కింద ఉన్న లింక్ వాడండి.',
           modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
           modalHintExternal: 'ఇది వేరొక సైట్‌లో లభ్యం — కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.',
           modalHintAudio: (label) => `ఇక్కడే వినవచ్చు — అసలు మూలం ${label}లో ఉంది.`,
@@ -2535,6 +2744,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `${label}లో వినండి ↗` : fmt === 'photo' ? `${label}లో చూడండి ↗` : `పూర్తి పాఠ్యం ${label}లో చదవండి ↗`,
+          altSourcesLabel: 'ఇక్కడ కూడా లభ్యం:',
           closeLabel: 'మూసివేయి',
           footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>డా. సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
           footerSources: (labels) => {
@@ -2546,9 +2756,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 : l;
               return `${name} (${(SOURCE_COUNTS.get(l) || 0).toLocaleString()})`;
             });
-            return `<strong>మూలాలు:</strong> ఈ జాబితా ${parts.join(', ')} నుండి పుస్తకాలను లింక్ చేసే ఒక స్వతంత్ర వెబ్ సూచిక.`;
+            return `<strong>మూలాలు:</strong> ఈ జాబితా ${parts.join(', ')} నుండి పుస్తకాలు, వ్యాసాలు, ఆడియో, ఫోటోలు వంటి కంటెంట్‌ను లింక్ చేసే ఒక స్వతంత్ర వెబ్ సూచిక.`;
           },
-          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు. పుస్తకాలు వాటి మూల వెబ్‌సైట్‌కు నేరుగా లింక్ చేయబడతాయి; పుస్తకాలు మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
+          footerDisclaimer: 'ఈ వెబ్‌సైట్‌లో ఎలాంటి ఫైళ్లు హోస్ట్ చేయబడలేదు. ప్రతి అంశం దాని మూల వెబ్‌సైట్‌కు నేరుగా లింక్ చేయబడుతుంది; కంటెంట్ మరియు ముఖచిత్రాల కాపీరైట్ హక్కులు సంబంధిత రచయితలు, అనువాదకులు, ప్రచురణకర్తలు, కళాకారులు లేదా పబ్లిక్ డొమైన్‌కు చెందుతాయి. సవరణలు లేదా తొలగింపు అభ్యర్థనల కోసం <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> లో తెలియజేయండి.',
         },
       };
 
@@ -2810,7 +3020,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         query: '',
         category: 'all',
         format: 'all',
+        spotlightTab: 'auto',
         savedOnly: false,
+        contemporaryOnly: false,
         homeTab: 'spotlight',
         sort: 'featured',
         visibleCount: PAGE_SIZE,
@@ -2831,6 +3043,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         spotlightSection: document.getElementById('spotlightSection'),
         spotlightHeading: document.getElementById('spotlightHeading'),
         spotlightSub: document.getElementById('spotlightSub'),
+        spotlightTabs: document.getElementById('spotlightTabs'),
         spotlightGrid: document.getElementById('spotlightGrid'),
         collectionsSection: document.getElementById('collectionsSection'),
         collectionsHeading: document.getElementById('collectionsHeading'),
@@ -2872,6 +3085,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         modalShareBtn: document.getElementById('modalShareBtn'),
         modalDriveLink: document.getElementById('modalDriveLink'),
         modalFooterDriveLink: document.getElementById('modalFooterDriveLink'),
+        modalAltSources: document.getElementById('modalAltSources'),
+        modalAltSourcesLabel: document.getElementById('modalAltSourcesLabel'),
         modalCloseBtn: document.getElementById('modalCloseBtn'),
         previewLoading: document.getElementById('previewLoading'),
         previewLoadingText: document.getElementById('previewLoadingText'),
@@ -3124,6 +3339,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           u.search = '';
           if (state.lang === 'te') u.searchParams.set('lang', 'te');
           if (state.savedOnly) u.searchParams.set('saved', '1');
+          if (state.contemporaryOnly) u.searchParams.set('contemporary', '1');
           if (state.category !== 'all') {
             if (state.category.startsWith('group:')) {
               u.searchParams.set('cat', state.category.slice(6));
@@ -3306,6 +3522,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         el.quickChips.appendChild(savedChip);
 
+        const contemporaryChip = document.createElement('button');
+        contemporaryChip.type = 'button';
+        contemporaryChip.id = 'contemporaryChip';
+        contemporaryChip.className = 'chip';
+        contemporaryChip.dataset.contemporaryToggle = '1';
+        contemporaryChip.innerHTML = `<span aria-hidden="true">🕊 </span><span>${t.contemporaryChip(CONTEMPORARY_COUNT)}</span>`;
+        contemporaryChip.setAttribute('aria-pressed', String(state.contemporaryOnly));
+        contemporaryChip.title = t.contemporaryChipTitle(CONTEMPORARY_YEAR_THRESHOLD);
+        el.quickChips.appendChild(contemporaryChip);
+
         // Format chips (Books & Essays / Music & Audio / Photo Gallery) — a format
         // facet independent of subject category, per library-style classification
         el.formatChips.innerHTML = '';
@@ -3397,6 +3623,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
+          if (state.contemporaryOnly && !(b.yearNum && b.yearNum >= CONTEMPORARY_YEAR_THRESHOLD)) return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
           if (groupNoSet !== null && !groupNoSet.has(b.no)) return false;
@@ -3639,7 +3866,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const stats = document.createElement('div');
         stats.className = 'book-stats';
         stats.innerHTML = book.sourceType === 'external'
-          ? `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>${book.sourceLabel}</span>`
+          ? `<span class="stat-item">${sourceIconHtml(book.sourceLabel)}${book.sourceLabel}</span>`
           : `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
             `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
 
@@ -3707,6 +3934,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (savedChip) {
           savedChip.innerHTML = `<span aria-hidden="true">★ </span><span>${t.savedChip(state.bookmarks.size)}</span>`;
           savedChip.setAttribute('aria-pressed', String(state.savedOnly));
+        }
+        const contemporaryChip = document.getElementById('contemporaryChip');
+        if (contemporaryChip) {
+          contemporaryChip.setAttribute('aria-pressed', String(state.contemporaryOnly));
         }
         const activeChildGroupId =
           !state.savedOnly && state.category !== 'all' && !state.category.startsWith('group:')
@@ -3914,8 +4145,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         el.modalDriveLink.href = driveViewUrl;
         el.modalFooterDriveLink.href = driveViewUrl;
-        el.modalDriveLink.textContent = isExternal ? t.openExternal(book.sourceLabel) : t.openInDrive;
-        el.modalFooterDriveLink.textContent = isExternal ? t.modalFallbackExternal(book.sourceLabel, book.contentFormat) : t.modalFallback;
+        if (isExternal) {
+          el.modalDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.openExternal(book.sourceLabel)}`;
+          el.modalFooterDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.modalFallbackExternal(book.sourceLabel, book.contentFormat)}`;
+        } else {
+          el.modalDriveLink.textContent = t.openInDrive;
+          el.modalFooterDriveLink.textContent = t.modalFallback;
+        }
+
+        el.modalAltSources.querySelectorAll('a').forEach((a) => a.remove());
+        if (book.altSources && book.altSources.length) {
+          el.modalAltSourcesLabel.textContent = t.altSourcesLabel;
+          book.altSources.forEach((src) => {
+            const a = document.createElement('a');
+            a.className = 'btn-alt-source';
+            a.href = src.url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            a.innerHTML = `${sourceIconHtml(src.label)}${src.label} ↗`;
+            el.modalAltSources.appendChild(a);
+          });
+          el.modalAltSources.hidden = false;
+        } else {
+          el.modalAltSources.hidden = true;
+        }
 
         // Format-aware inline viewer: a real <audio>/<img> preview for audio/photo
         // items whose source page has no modern player of its own, instead of the
@@ -4008,6 +4261,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       }
 
+      // iOS Safari's cross-site-tracking protections can make the Google Drive
+      // preview iframe load "successfully" (so it fires its own load event and
+      // the spinner clears) while rendering nothing usable inside. We can't see
+      // into the cross-origin iframe to detect that directly, so instead we
+      // surface the "open directly in Drive" fallback much sooner on iOS Safari,
+      // rather than waiting for a failure signal that may never come.
+      function isIOSSafari() {
+        const ua = navigator.userAgent || '';
+        const isIOSDevice =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isWebKit = /WebKit/.test(ua);
+        const isOtherIOSBrowser = /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+        return isIOSDevice && isWebKit && !isOtherIOSBrowser;
+      }
+
       let previewSlowTimer = null;
 
       function clearSlowPreviewHint() {
@@ -4035,7 +4304,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         iframe.referrerPolicy = 'no-referrer';
         iframe.addEventListener('load', () => {
           el.previewLoading.classList.add('hidden');
-          clearSlowPreviewHint();
+          // On iOS Safari, don't cancel the pending hint on load — Drive's
+          // embed can fire load there while still rendering blank, so the
+          // hint needs to survive a "successful" load to actually show up.
+          if (!isIOSSafari()) clearSlowPreviewHint();
         });
         iframe.src = src;
         el.previewLoading.parentNode.appendChild(iframe);
@@ -4046,11 +4318,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       // the user toward "Open in Drive" instead of leaving a bare spinner.
       function scheduleSlowPreviewHint(book) {
         const sizeMb = book.sizeMb;
-        const delay = sizeMb && sizeMb > 50 ? 1500 : 6000;
+        const onIOSSafari = isIOSSafari();
+        const delay = onIOSSafari ? 2500 : (sizeMb && sizeMb > 50 ? 1500 : 6000);
         previewSlowTimer = setTimeout(() => {
-          if (el.previewLoading.classList.contains('hidden')) return;
+          // Normally, once the iframe's own load event clears the spinner we
+          // assume the preview worked and skip the hint. On iOS Safari we show
+          // it regardless — a "successful" load there can still render blank
+          // (cross-site cookie restrictions), a failure this page can't detect
+          // from the parent frame, so the fallback needs to appear proactively.
+          if (!onIOSSafari && el.previewLoading.classList.contains('hidden')) return;
           const t = STRINGS[state.lang];
-          el.previewSlowHint.textContent = `${t.slowPreviewHint(sizeMb)} `;
+          el.previewSlowHint.textContent = `${onIOSSafari ? t.iosPreviewHint : t.slowPreviewHint(sizeMb)} `;
           const link = document.createElement('a');
           link.href = `https://drive.google.com/file/d/${book.driveId}/view`;
           link.target = '_blank';
@@ -4177,7 +4455,17 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const readBtn = e.target.closest('[data-preview-no]');
         if (readBtn) {
           const book = BOOK_BY_NO.get(Number(readBtn.dataset.previewNo));
-          if (book) openPreview(book, true);
+          if (book) {
+            const hasInlineMedia = (book.contentFormat === 'audio' || book.contentFormat === 'photo') && book.mediaUrl;
+            const isSingleExternalSource =
+              book.sourceType === 'external' && !hasInlineMedia && (!book.altSources || book.altSources.length === 0);
+            if (isSingleExternalSource) {
+              showToast(STRINGS[state.lang].toastOpeningExternal(book.sourceLabel));
+              window.open(book.externalUrl, '_blank', 'noopener,noreferrer');
+            } else {
+              openPreview(book, true);
+            }
+          }
           return;
         }
         const catBtn = e.target.closest('[data-cat-filter]');
@@ -4350,7 +4638,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           applyFilterAndSort(true, 'push');
           return;
         }
+        if (chip.dataset.contemporaryToggle) {
+          state.contemporaryOnly = !state.contemporaryOnly;
+          applyFilterAndSort(true, 'push');
+          return;
+        }
         state.savedOnly = false;
+        state.contemporaryOnly = false;
         state.category = chip.dataset.cat;
         el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
@@ -4371,6 +4665,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.category = 'all';
         state.format = 'all';
         state.savedOnly = false;
+        state.contemporaryOnly = false;
         el.searchInput.value = '';
         el.categorySelect.value = 'all';
         applyFilterAndSort(true, 'push');
@@ -4413,6 +4708,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             state.lang = langParam;
           }
           state.savedOnly = params.get('saved') === '1';
+          state.contemporaryOnly = params.get('contemporary') === '1';
           const catParam = params.get('cat');
           state.category = catParam ? resolveCategoryParam(catParam) : 'all';
           const qParam = params.get('q') || '';
@@ -4531,7 +4827,11 @@ def main() -> None:
     html = HTML_TEMPLATE.replace("__CATALOG_JSON__", inline_json)
     html = html.replace(
         "__FEATURED_JSON__",
-        safe_inline_json({"entries": featured_data.get("entries", []), "calendar_themes": featured_data.get("calendar_themes", [])}),
+        safe_inline_json({
+            "entries": featured_data.get("entries", []),
+            "calendar_themes": featured_data.get("calendar_themes", []),
+            "editors_picks": featured_data.get("editors_picks", {}).get("entries", []),
+        }),
     )
 
     with args.out.open("w", encoding="utf-8") as f:

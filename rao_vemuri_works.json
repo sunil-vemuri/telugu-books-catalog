@@ -1,0 +1,96 @@
+{
+  "_comment": "Complete catalog of known works by Prof. Rao Vemuri (V. Rao Vemuri / Vemuri Venkateswara Rao / వేమూరి వేంకటేశ్వరరావు), telugu-books-catalog co-curator. Compiled 2026-12-27 from his own UC Davis faculty page (authoritative), maganti.org, and Telugu Wikisource. Not yet reviewed with him -- see maganti_org_rao_vemuri.md memory for outreach status. Rights: all titled 'books' below are believed self-authored and unambiguously his to license; the Wikisource essay collection is already CC BY-SA 4.0. Short stories are scattered across many third-party magazines/anthologies over 1950-2008 and would need individual rights tracing if ever repurposed beyond catalog linking.",
+  "bio": {
+    "full_name": "Vemuri Venkateswara Rao (publishes in English as V. Rao Vemuri / Rao Vemuri)",
+    "born": 1937,
+    "education": "PhD, Engineering, UCLA, 1968",
+    "career": "Professor Emeritus of Applied Science, UC Davis (joined faculty 1986, retired ~2010); earlier posts at Purdue and SUNY Binghamton",
+    "research_interests": "Machine learning, big data, computer security (incl. wireless), soft computing, neural networks, genetic algorithms, numerical methods",
+    "telugu_connection": "Instrumental in establishing a Chair for Telugu Studies at the Institute for South Asia Studies, UC Berkeley (a program he helped fund/found, not a personal faculty appointment there)",
+    "early_life": "Grew up in Tuni, studied in Machilipatnam and Kakinada (Andhra Pradesh); moved to the US in 1961 for higher studies",
+    "residence": "Pleasanton, California",
+    "contact_on_file": "rvemuri@ucdavis.edu, rvemuri@gmail.com",
+    "sources": [
+      "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks.htm",
+      "https://www.ucdavis.edu/news/research-spotlight-rao-vemuri-furthers-science-through-language-cultural-work",
+      "https://citris-uc.org/people/person/rao-vemuri",
+      "https://te.wikisource.org/wiki/రచయిత:వేమూరి_వేంకటేశ్వరరావు"
+    ]
+  },
+  "books": [
+    {"title_te": "ఇంగ్లీష్-తెలుగు / తెలుగు-ఇంగ్లీష్ నిఘంటువు", "title_en": "English-Telugu & Telugu-English Dictionary & Thesaurus", "year": "2002", "publisher": "Asian Educational Services, New Delhi", "notes": "Online edition on Wikibooks; page states freely usable on Telugu Wikipedia", "url": "https://tinyurl.com/2s3rnahf", "source": "own_page"},
+    {"title_te": "అమెరికా అనుభవాలు", "title_en": "Experiences in America", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/AlanatiAmerica.pdf", "also_as": "అలనాటి అమెరికా అనుభవాలు (maganti.org); published in print by Emesco per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "రామానుజన్ నుండి ఇటూ, అటూ", "title_en": "Ramanujan, Back and Forth", "year": "2016", "notes": "Full text on Telugu Wikisource under CC BY-SA 4.0 -- the one title already confirmed open-license and usable for AI training. See content_inventory.json.", "url": "https://te.wikisource.org/wiki/రామానుజన్_నుండి_ఇటూ,_అటూ", "pdf_url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/Ramanujan.pdf", "source": "own_page+maganti+wikisource"},
+    {"title_te": "ఫెర్మా చివరి సిద్దాంతం", "title_en": "Fermat's Last Theorem", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/Fermat.pdf", "source": "own_page+maganti"},
+    {"title_te": "చుక్కల్లో చంద్రుడు: చంద్రశేఖర్ చరిత్ర", "title_en": "Moon among the Stars: Biography of Chandrasekhar", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/ChukkalloChandrudu.pdf", "source": "own_page+maganti"},
+    {"title_te": "ఒకటి, రెండు, మూడు, ..., అనంతం", "title_en": "One, Two, Three, ..., Infinity", "notes": "PDF link on own page broken (placeholder filename 'xxx.pdf')", "source": "own_page+maganti"},
+    {"title_te": "ఏం? ఎందుకని? సిగ్గెందుకని?", "title_en": "Why? Why? Why?", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/EM_eMdukani.pdf", "source": "own_page+maganti"},
+    {"title_te": "భౌతిక శాస్త్ర వ్యాసాలు", "title_en": "Essays on History of 20th Century Physics", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/TwentiethCenturyphysics.pdf", "source": "own_page+maganti"},
+    {"title_te": "గుళిక రసాయనం", "title_en": "Quantum Chemistry", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/GulikaRasayanam.pdf", "source": "own_page+maganti"},
+    {"title_te": "నిత్యజీవితంలో రసాయనశాస్త్రం", "title_en": "Chemistry in Everyday Life", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/NityaJeevitamlo.pdf", "notes": "also listed on Kinige per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "జీవరహశ్యం", "title_en": "The Secret of Life", "notes": "PDF link on own page broken (placeholder filename 'yyy.pdf'); listed 'out of print' on Wikisource bio", "source": "own_page+wikisource"},
+    {"title_te": "విశ్వస్వరూపం", "title_en": "Our Universe", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/ViswaSwaroopam.pdf", "notes": "also on Kinige per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "జీవనది: రక్తం కథ", "title_en": "Blood: The Living River", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/Jeevanadi.pdf", "notes": "also on Kinige per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "కించిత్‌భోగో భవిష్యతి!", "title_en": "A Little Pleasure after Death", "genre": "science fiction stories", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/KinchithBhoge.pdf", "notes": "title story originally published Andhra Patrika Weekly, 13 Nov 1974; out of print per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "మహాయానం", "title_en": "The Great Journey", "genre": "science fiction stories", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/Mahayanam.pdf", "notes": "also on Kinige per Wikisource bio", "source": "own_page+maganti+wikisource"},
+    {"title_te": "ధర్మసంస్థాపనార్థం", "title_en": "Toward the Establishment of Law and Order", "genre": "fiction (mystery)", "notes": "PDF link on own page broken (placeholder filename 'zzz.pdf'); title story originally Andhra Patrika Weekly, 4 Feb 1972", "source": "own_page+maganti"},
+    {"title_te": "తెలుగులో కొత్త మాటలు", "title_en": "New Words in Telugu", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/KothaMatalu.pdf", "notes": "ePublished by Kinige per earlier fetch of this PDF", "source": "own_page+maganti"},
+    {"title_te": "గ్రీసు దేశపు పురాణ కథలు", "title_en": "Stories from Greek Myths", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/GreekMyths.pdf", "source": "own_page+maganti"},
+    {"title_te": "కంప్యూటర్లు", "title_en": "Computers", "year": "written 1967", "notes": "published in Telugu Bhasha magazine", "url": "https://www.cs.ucdavis.edu/~vemuri/TeluguBooks/Computarlu.pdf", "source": "own_page+maganti"},
+    {"title_te": "మన నాయకులకు కాసింత భౌతికశాస్త్రం", "title_en": "A Little Physics for Our Leaders", "url": "http://www.maganti.org/vyasavali/vemuri/ManaNayakulakiKasintaBoutikaSastram.pdf", "notes": "on maganti.org only -- not listed on his own faculty page", "source": "maganti_only"},
+    {"title_te": "పంచేంద్రియాలు", "title_en": "The Five Senses", "url": "http://www.maganti.org/vyasavali/vemuri/TheFiveSenses.pdf", "notes": "on maganti.org only -- not listed on his own faculty page", "source": "maganti_only"},
+    {"title_te": "ఓడిస్సి", "title_en": "Odyssey", "url": "http://www.maganti.org/vyasavali/vemuri/Odyssey.pdf", "notes": "on maganti.org only -- not listed on his own faculty page", "source": "maganti_only"},
+    {"title_te": "రసగంధాయ రసాయనం", "title_en": null, "notes": "listed 'out of print' on Wikisource author bio only -- not found on his own faculty page or maganti.org; title/subject unconfirmed, needs verification", "source": "wikisource_only", "confidence": "low"}
+  ],
+  "misc_unpublished_or_uncertain": [
+    {"title_en": "A Random Walk in Tuni", "note": "listed under 'Misc' on his own page with no link/date -- likely an idea or unfinished piece, not a confirmed publication"},
+    {"title_en": "My autobiography: Shall I write it or not?", "note": "same -- the title itself suggests it may not exist yet"},
+    {"title_en": "A Chat about Pithapuram", "note": "same"}
+  ],
+  "work_in_progress": {
+    "title_en": "Learn Telugu with Its Grammar: An Introduction to Telugu Grammar for Students whose first language is not Telugu",
+    "status": "Under preparation as of his page's last revision (9 Feb 2025); ~22 chapter stubs listed (Preface, Sounds of Telugu, Nouns, Verbs, Sandhi, etc.), most likely still unwritten/unlinked",
+    "note": "If/when completed, likely his most directly pedagogically useful work and a strong AI-training-dataset candidate (clear single-authorship, instructional, likely open to license given direct outreach relationship)."
+  },
+  "short_stories_and_sketches": {
+    "_comment": "30 items, 1950-2008, from https://www.cs.ucdavis.edu/~vemuri/TeluguShortStories.htm -- his own definitive list with original magazine/anthology publication venues. Listed newest-first as on the page. Most have individual PDF links on his own site (relative to that URL) even though they first appeared in third-party Telugu magazines (Andhra Patrika, Telugu Jyothi, Rachana, eemaata webzine, TANA/ATA convention souvenirs, Vanguri Foundation anthologies) -- rights technically originate with those venues/anthologies, not a clean self-authored grant like the standalone books above.",
+    "items": [
+      {"no": 30, "title": "lOlakaM (Pendulam)", "venue": "Rachana, March 2008", "genre": "adventure", "pdf": "TelStories/lOlakaM.pdf"},
+      {"no": 29, "title": "bhayaM (Fear)", "venue": "eemaata Webzine, March 2007; reprinted Rachana, January 2008", "genre": "adventure", "pdf": "TelStories/bhayaM.pdf"},
+      {"no": 28, "title": "celagATaM (Cat and Mouse Play)", "venue": "Sujanaranjani Webzine, June 2004", "pdf": "celagATaM.pdf"},
+      {"no": 27, "title": "nAnnagAru kaTTina illu (The house that dad built)", "venue": "eemaata Webzine, September 2003", "genre": "autobiographical", "pdf": "TelStories/illu.pdf"},
+      {"no": 26, "title": "abhayAraNyaMlO Embar^ (Amber in the Protected Wilderness)", "venue": "eemaata Webzine, July 2003; reprinted Rachana, July 2004", "genre": "adventure", "pdf": "TelStories/amazon.pdf"},
+      {"no": 25, "title": "jAtaka balaM (The strength of the horoscope)", "venue": "Sujanaranjani (Silicon Andhra), pp 87-89, 2001; reprinted Rachana"},
+      {"no": 24, "title": "tADu tegina gAlipaTaM (A kite with a broken string)", "venue": "eemaata Webzine, Issue 14, March 2001; reprinted America Bharati", "genre": "science fiction", "pdf": "tadutegina.pdf"},
+      {"no": 23, "title": "triSaMku lOkaM (Neither here nor there)", "venue": "eemaata Webzine, Issue 11, Sept 2000; reprinted Rachana, Oct 2002, p 44", "pdf": "trisankulokam.pdf"},
+      {"no": 22, "title": "upadESaM (A Lesson)", "venue": "Telugu Jyothi, Oct/Nov 1998, pp 15-17", "genre": "humorous sketch", "pdf": "TelStories/upadesam.pdf"},
+      {"no": 21, "title": "kAlkavEdi (Astrologer)", "venue": "date unclear"},
+      {"no": 20, "title": "swarAjyaM caccipOyiMdi (Swarajyam is dead)", "venue": "Telugu Paluku, 11th TANA Convention Souvenir, Anaheim, July 1997; reprinted Rachana, pp 156-161, Nov 1998", "genre": "science fiction", "pdf": "TelStories/svarajyam.pdf"},
+      {"no": 19, "title": "mahAyAnaM (The Big Ferry Boat)", "venue": "Rachana, pp 34-43, Feb 1998", "genre": "science fiction", "notes": "page states this is a free translation of Arthur C. Clarke's 'Star'", "pdf": "TelStories/mahayanam.pdf"},
+      {"no": 18, "title": "bhUtavaidyaM (Exorcism)", "venue": "America Telugu Sankalanam, Fourth Collection, Vanguri Foundation of America, pp 25-40, June 1997", "pdf": "TelStories/bhootavaidyam.pdf"},
+      {"no": 17, "title": "nimphOmEniak^ (Nymphomaniac)", "venue": "Rachana, date unclear", "genre": "ghost story", "pdf": "TelStories/nimphomaniac.pdf"},
+      {"no": 16, "title": "kaaraNaM (The Reason)", "venue": "Telugu Jyothi, pp 13-15, Jan 1997; also Rachana, pp 22-26, Aug 1998", "genre": "Emergency Ward story", "pdf": "TelStories/kAraNaM.pdf"},
+      {"no": 15, "title": "mantrapu mAmiDi ceTTu (The Mysterious Mango Tree)", "venue": "Telugu Jyothi, July 1996; reprinted Tolakari 2002; reprinted Rachana, Dec 2002", "genre": "children's story", "pdf": "TelStories/mantrapu.pdf"},
+      {"no": 14, "title": "paMTi kiMda pOka cekka (A betel nut under the tooth)", "venue": "Andhra Prabha Sacitra Vara Patrika, pp 37-43, 6 March 1996", "genre": "medical detection", "pdf": "TelStories/pantikinda.pdf"},
+      {"no": 13, "title": "dommI (Stampede)", "venue": "Telugu Jyothi; Rachana, Nov 1996, pp 188-192", "genre": "science fiction, Emergency Ward story", "pdf": "TelStories/dommi.pdf"},
+      {"no": 12, "title": "vennulo katti pOTu (Stab in the Back)", "venue": "Telugu Jyothi; Rachana", "genre": "science fiction, Emergency Ward story", "pdf": "TelStories/kattipotu.pdf"},
+      {"no": 11, "title": "Arjava jIvulu (Parasites)", "venue": "Telugu Jyothi, pp 27-31, Sep 1995; Rachana, pp 14-18, July 1997", "genre": "science fiction, Emergency Ward story", "pdf": "TelStories/aarjavajeevulu.pdf"},
+      {"no": 10, "title": "kAkatALIyamu (Coincidence)", "venue": "Rachana, pp 22-48 Feb / pp 33-39 March 1995", "genre": "science fiction, adaptation of Asimov's 'The Billiard Ball'", "pdf": "TelStories/kakataliyam.pdf"},
+      {"no": 9, "title": "dantOdantamu (The tale of the tooth)", "venue": "Rachana, pp 52-56, Sept 1993", "genre": "science fiction", "pdf": "TelStories/dantOdantaM.pdf"},
+      {"no": 8, "title": "sistha vyavaharikaM (The language of the learned)", "venue": "Telugu Jyothi, p 23, Feb 1992; reprinted 4th World Telugu Conf. Souvenir, New York, p 484, July 1992", "genre": "sketch"},
+      {"no": 7, "title": "kuMdElu, tAbElu (The hare and the tortoise)", "venue": "7th TANA Conf. Souvenir, Houston, pp 162-163, 1989; reprinted amerikA telugu katha, Vanguri Foundation, 2002", "genre": "satire"},
+      {"no": 6, "title": "kincit bhogO bhavishyati (A little pleasure after death)", "venue": "Andhra Patrika Weekly, 67(55), pp 22-29/39, 13 Nov 1974", "genre": "science fiction", "notes": "title story of the book కించిత్‌భోగో భవిష్యతి! above", "pdf": "TelStories/kinchitbhogo.pdf"},
+      {"no": 5, "title": "dharma saMsthApanArdhaM (Toward the establishment of law and order)", "venue": "Andhra Patrika Weekly, 65(24), pp 6-12, 4 Feb 1972", "genre": "mystery", "notes": "title story of the book ధర్మసంస్థాపనార్థం above"},
+      {"no": 4, "title": "brahmAnDaM baddalaiMdi (The world has exploded)", "venue": "Telugu Bhasha Patrika, 63(44), 17 July 1970; reprinted Rachana, Aug 1992; reprinted America Telugu Sankalam, First Collection, Vanguri Foundation, 1995", "genre": "science fiction"},
+      {"no": 3, "title": "bhootaddAlu (Time glass)", "venue": "Andhra Patrika Weekly, c. 1971", "genre": "science fiction", "pdf": "TelStories/bhutaddalu.pdf"},
+      {"no": 2, "title": "gAli dOsham (Faulty air?)", "venue": "Andhra Patrika Weekly, 63(44), 17 July 1970", "genre": "science fiction", "pdf": "TelStories/galidosham.pdf"},
+      {"no": 1, "title": "katha kAni katha (This is really not a story)", "venue": "Andhra Patrika Weekly, c. 1950", "genre": "personal experience"}
+    ]
+  },
+  "flagged_discrepancies": [
+    "maganti.org also hosts two story collections (ఏకోదరులు, నేతి దీపాలు) under his section heading, but both are explicitly credited on their own title text to a different writer, V.V. Suryanarayana. Likely he compiled/digitized them for the site rather than authored them. Not included above.",
+    "3 titles appear on maganti.org but not on his own faculty page (మన నాయకులకు కాసింత భౌతికశాస్త్రం, పంచేంద్రియాలు, ఓడిస్సి) -- his own page may simply be out of sync, or these may be newer additions.",
+    "రసగంధాయ రసాయనం appears only in the Telugu Wikisource author-bio booklist, not on his own page or maganti.org -- needs independent confirmation before treating as real.",
+    "Several PDF links on his own faculty page are broken/placeholder filenames (xxx.pdf, yyy.pdf, zzz.pdf for 3 titles) -- the titles are real (listed by name) but no working download link was found during this pass."
+  ]
+}

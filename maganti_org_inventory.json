@@ -1,0 +1,50 @@
+{
+  "_comment": "Deep item-level inventory of maganti.org, a personal Telugu cultural archive run by Maganti Vamsi Mohan. Compiled 2026-12-27. Site-wide license: non-commercial use only, no repackaging/redistribution for gain, notice-and-takedown (disclaimer.html, dated 2005) -- fine for our link-out catalog, but any Hugging Face dataset use needs his explicit permission regardless of per-item rights, since that could read as 'repackaging/redistribution'. Not yet wired into external_books.json or content_inventory.json -- this is raw survey data pending bucket decisions.",
+  "site_structure_surveyed": "56 of ~56 known navigation pages mapped at summary level (counts/content-type); 9 of those fetched in full item-level detail so far (vyasavali, page5-series, pressarch, kirtanakrti, satakamulu, vedantam, pandugapatalu, stotram, janapadam, chinnarulu, adeeidee, lalitasangitam, legends -- note: 13 sections actually itemized, see below). Remaining ~22 PDF/text sections, ~900+ audio items (13 AIR pages + classical/lalita/harikatha/gramophone/rangasthalam), ~500 photo/bio entries, ~300 old-ad scans not yet itemized.",
+  "rights_patterns_identified": [
+    "PATTERN A -- site-owner-compiled traditional/folk/devotional content (stotram, satakamulu, vedantam, pandugapatalu, janapadam, most of chinnarulu, adeeidee): no per-item author shown; intro signed by site owner Maganti Vamsi Mohan himself. The underlying content (hymns, folk songs, satakams) is itself centuries-old/traditional and not in copyright, but the specific PDF compilation is his own work. BEST near-term AI-dataset candidate pool: a single relationship (outreach to him, already planned for the audio archive) could clear a large volume at once.",
+    "PATTERN B -- named-individual-compiler historical content (kirtanakrti: 2,834 Annamayya/Tyagaraja/Ramadasu kirtanas compiled by Sistla Sriramachandramurthy, published with site's stated permission from him). Composers are centuries dead (clearly PD as original works); compiler is a named, findable individual (sistla.org) separate from the site owner. Second-best candidate pool -- one more outreach target, not yet contacted.",
+    "PATTERN C -- press archive / famous-author content (pressarch: 166 items by Sri Sri, Viswanatha Satyanarayana, Chalam, Arudra, Kodavatiganti Kutumba Rao, Devulapalli Krishna Sastry, etc., 1930s-1970s; also most of the page5-series literary-figure bios, uncertain authorship). All major authors, mostly died within the last 50-90 years -- NOT yet PD in India (60yr rule). Hardest tier: would need individual estate/publisher clearance per author, not a single relationship. Site itself only claims notice-and-takedown, sourced from AP Press Academy's own reposting.",
+    "PATTERN D -- old film songbooks (legends.html, 93 items, 1933-1977): cinematograph copyright in India is 60 years from publication, so films up to ~1966 may already be PD as films -- but the separate lyrics/booklet text follows ordinary literary-work rules (author-death+60), which is a different, unresolved clock. Needs individual lyricist identification before any PD claim, which the page itself doesn't give."
+  ],
+  "sections_itemized": {
+    "vyasavali_essays": {
+      "url": "http://www.maganti.org/newgen/vyasavali.html",
+      "count": 30,
+      "pattern": "C (named individual authors, not site-owner) -- 8 distinct named essayists/compilers: Dr. Dwana Sastri (4), Acharya Toomati Donappa (3, PDF), Dr. S. Padmanabha Reddy (3), Smt. Chandralatha (1), Sri Ravuru Venkata Satyanarayana Rao (8, mostly 1940s Krishna Patrika columns), Sri Jalasutram Rukminatha Sastri (1), Dr. Challa Vijayalakshmi (9 interview transcripts on princely-state music patronage), Acharya Tirumala Ramachandra (1, PDF).",
+      "note": "science.html (Rao Vemuri's page, already cataloged separately in rao_vemuri_works.json) is NOT linked from this parent page -- reached via a different route. Likely more essay sub-collections exist that aren't linked from vyasavali.html either."
+    },
+    "literary_figures_bios": {
+      "url": "http://www.maganti.org/newgen/page5.html (+page5a/b/b1)",
+      "count": 114,
+      "pattern": "uncertain authorship of the bio write-ups themselves; 88 are biographies of centuries-old classical poets/scholars (Allasani Peddana, Srinathudu, Palkuriki Somana, Gurajada Apparao, etc. -- subjects are PD by antiquity but bio-author is unconfirmed, likely the site owner or a reference work); 26 are scanned volumes of a 1963 'Telugu Writers' reference book (a copyrighted compiled reference, not individual essays)."
+    },
+    "press_archive": {
+      "url": "http://www.maganti.org/newgen/pressarch.html",
+      "count": 166,
+      "pattern": "C -- see rights_patterns_identified. Full 136-row table plus 25-item Gusagusa series (Varanasi Srinivasa Rao, 1947) plus 5-item Jaruk stories (1935) preserved in agent transcript; not re-copied here in full due to size, but author/year/publication captured in the original research -- recoverable on request if this becomes an active outreach/classification target.",
+      "major_authors_represented": ["Kodavatiganti Kutumba Rao", "Sri Sri", "Viswanatha Satyanarayana", "Chalam", "Arudra", "Devulapalli Krishna Sastry", "Balantrapu Rajanikantarao", "Mallampalli Somasekhara Sarma", "Puttaparthi Narayanacharyulu"]
+    },
+    "kirtanakrti": {
+      "url": "http://www.maganti.org/newgen/kirtanakrti.html",
+      "count": 7,
+      "represents": "~2,834 individual kirtanas (2,000 Annamacharya + 700 Tyagaraja + 134 Ramadasu), composers all centuries dead (PD)",
+      "pattern": "B -- compiled by Sistla Sriramachandramurthy (sistla.org), published 2012 'with his blessing'. Named, contactable individual, not the site owner."
+    },
+    "satakamulu": {"url": "http://www.maganti.org/newgen/satakamulu.html", "count": 22, "pattern": "A -- traditional shatakams (Sumati, Bhaskara, Bhartruhari cycles, etc.), no per-item author shown, site-owner compiled."},
+    "vedantam": {"url": "http://www.maganti.org/newgen/vedantam.html", "count": 25, "pattern": "A -- philosophical folk songs, no author shown."},
+    "pandugapatalu": {"url": "http://www.maganti.org/newgen/pandugapatalu.html", "count": 47, "pattern": "A -- festival songs, no author shown."},
+    "stotram": {"url": "http://www.maganti.org/newgen/stotram.html", "count": 88, "pattern": "A -- hymn/stotra collection (Vishnu Sahasranama, Lalita Sahasranama, Hanuman Chalisa, etc. -- ancient/traditional texts), no author shown; rows 76-88 are audio with the page's own disclaimer that audio copyright status is unknown to the site owner."},
+    "janapadam": {"url": "http://www.maganti.org/newgen/janapadam.html", "count": 94, "pattern": "A -- folk play/game songs, no author shown."},
+    "chinnarulu": {"url": "http://www.maganti.org/newgen/chinnarulu.html", "count": 250, "pattern": "A mostly -- general Telugu-literature index across 9 sub-themes (religion, moral tales, knowledge/science, nature, literary, Puranic figures); only one item has a named author (Chinnaya Suri's 1871 grammar primer, balavyakaranam.pdf -- already clearly PD by age)."},
+    "adeeidee": {"url": "http://www.maganti.org/newgen/adeeidee.html", "count": 24, "pattern": "A -- general miscellany (America facts, Nobel laureates, number words, etc.), site-owner compiled, no individual author."},
+    "lalitasangitam": {"url": "http://www.maganti.org/newgen/lalitasangitam.html", "count": 73, "pattern": "mixed B/A -- most songs uncredited; intro credits Dr. Saraswati Bhattar for one batch (drbhattar/ folder) and thanks Lanka Lalita (lanka/ folder) and Kovvali Satyasai (kovlalita* files) for others -- 3 more potentially-named, contactable individual contributors, unconfirmed which songs are whose."},
+    "legends": {"url": "http://www.maganti.org/newgen/legends.html", "count": 93, "pattern": "D -- old film songbook/script PDFs, 1933-1977, no studio/lyricist credit shown per item. See rights_patterns_identified note on cinematograph vs. literary-work copyright terms."}
+  },
+  "sections_not_yet_itemized": {
+    "remaining_pdf_text": ["page5c (literary archive, ~67)", "chatuvulu (~120 HTML verses)", "samasya (~41 HTML)", "meegadatarakalu (~57 HTML)", "chitra (~36 photo/caption)", "samsthanalu (~52)", "mukhamukhi (~21)", "audiobooks (~12)", "gramophonesahityam (1)", "sangeetamu (~7)", "illustrations (3)", "pillalapatalu (16)"],
+    "audio_not_itemized": ["All 13 AIR archive pages (~466 recordings)", "classicalaudio (~172+)", "harikatha (84)", "lalitaaudio (72)", "rangasthalam (39)", "gramophone (14)", "mukhamukhi/audiobooks/janapadamaudio audio portions"],
+    "photo_bio_only": ["chitra", "samsthanalu", "janapadakalakarulu", "rangasthalapramukhulu", "akasavani personalities", "presidents", "pramukhulu"],
+    "other": ["oldadvt (~300 ad scans, mostly not yet digitized per the page itself)"]
+  }
+}

@@ -98,6 +98,26 @@
       }
     }
   ],
+  "editors_picks": {
+    "_comment": "AI-suggested first pass, unreviewed — same curatorial model as 'entries' (Classics), but a separate, deliberately-editorial 'NYT Best Sellers'-style list rather than a canon of historically important works. Swap/add freely; no date_trigger concept here, it's just the current picks.",
+    "entries": [
+      {
+        "catalog_no": 16048,
+        "blurb_en": "The first volume of the Vanguri Foundation's long-running 'America Telugu Kathanika' anthology series — short stories by Telugu writers across North America, opened with a sharp editor's essay on craft.",
+        "blurb_te": "వంగూరి ఫౌండేషన్ 'అమెరికా తెలుగు కథానిక' పరంపరలో తొలి సంపుటం — ఉత్తర అమెరికాలోని తెలుగు రచయితల కథానికలు, కథా రచనా నైపుణ్యంపై సంపాదకుడి వ్యాసంతో."
+      },
+      {
+        "catalog_no": 16168,
+        "blurb_en": "The Yaksha's riddling questions to Dharmaraja at the lake — a Mahabharata episode retold for children, with the librarian and teacher who passed it down to the compiler.",
+        "blurb_te": "సరస్సు వద్ద యక్షుడు ధర్మరాజును అడిగిన ప్రశ్నలు — పిల్లల కోసం తిరిగి చెప్పిన మహాభారత ఘట్టం."
+      },
+      {
+        "catalog_no": 16506,
+        "blurb_en": "Fifteen anonymous chatu verses — number puzzles, jibes at stingy patrons, and a mock-solemn ode to tobacco credited to Girisam of Kanyasulkam.",
+        "blurb_te": "పదిహేను అజ్ఞాత కవుల చాటువులు — అంకెల గారడీలు, పిసినారి దాతలపై విసుర్లు, గిరీశం పేరిట పొగాకు పొగడ్త."
+      }
+    ]
+  },
   "calendar_themes": [
     {
       "month": 1,
