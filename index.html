@@ -3828,15 +3828,18 @@
           tile.setAttribute('aria-pressed', String(Boolean(activeGroupId && tile.dataset.groupId === activeGroupId)));
         });
 
-        // Highlights strip, Browse-by-Collection shelves, and the full results
-        // grid are all one continuous page now (hidden together only during
-        // search or Reading List); within it, picking a shelf swaps the curated
-        // Spotlight strip for that shelf's sub-category chips -- one active
-        // choice from the merged selector, not two sections stacked forever.
+        // Picking a shelf swaps the curated Spotlight strip for that shelf's
+        // sub-category chips -- one active choice from the merged selector.
+        // While Spotlight itself is active, the full "Showing 60 of 11,942"
+        // grid below has nothing to do with what was just picked, so it stays
+        // hidden rather than dangling an unrelated, unfiltered catalog dump
+        // under a curated view; picking a shelf narrows that same grid to
+        // just its own items instead of hiding it.
         const showCollections = !state.savedOnly && state.query.trim() === '';
         el.homeSection.hidden = !showCollections;
         el.spotlightSection.hidden = !showCollections || Boolean(activeGroupId);
         el.collectionsSection.hidden = !showCollections || !activeGroupId;
+        el.mainGridSection.hidden = showCollections && !activeGroupId;
         renderSpotlightSection();
 
         // Render 1-click sub-category pills directly BELOW the home selector
