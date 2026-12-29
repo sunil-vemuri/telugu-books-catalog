@@ -94,10 +94,17 @@ original generation pass's own self-report.
 
 ## Known limitations
 
-- **Coverage.** `provenance` is populated for the 4,635 entries sourced from
-  eemaata/DLI/Wikisource/Gutenberg (`external_books.json`). The base catalog's
-  3,438 Free Gurukul-sourced books and the ~380 maganti.org entries do not yet
-  carry this field — same schema, not yet backfilled.
+- **Coverage.** `provenance` is now populated for all 8,454 entries across every
+  source: the 4,635 in `external_books.json` (eemaata/DLI/Wikisource/Gutenberg),
+  the 3,438 base Free Gurukul catalog entries (`book_descriptions.json`), and the
+  381 maganti.org entries (`maganti_preview_books.json`).
+- **Base catalog (`book_descriptions.json`) grounding is inferred, not re-verified.**
+  Marked `grounding: full_text_read` because the project's own README states these
+  were "verified directly from PDF front matter," but `model` is `unknown` since
+  the generating process predates any provenance tracking.
+- **maganti.org entries** are marked `grounding: unknown` — these are short
+  compiler/collection notes rather than content summaries, and weren't generated
+  via the same read-and-summarize pipeline as eemaata.
 - **eemaata `grounding` is independently verified** (re-fetched and measured, not
   self-reported), but `model`/`origin` still reflect the original batch pipeline's
   own record, which wasn't independently checked the same way.
