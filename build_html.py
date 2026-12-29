@@ -955,6 +955,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      margin-top: 10px;
     }
 
     .reset-filters-btn:hover {
@@ -2146,6 +2147,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <span class="chip-divider" aria-hidden="true"></span>
         <div id="formatChips" class="chip-group" role="group" aria-label="Browse by format"></div>
       </div>
+      <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
     </div>
   </search>
 
@@ -2175,7 +2177,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
         <div class="results-meta">
           <div id="resultsCount" class="results-count" aria-live="polite"></div>
-          <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
         </div>
 
         <div id="booksGrid" class="books-grid"></div>
@@ -2732,7 +2733,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             filtered === total
               ? `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> items`
               : `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${filtered.toLocaleString()}</strong> matching items (${total.toLocaleString()} total)`,
-          resetFilters: 'Reset filters',
+          resetFilters: '✕ Reset filters',
           pagesLabel: (p) => `${p.toLocaleString()} pages`,
           sizeLabel: (s) => `${s} MB`,
           readBtn: (fmt) => ACTION_LABELS.en[fmt] || ACTION_LABELS.en.book,
@@ -2845,7 +2846,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             filtered === total
               ? `మొత్తం <strong>${total.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి`
               : `సరిపోలిన <strong>${filtered.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి (మొత్తం ${total.toLocaleString()})`,
-          resetFilters: 'ఫిల్టర్లు తొలగించు',
+          resetFilters: '✕ ఫిల్టర్లు తొలగించు',
           pagesLabel: (p) => `${p.toLocaleString()} పేజీలు`,
           sizeLabel: (s) => `${s} MB`,
           readBtn: (fmt) => ACTION_LABELS.te[fmt] || ACTION_LABELS.te.book,
@@ -4047,7 +4048,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const shown = Math.min(state.visibleCount, totalFiltered);
 
         el.resultsCount.innerHTML = t.showingCount(shown, totalFiltered, BOOKS.length);
-        const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all';
+        const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all'
+          || state.format !== 'all' || state.contemporaryOnly;
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
 
