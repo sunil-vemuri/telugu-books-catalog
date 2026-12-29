@@ -539,13 +539,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-top: 1px solid var(--border);
     }
 
-    .filters-panel-selects {
-      display: grid;
-      grid-template-columns: minmax(170px, 0.6fr);
-      gap: 10px;
-      padding-top: 12px;
-    }
-
     .search-wrap {
       position: relative;
       display: flex;
@@ -892,6 +885,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       margin-bottom: 16px;
       color: var(--text-muted);
       font-size: 0.92rem;
+    }
+
+    .results-sort {
+      flex-shrink: 0;
+      width: auto;
+      min-block-size: 36px;
+      padding: 6px 30px 6px 12px;
+      font-size: calc(0.86rem * var(--text-scale));
     }
 
     .results-count strong {
@@ -1911,8 +1912,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .filters-toggle-btn {
         padding: 10px 12px;
       }
-      .filters-panel-selects {
-        grid-template-columns: 1fr;
+      .results-sort {
+        width: 100%;
       }
       .books-grid {
         grid-template-columns: 1fr;
@@ -2060,13 +2061,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
 
       <div id="filtersPanel" class="filters-panel" hidden>
-        <div class="filters-panel-selects">
-          <div>
-            <label for="sortSelect" id="sortLabel" class="visually-hidden">Sort books</label>
-            <select id="sortSelect" class="control-select"></select>
-          </div>
-        </div>
-
         <div class="chips-row">
           <div id="quickChips" class="chip-group" role="group" aria-label="Quick views"></div>
           <span class="chip-divider" aria-hidden="true"></span>
@@ -2096,6 +2090,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <h2 id="booksHeading" class="visually-hidden" tabindex="-1">Book Catalog Results</h2>
         <div class="results-meta">
           <div id="resultsCount" class="results-count" aria-live="polite"></div>
+          <div>
+            <label for="sortSelect" id="sortLabel" class="visually-hidden">Sort books</label>
+            <select id="sortSelect" class="control-select results-sort"></select>
+          </div>
         </div>
 
         <div id="booksGrid" class="books-grid"></div>
