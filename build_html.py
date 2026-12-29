@@ -648,14 +648,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex-shrink: 0;
     }
 
-    .chip-divider {
-      width: 1px;
-      align-self: stretch;
-      min-height: 24px;
-      background: var(--border);
-      flex-shrink: 0;
-    }
-
     .collections-showcase {
       margin-bottom: 20px;
     }
@@ -717,6 +709,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       object-fit: cover;
       flex-shrink: 0;
       background: #faf6f0;
+    }
+
+    .home-selector-divider {
+      width: 1px;
+      align-self: stretch;
+      min-height: 28px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    .home-selector-tile-saved {
+      border-color: #e2cfa8;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .home-selector-tile-saved:hover {
+      border-color: var(--gold);
+    }
+
+    .home-selector-tile-saved[aria-pressed="true"] {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
     }
 
     .sub-chips {
@@ -849,25 +865,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--accent-soft);
       color: var(--accent);
       font-weight: 600;
-    }
-
-    .chip.chip-saved {
-      border-color: #e2cfa8;
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .chip.chip-saved:hover {
-      border-color: var(--gold);
-      background: #f6e7c6;
-      color: #6b4209;
-    }
-
-    .chip.chip-saved[aria-pressed="true"] {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #fff;
     }
 
     /* Main content */
@@ -2062,8 +2059,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       <div id="filtersPanel" class="filters-panel" hidden>
         <div class="chips-row">
-          <div id="quickChips" class="chip-group" role="group" aria-label="Quick views"></div>
-          <span class="chip-divider" aria-hidden="true"></span>
           <div id="formatChips" class="chip-group" role="group" aria-label="Browse by format"></div>
         </div>
       </div>
@@ -2348,12 +2343,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         photo: BOOKS.filter((b) => b.contentFormat === 'photo').length,
       };
 
-      // "Contemporary works" quick filter — a rolling window (not a fixed year)
-      // so the filter stays meaningful as the site ages between rebuilds.
-      const CONTEMPORARY_YEARS_WINDOW = 25;
-      const CONTEMPORARY_YEAR_THRESHOLD = new Date().getFullYear() - CONTEMPORARY_YEARS_WINDOW;
-      const CONTEMPORARY_COUNT = BOOKS.filter((b) => b.yearNum && b.yearNum >= CONTEMPORARY_YEAR_THRESHOLD).length;
-
       // The homepage lead strip used to be three separate sub-tabs (Editor's
       // Picks / Classics / What's New) a visitor had to pick between before
       // seeing anything. Now it's one small, always-visible blended set --
@@ -2557,10 +2546,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatEssay: 'Essay',
           formatAudio: 'Audio',
           formatPhoto: 'Photo',
-          quickAll: 'All Items',
           savedChip: (n) => `Saved (${n})`,
-          contemporaryChip: (n) => `Contemporary (${n})`,
-          contemporaryChipTitle: (y) => `Works published in ${y} or later`,
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
           spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
@@ -2666,10 +2652,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatEssay: 'వ్యాసం',
           formatAudio: 'ఆడియో',
           formatPhoto: 'ఫోటో',
-          quickAll: 'అన్నీ',
           savedChip: (n) => `సేవ్ చేసినవి (${n})`,
-          contemporaryChip: (n) => `సమకాలీనం (${n})`,
-          contemporaryChipTitle: (y) => `${y} లేదా ఆ తర్వాత ప్రచురించిన రచనలు`,
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
           spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
@@ -2981,7 +2964,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         category: 'all',
         format: 'all',
         savedOnly: false,
-        contemporaryOnly: false,
         sort: 'featured',
         visibleCount: PAGE_SIZE,
         filtered: BOOKS,
@@ -3013,7 +2995,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
         sortSelect: document.getElementById('sortSelect'),
-        quickChips: document.getElementById('quickChips'),
         formatChips: document.getElementById('formatChips'),
         subChips: document.getElementById('subChips'),
         resultsCount: document.getElementById('resultsCount'),
@@ -3302,7 +3283,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           u.search = '';
           if (state.lang === 'te') u.searchParams.set('lang', 'te');
           if (state.savedOnly) u.searchParams.set('saved', '1');
-          if (state.contemporaryOnly) u.searchParams.set('contemporary', '1');
           if (state.category !== 'all') {
             if (state.category.startsWith('group:')) {
               u.searchParams.set('cat', state.category.slice(6));
@@ -3419,35 +3399,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         });
         el.sortSelect.value = prevSort;
 
-        // Quick view chips (All Books + Reading List only — the 6 collections live in the visual grid below)
-        el.quickChips.innerHTML = '';
-        const allChip = document.createElement('button');
-        allChip.type = 'button';
-        allChip.className = 'chip';
-        allChip.dataset.cat = 'all';
-        allChip.textContent = t.quickAll;
-        allChip.setAttribute('aria-pressed', String(!state.savedOnly && state.category === 'all'));
-        el.quickChips.appendChild(allChip);
-
-        const savedChip = document.createElement('button');
-        savedChip.type = 'button';
-        savedChip.id = 'savedChip';
-        savedChip.className = 'chip chip-saved';
-        savedChip.dataset.savedToggle = '1';
-        savedChip.innerHTML = `<span aria-hidden="true">★ </span><span>${t.savedChip(state.bookmarks.size)}</span>`;
-        savedChip.setAttribute('aria-pressed', String(state.savedOnly));
-        el.quickChips.appendChild(savedChip);
-
-        const contemporaryChip = document.createElement('button');
-        contemporaryChip.type = 'button';
-        contemporaryChip.id = 'contemporaryChip';
-        contemporaryChip.className = 'chip';
-        contemporaryChip.dataset.contemporaryToggle = '1';
-        contemporaryChip.innerHTML = `<span aria-hidden="true">🕊 </span><span>${t.contemporaryChip(CONTEMPORARY_COUNT)}</span>`;
-        contemporaryChip.setAttribute('aria-pressed', String(state.contemporaryOnly));
-        contemporaryChip.title = t.contemporaryChipTitle(CONTEMPORARY_YEAR_THRESHOLD);
-        el.quickChips.appendChild(contemporaryChip);
-
         // Format chips (Books & Essays / Music & Audio / Photo Gallery) — a format
         // facet independent of subject category, per library-style classification
         el.formatChips.innerHTML = '';
@@ -3502,6 +3453,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           el.homeSelector.appendChild(tile);
         });
 
+        const savedDivider = document.createElement('span');
+        savedDivider.className = 'home-selector-divider';
+        savedDivider.setAttribute('aria-hidden', 'true');
+        el.homeSelector.appendChild(savedDivider);
+
+        const savedTile = document.createElement('button');
+        savedTile.type = 'button';
+        savedTile.id = 'savedChip';
+        savedTile.className = 'home-selector-tile home-selector-tile-saved';
+        savedTile.dataset.savedToggle = '1';
+        savedTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        savedTile.setAttribute('aria-pressed', String(state.savedOnly));
+        el.homeSelector.appendChild(savedTile);
+
         // Update open modal header if a book is currently open
         if (state.activeBook && el.previewDialog.open) {
           updateModalMeta(state.activeBook);
@@ -3528,7 +3493,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
-          if (state.contemporaryOnly && !(b.yearNum && b.yearNum >= CONTEMPORARY_YEAR_THRESHOLD)) return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
           if (groupNoSet !== null && !groupNoSet.has(b.no)) return false;
@@ -3823,14 +3787,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         el.resultsCount.innerHTML = t.showingCount(shown, totalFiltered, BOOKS.length);
         const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all'
-          || state.format !== 'all' || state.contemporaryOnly;
+          || state.format !== 'all';
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
 
-        // Badge counts the facets tucked inside the Filters panel (category, format,
-        // saved-only, contemporary) -- not the always-visible search box.
-        const activeFilterCount = (state.category !== 'all' ? 1 : 0) + (state.format !== 'all' ? 1 : 0)
-          + (state.savedOnly ? 1 : 0) + (state.contemporaryOnly ? 1 : 0);
+        // Badge counts the facets tucked inside the Filters panel -- just
+        // Format now that category lives in the selector and Saved/Reset
+        // live outside the panel entirely.
+        const activeFilterCount = state.format !== 'all' ? 1 : 0;
         el.filtersActiveBadge.hidden = activeFilterCount === 0;
         el.filtersActiveBadge.textContent = String(activeFilterCount);
         el.filtersToggleBtn.setAttribute(
@@ -3838,15 +3802,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           activeFilterCount > 0 ? `${t.filtersLabel} (${activeFilterCount})` : t.filtersLabel,
         );
 
-        // Sync chip pressed state & saved badge count
+        // Sync saved tile label/pressed state
         const savedChip = document.getElementById('savedChip');
         if (savedChip) {
-          savedChip.innerHTML = `<span aria-hidden="true">★ </span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+          savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
           savedChip.setAttribute('aria-pressed', String(state.savedOnly));
-        }
-        const contemporaryChip = document.getElementById('contemporaryChip');
-        if (contemporaryChip) {
-          contemporaryChip.setAttribute('aria-pressed', String(state.contemporaryOnly));
         }
         const activeChildGroupId =
           !state.savedOnly && state.category !== 'all' && !state.category.startsWith('group:')
@@ -3856,18 +3816,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           !state.savedOnly && state.category.startsWith('group:')
             ? state.category.slice(6)
             : activeChildGroupId;
-        el.quickChips.querySelectorAll('.chip[data-cat]').forEach((chip) => {
-          const isExact = !state.savedOnly && chip.dataset.cat === state.category;
-          chip.setAttribute('aria-pressed', String(isExact));
-        });
         el.formatChips.querySelectorAll('.chip[data-format]').forEach((chip) => {
           chip.setAttribute('aria-pressed', String(chip.dataset.format === state.format));
         });
 
-        // One selector, one active choice: Spotlight when no shelf is picked,
-        // else the matching shelf tile -- never both at once.
+        // One selector, one active choice: Spotlight when no shelf is picked
+        // and Saved isn't active, else the matching shelf tile -- never more
+        // than one pressed at a time.
         const spotlightTileEl = document.getElementById('homeSelectorSpotlight');
-        if (spotlightTileEl) spotlightTileEl.setAttribute('aria-pressed', String(!activeGroupId));
+        if (spotlightTileEl) spotlightTileEl.setAttribute('aria-pressed', String(!activeGroupId && !state.savedOnly));
         el.homeSelector.querySelectorAll('.home-selector-tile[data-group-id]').forEach((tile) => {
           tile.setAttribute('aria-pressed', String(Boolean(activeGroupId && tile.dataset.groupId === activeGroupId)));
         });
@@ -3879,8 +3836,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         // hidden rather than dangling an unrelated, unfiltered catalog dump
         // under a curated view; picking a shelf narrows that same grid to
         // just its own items instead of hiding it.
-        const showCollections = !state.savedOnly && state.query.trim() === '';
-        el.homeSection.hidden = !showCollections;
+        // The selector row itself (Spotlight / shelves / Saved) stays visible
+        // whenever there's no search, even while viewing Saved -- it's the
+        // nav bar for leaving Saved, not just a way into it.
+        const showSelector = state.query.trim() === '';
+        const showCollections = !state.savedOnly && showSelector;
+        el.homeSection.hidden = !showSelector;
         el.spotlightSection.hidden = !showCollections || Boolean(activeGroupId);
         el.collectionsSection.hidden = !showCollections || !activeGroupId;
         el.mainGridSection.hidden = showCollections && !activeGroupId;
@@ -4164,7 +4125,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         // Update saved chip count
         const savedChip = document.getElementById('savedChip');
-        if (savedChip) savedChip.innerHTML = `<span aria-hidden="true">★ </span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        if (savedChip) savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
 
         // Update modal bookmark button if open for this book
         if (state.activeBook && state.activeBook.no === bookNo && el.previewDialog.open) {
@@ -4514,6 +4475,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           applyFilterAndSort(true, 'push');
           return;
         }
+        const savedTile = e.target.closest('#savedChip');
+        if (savedTile) {
+          state.savedOnly = !state.savedOnly;
+          if (state.savedOnly) state.category = 'all';
+          applyFilterAndSort(true, 'push');
+          return;
+        }
         const tile = e.target.closest('.home-selector-tile[data-cat]');
         if (!tile) return;
         const targetCat = tile.dataset.cat;
@@ -4546,27 +4514,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         applyFilterAndSort(true, 'push');
       });
 
-      // Quick category chips & Reading List toggle
-      el.quickChips.addEventListener('click', (e) => {
-        const chip = e.target.closest('.chip');
-        if (!chip) return;
-        if (chip.dataset.savedToggle) {
-          state.savedOnly = !state.savedOnly;
-          if (state.savedOnly) state.category = 'all';
-          applyFilterAndSort(true, 'push');
-          return;
-        }
-        if (chip.dataset.contemporaryToggle) {
-          state.contemporaryOnly = !state.contemporaryOnly;
-          applyFilterAndSort(true, 'push');
-          return;
-        }
-        state.savedOnly = false;
-        state.contemporaryOnly = false;
-        state.category = chip.dataset.cat;
-        applyFilterAndSort(true, 'push');
-      });
-
       // Format chips (Books & Essays / Music & Audio / Photo Gallery)
       el.formatChips.addEventListener('click', (e) => {
         const chip = e.target.closest('.chip');
@@ -4582,7 +4529,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.category = 'all';
         state.format = 'all';
         state.savedOnly = false;
-        state.contemporaryOnly = false;
         el.searchInput.value = '';
         applyFilterAndSort(true, 'push');
       });
@@ -4645,7 +4591,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             state.lang = langParam;
           }
           state.savedOnly = params.get('saved') === '1';
-          state.contemporaryOnly = params.get('contemporary') === '1';
           const catParam = params.get('cat');
           state.category = catParam ? resolveCategoryParam(catParam) : 'all';
           const qParam = params.get('q') || '';
