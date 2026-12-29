@@ -1140,8 +1140,12 @@
     .spotlight-grid { margin-bottom: 0; }
     .spotlight-empty { color: var(--text-muted); font-size: 0.92rem; padding: 1rem 0; }
 
-    .cover-play-overlay {
+    /* Small per-format badge on the cover corner -- a different motif for
+       audio/essay/photo items so a grid can be scanned by format, not just
+       by the category icon/color (which signals genre, not format). */
+    .cover-format-overlay {
       position: absolute;
+      z-index: 2;
       bottom: 10px;
       right: 10px;
       width: 30px;
@@ -1155,8 +1159,6 @@
       font-size: 0.8rem;
       backdrop-filter: blur(2px);
     }
-
-    .book-cover.cover-has-audio { position: relative; }
 
     .preview-media {
       display: flex;
@@ -3142,6 +3144,16 @@
         compass: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
       };
 
+      // The category icon above signals genre (same icon for a book, essay,
+      // or recording in "Stories"); this corner badge signals format instead,
+      // so audio/essay/photo items read differently from a plain book at a
+      // glance.
+      const FORMAT_OVERLAY_ICONS = {
+        audio: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5l4.8 4V6l-4.8 4H4z" fill="currentColor" stroke="none"/><path d="M16.2 9a4.2 4.2 0 0 1 0 6"/><path d="M18.8 6.4a8 8 0 0 1 0 11.2"/></svg>',
+        essay: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 16.5h8M8 9.5h3"/></svg>',
+        photo: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M3 16l5-4.5 4 3.3 4-3.8 5 4.5"/></svg>',
+      };
+
       const CATEGORY_COVER_THEMES = {
         'Jnana Yoga': ['#1f3a60', '#12233d', 'lotus'],
         'Bhakti Yoga': ['#a63718', '#6e200b', 'flame'],
@@ -3798,13 +3810,13 @@
           spotBadge.textContent = '✨';
           top.append(spotBadge);
         }
-        if (book.contentFormat === 'audio' && book.mediaUrl) {
-          coverBtn.classList.add('cover-has-audio');
-          const playOverlay = document.createElement('span');
-          playOverlay.className = 'cover-play-overlay';
-          playOverlay.setAttribute('aria-hidden', 'true');
-          playOverlay.textContent = '▶';
-          coverBtn.append(playOverlay);
+        const showsFormatOverlay = book.contentFormat === 'essay' || book.contentFormat === 'photo' || book.contentFormat === 'audio';
+        if (showsFormatOverlay) {
+          const formatOverlay = document.createElement('span');
+          formatOverlay.className = 'cover-format-overlay';
+          formatOverlay.setAttribute('aria-hidden', 'true');
+          formatOverlay.innerHTML = FORMAT_OVERLAY_ICONS[book.contentFormat];
+          coverBtn.append(formatOverlay);
         }
 
         const titles = document.createElement('div');
