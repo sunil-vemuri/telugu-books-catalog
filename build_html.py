@@ -716,6 +716,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-align: center;
     }
 
+    /* The 8 shelf tiles share one label height (tallest label's 3 lines)
+       so shorter two-line names don't leave their tile visibly shorter --
+       Spotlight and Saved are deliberately exempt, they're a different kind
+       of choice and reading shorter is fine. */
+    .home-selector-tile[data-group-id] .home-selector-label {
+      display: flex;
+      align-items: center;
+      min-height: 3.66em;
+    }
+
     .home-selector-divider {
       width: 1px;
       align-self: stretch;
@@ -904,23 +914,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .reset-filters-btn {
       appearance: none;
+      flex-shrink: 0;
       border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--accent);
       font-family: var(--font-telugu);
       font-size: 0.85rem;
       font-weight: 600;
-      padding: 5px 12px;
+      min-block-size: 44px;
+      padding: 5px 14px;
       border-radius: 999px;
       cursor: pointer;
       display: none;
     }
 
+    /* Lives in the same flex row as search + Filters, so appearing/
+       disappearing only reflows that row's own width, never the page's
+       vertical layout below the sticky controls bar. */
     .reset-filters-btn.visible {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 10px;
     }
 
     .reset-filters-btn:hover {
@@ -1911,6 +1925,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .intro-card[open] {
         padding: 10px 13px;
       }
+      .reset-filters-label {
+        display: none;
+      }
+      .reset-filters-btn.visible {
+        padding: 5px 11px;
+      }
       .filters-toggle-btn {
         padding: 10px 12px;
       }
@@ -2058,9 +2078,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span id="filtersToggleLabel"></span>
           <span id="filtersActiveBadge" class="filters-active-badge" hidden>0</span>
         </button>
-      </div>
 
-      <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
+        <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
+      </div>
 
       <div id="filtersPanel" class="filters-panel" hidden>
         <div class="chips-row">
@@ -2592,7 +2612,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             filtered === total
               ? `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${total.toLocaleString()}</strong> items`
               : `Showing <strong>${shown.toLocaleString()}</strong> of <strong>${filtered.toLocaleString()}</strong> matching items (${total.toLocaleString()} total)`,
-          resetFilters: '✕ Reset filters',
+          resetFilters: 'Reset filters',
           filtersLabel: 'Filters',
           pagesLabel: (p) => `${p.toLocaleString()} pages`,
           sizeLabel: (s) => `${s} MB`,
@@ -2698,7 +2718,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             filtered === total
               ? `మొత్తం <strong>${total.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి`
               : `సరిపోలిన <strong>${filtered.toLocaleString()}</strong> అంశాలలో <strong>${shown.toLocaleString()}</strong> చూపబడుతున్నాయి (మొత్తం ${total.toLocaleString()})`,
-          resetFilters: '✕ ఫిల్టర్లు తొలగించు',
+          resetFilters: 'ఫిల్టర్లు తొలగించు',
           filtersLabel: 'ఫిల్టర్లు',
           pagesLabel: (p) => `${p.toLocaleString()} పేజీలు`,
           sizeLabel: (s) => `${s} MB`,
@@ -3374,7 +3394,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.introSummary.innerHTML = t.introSummary();
         el.introSource.innerHTML = t.introSource(CREDITED_SOURCE_LABELS);
         el.searchInput.placeholder = t.searchPlaceholder;
-        el.resetFiltersBtn.textContent = t.resetFilters;
+        el.resetFiltersBtn.innerHTML = `<span aria-hidden="true">✕</span><span class="reset-filters-label">${t.resetFilters}</span>`;
+        el.resetFiltersBtn.setAttribute('aria-label', t.resetFilters);
         el.filtersToggleLabel.textContent = t.filtersLabel;
         el.emptyTitle.textContent = t.emptyTitle;
         el.emptyHint.textContent = t.emptyHint;
