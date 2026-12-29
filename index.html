@@ -563,222 +563,67 @@
       flex-shrink: 0;
     }
 
-    /* Visual 6-Card Collection Showcase */
     .collections-showcase {
       margin-bottom: 20px;
     }
 
-    .collections-sub {
-      margin: 0 0 10px;
-      font-size: calc(0.84rem * var(--text-scale));
-      color: var(--text-soft);
-    }
-
-    .collections-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    /* Collapsed stand-in for the grid once a shelf is picked -- keeps the
-       8 big shelf cards from permanently eating vertical space once you've
-       already drilled into one of them; the sub-category chips below take
-       over as the active picker from here. */
-    .collections-breadcrumb {
+    /* One horizontal row merges Spotlight and the 8 collection shelves into
+       a single selector -- picking among them is one decision, not two
+       separate systems (a home-tab choice, then an 8-card grid to scan). */
+    .home-selector {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 8px 10px 8px 8px;
-      margin-bottom: 14px;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 2px 0 16px;
+      scrollbar-width: thin;
     }
 
-    .collections-breadcrumb-art {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 6px;
-      flex-shrink: 0;
-    }
-
-    .collections-breadcrumb-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .collections-breadcrumb-title {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: calc(0.95rem * var(--text-scale));
-      color: var(--text);
-    }
-
-    .collections-breadcrumb-count {
-      font-size: calc(0.8rem * var(--text-scale));
-      color: var(--text-soft);
-    }
-
-    .collections-breadcrumb-change {
+    .home-selector-tile {
       appearance: none;
       flex-shrink: 0;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--accent);
-      font-family: var(--font-telugu);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .collections-breadcrumb-change:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-    }
-
-    .collection-card {
-      appearance: none;
-      width: 100%;
-      text-align: left;
-      background: var(--surface-warm);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px 12px 12px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-    }
-
-    .collection-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--accent-border);
-      background: var(--surface);
-    }
-
-    .collection-card.collection-empty {
-      opacity: 0.45;
-    }
-
-    .collection-card.collection-empty:hover {
-      transform: none;
-      opacity: 0.6;
-    }
-
-    .collection-card[aria-pressed="true"] {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 2px rgba(166, 58, 23, 0.2), var(--shadow-md);
-    }
-
-    .collection-card[aria-pressed="true"] .collection-art-wrap {
-      border-color: var(--accent-border);
-    }
-
-    .collection-card[aria-pressed="true"] .collection-title {
-      color: var(--accent);
-    }
-
-    .collection-art-wrap {
-      width: 92px;
-      height: 92px;
-      flex-shrink: 0;
-      border-radius: 10px;
-      background: #faf6f0;
-      border: 1px solid var(--border);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-
-    .collection-art {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.22s ease;
-    }
-
-    .collection-card:hover .collection-art {
-      transform: scale(1.05);
-    }
-
-    .collection-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .collection-title {
-      font-family: var(--font-display);
-      font-size: calc(1.0rem * var(--text-scale));
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text);
-      transition: color 0.14s ease;
-    }
-
-    .collection-card:hover .collection-title {
-      color: var(--accent);
-    }
-
-    .collection-topics {
-      font-family: var(--font-telugu);
-      font-size: calc(0.8rem * var(--text-scale));
-      line-height: 1.42;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .collection-count {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      margin-top: 2px;
-      font-size: calc(0.78rem * var(--text-scale));
-      font-weight: 700;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
+      gap: 9px;
+      padding: 6px 16px 6px 6px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-telugu);
+      font-weight: 600;
+      font-size: calc(0.88rem * var(--text-scale));
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
     }
 
-    .collection-count-arrow {
+    .home-selector-tile:hover {
+      border-color: var(--accent-border);
+      background: var(--bg-subtle);
+    }
+
+    .home-selector-tile[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
       color: var(--accent);
-      transition: transform 0.15s ease;
     }
 
-    .collection-card:hover .collection-count-arrow {
-      transform: translateX(3px);
+    .home-selector-tile-spotlight {
+      padding-left: 14px;
     }
 
-    @media (max-width: 980px) {
-      .collections-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+    .home-selector-icon {
+      font-size: 1.05rem;
+      line-height: 1;
     }
 
-    @media (max-width: 600px) {
-      .collections-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .collection-art-wrap {
-        width: 78px;
-        height: 78px;
-      }
+    .home-selector-art {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #faf6f0;
     }
 
     .sub-chips {
@@ -2020,10 +1865,7 @@
         transition-duration: 0.01ms !important;
       }
       .book-card:hover,
-      .book-card:hover .book-cover,
-      .collection-card:hover,
-      .collection-card:hover .collection-art,
-      .collection-card:hover .collection-count-arrow {
+      .book-card:hover .book-cover {
         transform: none;
       }
     }
@@ -2031,7 +1873,7 @@
     /* High Contrast / Forced Colors Mode support */
     @media (forced-colors: active) {
       .chip[aria-pressed="true"],
-      .collection-card[aria-pressed="true"],
+      .home-selector-tile[aria-pressed="true"],
       .lang-btn[aria-pressed="true"],
       .size-btn[aria-pressed="true"],
       .btn-bookmark[aria-pressed="true"] {
@@ -2040,8 +1882,7 @@
       }
       .book-card,
       .book-cover,
-      .collection-card,
-      .collection-art-wrap,
+      .home-selector-tile,
       .intro-card,
       .search-input,
       .control-select {
@@ -2143,24 +1984,14 @@
   <main>
     <div class="container">
       <div id="homeSection" class="home-section" hidden>
+        <div id="homeSelector" class="home-selector" role="group" aria-label="Spotlight and collections"></div>
+
         <div id="spotlightSection" class="spotlight-section">
-          <h2 id="spotlightHeading" class="section-heading">✨ <span id="spotlightHeadingLabel"></span></h2>
           <p id="spotlightSub" class="spotlight-sub"></p>
           <div id="spotlightGrid" class="books-grid spotlight-grid"></div>
         </div>
 
-        <div id="collectionsSection" class="collections-showcase">
-          <h2 id="collectionsHeading" class="section-heading">📚 <span id="collectionsHeadingLabel"></span></h2>
-          <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
-          <div id="collectionsBreadcrumb" class="collections-breadcrumb" hidden>
-            <img id="collectionsBreadcrumbArt" class="collections-breadcrumb-art" alt="" width="40" height="40" decoding="async">
-            <div class="collections-breadcrumb-info">
-              <span id="collectionsBreadcrumbTitle" class="collections-breadcrumb-title"></span>
-              <span id="collectionsBreadcrumbCount" class="collections-breadcrumb-count"></span>
-            </div>
-            <button type="button" id="collectionsBreadcrumbChange" class="collections-breadcrumb-change"></button>
-          </div>
-          <div id="collectionsGrid" class="collections-grid"></div>
+        <div id="collectionsSection" class="collections-showcase" hidden>
           <div id="subChips" class="sub-chips" role="group" aria-label="Sub-categories" hidden></div>
           <div id="categoryNote" class="category-note" hidden></div>
         </div>
@@ -2623,9 +2454,6 @@
           },
           skipToBooks: 'Skip to results',
           homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
-          collectionsSub: (cats, groups) => `${groups} curated shelves across ${cats} categories`,
-          collectionCount: (n) => `${n.toLocaleString()} items`,
-          changeShelf: '⇄ All collections',
           booksHeading: 'Catalog Results',
           textSizeLabel: 'Text size',
           searchLabel: 'Search by title, author, publisher, or topic',
@@ -2646,7 +2474,6 @@
           spotlightBadgeAria: 'Spotlighted pick',
           spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
           spotlightHeading: 'Spotlight',
-          collectionsHeading: 'Browse by Collection',
           allInGroup: (name, n) => `All ${name} (${n})`,
           moreDesc: 'More',
           lessDesc: 'Less',
@@ -2738,9 +2565,6 @@
           },
           skipToBooks: 'ఫలితాలకు వెళ్ళండి',
           homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
-          collectionsSub: (cats, groups) => `${cats} విభాగాలను ${groups} ప్రధాన విభాగాలుగా అమర్చాము`,
-          collectionCount: (n) => `${n.toLocaleString()} అంశాలు`,
-          changeShelf: '⇄ అన్ని విభాగాలు',
           booksHeading: 'జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
           searchLabel: 'పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
@@ -2761,7 +2585,6 @@
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
           spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
           spotlightHeading: 'ప్రత్యేక వీక్షణం',
-          collectionsHeading: 'విభాగాల వారీగా చూడండి',
           allInGroup: (name, n) => `అన్ని ${name} (${n})`,
           moreDesc: 'మరిన్ని',
           lessDesc: 'తక్కువ',
@@ -2991,34 +2814,6 @@
         GROUP_BY_ID.set(g.id, g);
       });
 
-      // Collection counts respond to the active format filter (Books & Essays /
-      // Music & Audio / Photo Gallery), not just subject category — otherwise
-      // switching format leaves the "Browse by Collection" showcase looking inert.
-      function computeGroupCount(g) {
-        if (state.format === 'all') return g.count;
-        const fmt = FORMAT_INFO[state.format];
-        let n = 0;
-        for (const b of BOOKS) {
-          const inGroup = g.noSet ? g.noSet.has(b.no) : g.indexSet.has(b.catIdx);
-          if (inGroup && fmt.matches(b.contentFormat)) n++;
-        }
-        return n;
-      }
-
-      function refreshCollectionCounts() {
-        const t = STRINGS[state.lang];
-        el.collectionsGrid.querySelectorAll('.collection-card').forEach((card) => {
-          const g = GROUP_BY_ID.get(card.dataset.groupId);
-          if (!g) return;
-          const n = computeGroupCount(g);
-          const countSpan = card.querySelector('.collection-count');
-          if (countSpan) {
-            countSpan.innerHTML = `<span>${t.collectionCount(n)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
-          }
-          card.classList.toggle('collection-empty', n === 0);
-        });
-      }
-
       function resolveCategoryParam(val) {
         if (!val || val === 'all') return 'all';
         const trimmed = val.trim();
@@ -3110,19 +2905,11 @@
         skipLink: document.getElementById('skipLink'),
         brandHomeLink: document.getElementById('brandHomeLink'),
         homeSection: document.getElementById('homeSection'),
-        spotlightHeadingLabel: document.getElementById('spotlightHeadingLabel'),
-        collectionsHeadingLabel: document.getElementById('collectionsHeadingLabel'),
+        homeSelector: document.getElementById('homeSelector'),
         spotlightSection: document.getElementById('spotlightSection'),
         spotlightSub: document.getElementById('spotlightSub'),
         spotlightGrid: document.getElementById('spotlightGrid'),
         collectionsSection: document.getElementById('collectionsSection'),
-        collectionsSub: document.getElementById('collectionsSub'),
-        collectionsGrid: document.getElementById('collectionsGrid'),
-        collectionsBreadcrumb: document.getElementById('collectionsBreadcrumb'),
-        collectionsBreadcrumbArt: document.getElementById('collectionsBreadcrumbArt'),
-        collectionsBreadcrumbTitle: document.getElementById('collectionsBreadcrumbTitle'),
-        collectionsBreadcrumbCount: document.getElementById('collectionsBreadcrumbCount'),
-        collectionsBreadcrumbChange: document.getElementById('collectionsBreadcrumbChange'),
         categoryNote: document.getElementById('categoryNote'),
         booksHeading: document.getElementById('booksHeading'),
         textSizeGroup: document.getElementById('textSizeGroup'),
@@ -3505,9 +3292,6 @@
         el.brandHomeLink.setAttribute('aria-label', t.homeLinkAria);
         el.brandHomeLink.title = t.homeLinkAria;
         el.spotlightSub.textContent = t.spotlightSub;
-        el.spotlightHeadingLabel.textContent = t.spotlightHeading;
-        el.collectionsHeadingLabel.textContent = t.collectionsHeading;
-        el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length, CATEGORY_GROUPS.length);
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
         el.searchLabel.textContent = t.searchLabel;
@@ -3642,47 +3426,36 @@
           el.formatChips.appendChild(chip);
         });
 
-        // Visual 6-card Collection Showcase
-        el.collectionsGrid.innerHTML = '';
-        CATEGORY_GROUPS.forEach((g) => {
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.className = 'collection-card';
-          card.dataset.cat = `group:${g.id}`;
-          card.dataset.groupId = g.id;
-          card.setAttribute('aria-pressed', 'false');
-          const groupCountInit = computeGroupCount(g);
-          card.classList.toggle('collection-empty', groupCountInit === 0);
+        // One horizontal selector: Spotlight first, then the 8 collection
+        // shelves -- a single mechanism instead of a tab choice plus a
+        // separate 8-card grid further down the page.
+        el.homeSelector.innerHTML = '';
+        const spotlightTile = document.createElement('button');
+        spotlightTile.type = 'button';
+        spotlightTile.id = 'homeSelectorSpotlight';
+        spotlightTile.className = 'home-selector-tile home-selector-tile-spotlight';
+        spotlightTile.setAttribute('aria-pressed', 'false');
+        spotlightTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">✨</span><span>${t.spotlightHeading}</span>`;
+        el.homeSelector.appendChild(spotlightTile);
 
-          const artWrap = document.createElement('span');
-          artWrap.className = 'collection-art-wrap';
+        CATEGORY_GROUPS.forEach((g) => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'home-selector-tile';
+          tile.dataset.cat = `group:${g.id}`;
+          tile.dataset.groupId = g.id;
+          tile.setAttribute('aria-pressed', 'false');
           const img = document.createElement('img');
-          img.className = 'collection-art';
+          img.className = 'home-selector-art';
           img.src = g.art;
           img.alt = '';
-          img.width = 92;
-          img.height = 92;
+          img.width = 30;
+          img.height = 30;
           img.decoding = 'async';
-          artWrap.append(img);
-
-          const info = document.createElement('span');
-          info.className = 'collection-info';
-
-          const titleSpan = document.createElement('span');
-          titleSpan.className = 'collection-title';
-          titleSpan.textContent = state.lang === 'te' ? g.te : g.en;
-
-          const topicsSpan = document.createElement('span');
-          topicsSpan.className = 'collection-topics';
-          topicsSpan.textContent = state.lang === 'te' ? g.topicsTe : g.topicsEn;
-
-          const countSpan = document.createElement('span');
-          countSpan.className = 'collection-count';
-          countSpan.innerHTML = `<span>${t.collectionCount(groupCountInit)}</span><span class="collection-count-arrow" aria-hidden="true">→</span>`;
-
-          info.append(titleSpan, topicsSpan, countSpan);
-          card.append(artWrap, info);
-          el.collectionsGrid.appendChild(card);
+          const label = document.createElement('span');
+          label.textContent = state.lang === 'te' ? g.te : g.en;
+          tile.append(img, label);
+          el.homeSelector.appendChild(tile);
         });
 
         // Update open modal header if a book is currently open
@@ -3768,7 +3541,6 @@
         state.filtered = sorted;
         if (resetPage) state.visibleCount = PAGE_SIZE;
         renderBooks();
-        refreshCollectionCounts();
         syncUrl(historyMode);
       }
 
@@ -4022,15 +3794,6 @@
           activeFilterCount > 0 ? `${t.filtersLabel} (${activeFilterCount})` : t.filtersLabel,
         );
 
-        // Highlights strip, Browse-by-Collection shelves, and the full results
-        // grid are all one continuous page now (hidden together only during
-        // search or Reading List) -- no tab to pick between them first.
-        const showCollections = !state.savedOnly && state.query.trim() === '';
-        el.homeSection.hidden = !showCollections;
-        el.spotlightSection.hidden = !showCollections;
-        el.collectionsSection.hidden = !showCollections;
-        renderSpotlightSection();
-
         // Sync chip pressed state & saved badge count
         const savedChip = document.getElementById('savedChip');
         if (savedChip) {
@@ -4056,25 +3819,27 @@
         el.formatChips.querySelectorAll('.chip[data-format]').forEach((chip) => {
           chip.setAttribute('aria-pressed', String(chip.dataset.format === state.format));
         });
-        el.collectionsGrid.querySelectorAll('.collection-card[data-group-id]').forEach((card) => {
-          card.setAttribute('aria-pressed', String(Boolean(activeGroupId && card.dataset.groupId === activeGroupId)));
+
+        // One selector, one active choice: Spotlight when no shelf is picked,
+        // else the matching shelf tile -- never both at once.
+        const spotlightTileEl = document.getElementById('homeSelectorSpotlight');
+        if (spotlightTileEl) spotlightTileEl.setAttribute('aria-pressed', String(!activeGroupId));
+        el.homeSelector.querySelectorAll('.home-selector-tile[data-group-id]').forEach((tile) => {
+          tile.setAttribute('aria-pressed', String(Boolean(activeGroupId && tile.dataset.groupId === activeGroupId)));
         });
 
-        // Once a shelf is picked, the full 8-card grid has done its job (helping
-        // you choose) -- collapse it to a one-line breadcrumb so the sub-category
-        // chips and results take over as the active picker, instead of showing
-        // the whole picker UI stacked on top of itself forever.
-        const breadcrumbGroup = activeGroupId && GROUP_BY_ID.has(activeGroupId) ? GROUP_BY_ID.get(activeGroupId) : null;
-        el.collectionsGrid.hidden = Boolean(breadcrumbGroup);
-        el.collectionsBreadcrumb.hidden = !breadcrumbGroup;
-        if (breadcrumbGroup) {
-          el.collectionsBreadcrumbArt.src = breadcrumbGroup.art;
-          el.collectionsBreadcrumbTitle.textContent = state.lang === 'te' ? breadcrumbGroup.te : breadcrumbGroup.en;
-          el.collectionsBreadcrumbCount.textContent = t.collectionCount(computeGroupCount(breadcrumbGroup));
-          el.collectionsBreadcrumbChange.textContent = t.changeShelf;
-        }
+        // Highlights strip, Browse-by-Collection shelves, and the full results
+        // grid are all one continuous page now (hidden together only during
+        // search or Reading List); within it, picking a shelf swaps the curated
+        // Spotlight strip for that shelf's sub-category chips -- one active
+        // choice from the merged selector, not two sections stacked forever.
+        const showCollections = !state.savedOnly && state.query.trim() === '';
+        el.homeSection.hidden = !showCollections;
+        el.spotlightSection.hidden = !showCollections || Boolean(activeGroupId);
+        el.collectionsSection.hidden = !showCollections || !activeGroupId;
+        renderSpotlightSection();
 
-        // Render 1-click sub-category pills directly BELOW the 6 illustrated Collection Cards
+        // Render 1-click sub-category pills directly BELOW the home selector
         // Rebuilding destroys and recreates every chip, which would otherwise
         // silently drop keyboard focus on each click -- restore it afterward.
         const subChipsHadFocus = document.activeElement && el.subChips.contains(document.activeElement);
@@ -4123,7 +3888,10 @@
           }
         } else {
           el.subChips.hidden = true;
-          if (subChipsHadFocus) el.collectionsBreadcrumbChange.focus();
+          if (subChipsHadFocus) {
+            const spotlightTileFocus = document.getElementById('homeSelectorSpotlight');
+            if (spotlightTileFocus) spotlightTileFocus.focus();
+          }
         }
 
         // Render 1-sentence bilingual orientation note when a specific sub-category is selected
@@ -4690,20 +4458,27 @@
         handleSearchChange(false);
       });
 
-      // Visual 6-card Collection Showcase clicks (in-place toggle, no jarring scroll jump)
-      el.collectionsGrid.addEventListener('click', (e) => {
-        const card = e.target.closest('.collection-card[data-cat]');
-        if (!card) return;
-        const targetCat = card.dataset.cat;
+      // Home selector: Spotlight + 8 collection shelves, one merged row.
+      // Tiles are never rebuilt on click (only re-rendered on language
+      // switch), so the browser keeps keyboard focus on whichever tile was
+      // just activated -- no manual focus-restoration needed here.
+      el.homeSelector.addEventListener('click', (e) => {
+        const spotlightTile = e.target.closest('#homeSelectorSpotlight');
+        if (spotlightTile) {
+          state.savedOnly = false;
+          state.category = 'all';
+          el.categorySelect.value = 'all';
+          applyFilterAndSort(true, 'push');
+          return;
+        }
+        const tile = e.target.closest('.home-selector-tile[data-cat]');
+        if (!tile) return;
+        const targetCat = tile.dataset.cat;
         const alreadyActive = !state.savedOnly && state.category === targetCat;
         state.savedOnly = false;
         state.category = alreadyActive ? 'all' : targetCat;
         el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
-        // The clicked card just got hidden (grid collapses to the breadcrumb),
-        // which would otherwise silently drop keyboard focus to <body>.
-        if (!el.collectionsGrid.hidden) return;
-        el.collectionsBreadcrumbChange.focus();
       });
 
       // Sub-category drilldown chips
@@ -4713,13 +4488,6 @@
         state.savedOnly = false;
         state.category = chip.dataset.cat;
         el.categorySelect.value = state.category;
-        applyFilterAndSort(true, 'push');
-      });
-
-      // Collapsed-breadcrumb "back to all shelves" -- re-expands the 8-card grid
-      el.collectionsBreadcrumbChange.addEventListener('click', () => {
-        state.category = 'all';
-        el.categorySelect.value = 'all';
         applyFilterAndSort(true, 'push');
       });
 
