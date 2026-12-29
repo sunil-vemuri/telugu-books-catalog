@@ -2811,7 +2811,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           topicsEn: 'Vedas, Upanishads, Vedangas, Upavedas, Dharma',
           topicsTe: 'వేదాలు, ఉపనిషత్తులు, వేదాంగాలు, ఉపవేదాలు, ధర్మం',
           art: 'collections/vedas.jpg',
-          cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma'],
+          cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma', 'Language & Proverbs', 'Language & Grammar'],
         },
         {
           id: 'literature',
@@ -2820,7 +2820,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           topicsEn: 'Poets, Stories, Shatakalu, Dramas, Kavyalu',
           topicsTe: 'కవులు, కథలు, శతకాలు, నాటకాలు, కావ్యాలు',
           art: 'collections/literature.jpg',
-          cats: ['Poets', 'Stories', 'Essays & Criticism', 'Shatakalu (Century Verses)', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)'],
+          cats: ['Poets', 'Stories', 'Essays & Criticism', 'Shatakalu (Century Verses)', 'Quotes & Aphorisms', 'Dramas & Plays', 'Poetry & Classics (Kavyalu)', 'Novels', 'Humor & Satire'],
         },
         {
           id: 'music',
@@ -2847,7 +2847,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           topicsEn: 'History, Science, Women, Personality & Awareness',
           topicsTe: 'చరిత్ర, విజ్ఞానం, మహిళలు, వ్యక్తిత్వ వికాసం',
           art: 'collections/society.jpg',
-          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development'],
+          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Magazines & Periodicals', 'Art & Illustration', 'Travel Writing', 'Cooking', 'Conference Proceedings', 'Children'],
+        },
+        {
+          id: 'recordings',
+          en: 'Radio, Recordings & Performing Arts',
+          te: 'రేడియో, రికార్డింగులు & ప్రదర్శనలు',
+          topicsEn: 'All India Radio broadcasts, stage & concert recordings, harikatha, interviews',
+          topicsTe: 'ఆకాశవాణి ప్రసారాలు, వేదిక & కచేరీ రికార్డింగులు, హరికథ, ఇంటర్వ్యూలు',
+          art: 'collections/saints.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover (radio/stage themed)
+          cats: [
+            'AIR songs / devotional & lalita geetalu', 'AIR radio dramas', 'AIR devotional programs',
+            'AIR classical (Carnatic) music broadcasts', 'AIR personality-profile/interview programs',
+            'AIR miscellaneous/literary programs', 'Stage-drama (rangasthalam) performer recordings',
+            'AIR musical/literary features (roopakam)', 'Classical (Carnatic) music recital collection',
+            'Lalita Sangeetam (light classical) songs - classic collection',
+            'Interview features (audio/video) with named individuals', 'Folk & Performing Arts',
+            "AIR children's programs", '78-rpm gramophone recordings', 'Harikatha (storytelling) performer archive',
+            'AIR harikatha (storytelling) broadcasts', 'Audiobook readings of literary works', 'AIR folk programs',
+            'Folk songs', "Children's story readings (audio)", 'Music', "AIR 'Sabdalaya' stage-drama recordings",
+            'Lalita Sangeetam (light classical) song collection', "Children's songs",
+          ],
         },
         {
           id: 'children',
