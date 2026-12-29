@@ -564,6 +564,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: calc(0.94rem * var(--text-scale));
       font-weight: 500;
       cursor: pointer;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .control-select:focus {
@@ -572,13 +575,29 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 0 0 0 3px rgba(166, 58, 23, 0.14);
     }
 
-    /* Quick filter pills (All Books & Reading List only) */
-    .quick-chips {
+    /* Quick-view pills and format pills share one horizontally-scrollable row,
+       separated by a divider, instead of stacking as two full rows. */
+    .chips-row {
       display: flex;
-      gap: 7px;
+      align-items: center;
+      gap: 10px;
       overflow-x: auto;
       padding: 10px 0 2px;
       scrollbar-width: thin;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .chip-divider {
+      width: 1px;
+      align-self: stretch;
+      min-height: 24px;
+      background: var(--border);
+      flex-shrink: 0;
     }
 
     /* Visual 6-Card Collection Showcase */
@@ -1245,10 +1264,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .book-cover.cover-has-audio { position: relative; }
-
-    .format-chips {
-      margin-top: 4px;
-    }
 
     .preview-media {
       display: flex;
@@ -1979,7 +1994,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         gap: 4px;
       }
       .controls-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+      }
+      .search-wrap {
+        grid-column: 1 / -1;
       }
       .books-grid {
         grid-template-columns: 1fr;
@@ -2138,8 +2156,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
 
-      <div id="quickChips" class="quick-chips" role="group" aria-label="Quick views"></div>
-      <div id="formatChips" class="quick-chips format-chips" role="group" aria-label="Browse by format"></div>
+      <div class="chips-row">
+        <div id="quickChips" class="chip-group" role="group" aria-label="Quick views"></div>
+        <span class="chip-divider" aria-hidden="true"></span>
+        <div id="formatChips" class="chip-group" role="group" aria-label="Browse by format"></div>
+      </div>
     </div>
   </search>
 
