@@ -403,32 +403,40 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: var(--shadow-sm);
     }
 
-    /* Intro & Source Attribution Banner */
-    .intro-band {
-      background: var(--bg);
-      padding: 14px 0 6px;
+    /* Intro & Source Attribution -- folded into the header as a slim, muted
+       disclosure line (collapsed by default) rather than its own bordered
+       banner, since its content otherwise duplicates the subtitle above it. */
+    .intro-card {
+      margin-top: 2px;
     }
 
-    .intro-card {
+    .intro-card[open] {
       background: var(--surface-warm);
       border: 1px solid var(--border);
       border-left: 3.5px solid var(--accent);
       border-radius: var(--radius-md);
       padding: 10px 18px;
       box-shadow: var(--shadow-sm);
+      margin-top: 10px;
     }
 
     .intro-summary-line {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
       cursor: pointer;
       list-style: none;
-      font-size: calc(0.88rem * var(--text-scale));
+      font-size: calc(0.82rem * var(--text-scale));
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 2px 0;
+    }
+
+    .intro-card[open] .intro-summary-line {
+      display: flex;
+      justify-content: space-between;
       font-weight: 600;
       color: var(--text);
-      padding: 4px 0;
     }
 
     .intro-summary-line::-webkit-details-marker {
@@ -1986,12 +1994,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .container {
         padding: 0 14px;
       }
-      .intro-band {
-        padding: 10px 0 4px;
-      }
-      .intro-card {
+      .intro-card[open] {
         padding: 10px 13px;
-        gap: 4px;
       }
       .controls-grid {
         grid-template-columns: 1fr 1fr;
@@ -2108,9 +2112,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
     </div>
-  </header>
-
-  <div class="intro-band">
     <div class="container">
       <details class="intro-card" id="introCard">
         <summary class="intro-summary-line">
@@ -2123,7 +2124,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </details>
     </div>
-  </div>
+  </header>
 
   <search class="controls-bar">
     <div class="container">
@@ -2680,7 +2681,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.en}</a>` : l;
               })
               .join(', ');
-            return `Search by Telugu or English title, author, or topic, then open any item to read, listen, or view it directly in your browser — nothing to download. Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a>${extra ? `, and ${extra}` : ''}.`;
+            return `Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a>${extra ? `, and ${extra}` : ''}.`;
           },
           skipToBooks: 'Skip to results',
           homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
@@ -2796,7 +2797,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 return info ? `<a href="${info.url}" target="_blank" rel="noopener noreferrer">${info.te}</a>` : l;
               })
               .join(', ');
-            return `తెలుగు లేదా ఇంగ్లీష్ పేరు, రచయిత లేదా విభాగంతో వెదకి, ఏదైనా అంశాన్ని తెరిచి నేరుగా బ్రౌజర్‌లోనే చదవండి, వినండి లేదా చూడండి — డౌన్‌లోడ్ అవసరం లేదు. ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది.`;
+            return `ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది.`;
           },
           skipToBooks: 'ఫలితాలకు వెళ్ళండి',
           homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
