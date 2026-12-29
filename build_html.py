@@ -541,7 +541,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     .filters-panel-selects {
       display: grid;
-      grid-template-columns: minmax(180px, 1fr) minmax(170px, 0.85fr);
+      grid-template-columns: minmax(170px, 0.6fr);
       gap: 10px;
       padding-top: 12px;
     }
@@ -2062,11 +2062,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div id="filtersPanel" class="filters-panel" hidden>
         <div class="filters-panel-selects">
           <div>
-            <label for="categorySelect" id="categoryLabel" class="visually-hidden">Filter by category</label>
-            <select id="categorySelect" class="control-select"></select>
-          </div>
-
-          <div>
             <label for="sortSelect" id="sortLabel" class="visually-hidden">Sort books</label>
             <select id="sortSelect" class="control-select"></select>
           </div>
@@ -2557,11 +2552,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           booksHeading: 'Catalog Results',
           textSizeLabel: 'Text size',
           searchLabel: 'Search by title, author, publisher, or topic',
-          categoryLabel: 'Filter by category',
           sortLabel: 'Sort results',
           subCatsLabel: 'Sub-categories',
           searchPlaceholder: 'Search title, author, publisher, or topic...',
-          allCategories: (n) => `All Categories (${n.toLocaleString()})`,
           allFormats: 'All Formats',
           formatEssay: 'Essay',
           formatAudio: 'Audio',
@@ -2668,11 +2661,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           booksHeading: 'జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
           searchLabel: 'పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
-          categoryLabel: 'విభాగం ఎంచుకోండి',
           sortLabel: 'క్రమం ఎంచుకోండి',
           subCatsLabel: 'ఉప విభాగాలు',
           searchPlaceholder: 'పేరు, రచయిత లేదా అంశం వెదకండి...',
-          allCategories: (n) => `అన్ని విభాగాలు (${n.toLocaleString()})`,
           allFormats: 'అన్ని రూపాలు',
           formatEssay: 'వ్యాసం',
           formatAudio: 'ఆడియో',
@@ -3020,11 +3011,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         langEnBtn: document.getElementById('langEnBtn'),
         langTeBtn: document.getElementById('langTeBtn'),
         searchLabel: document.getElementById('searchLabel'),
-        categoryLabel: document.getElementById('categoryLabel'),
         sortLabel: document.getElementById('sortLabel'),
         searchInput: document.getElementById('searchInput'),
         clearSearchBtn: document.getElementById('clearSearchBtn'),
-        categorySelect: document.getElementById('categorySelect'),
         sortSelect: document.getElementById('sortSelect'),
         quickChips: document.getElementById('quickChips'),
         formatChips: document.getElementById('formatChips'),
@@ -3395,7 +3384,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
         el.searchLabel.textContent = t.searchLabel;
-        el.categoryLabel.textContent = t.categoryLabel;
         el.sortLabel.textContent = t.sortLabel;
         el.subChips.setAttribute('aria-label', t.subCatsLabel);
         el.siteTitle.textContent = t.siteTitle;
@@ -3421,48 +3409,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.langEnBtn.setAttribute('aria-pressed', String(state.lang === 'en'));
         el.langTeBtn.setAttribute('aria-pressed', String(state.lang === 'te'));
         applyTextScale(state.textScale);
-
-        // Category dropdown grouped into 6 thematic clusters, sorted alphabetically per language
-        const prevCat = state.category;
-        el.categorySelect.innerHTML = '';
-        const allOpt = document.createElement('option');
-        allOpt.value = 'all';
-        allOpt.textContent = t.allCategories(BOOKS.length);
-        el.categorySelect.appendChild(allOpt);
-
-        const locale = state.lang === 'te' ? 'te' : 'en';
-        CATEGORY_GROUPS.forEach((g) => {
-          const og = document.createElement('optgroup');
-          og.label = state.lang === 'te' ? `${g.te} (${g.count})` : `${g.en} (${g.count})`;
-
-          const grpOpt = document.createElement('option');
-          grpOpt.value = `group:${g.id}`;
-          grpOpt.textContent =
-            state.lang === 'te'
-              ? `అన్ని ${g.te} (${g.count})`
-              : `All ${g.en} (${g.count})`;
-          og.appendChild(grpOpt);
-
-          const sortedIndices = g.indices.slice().sort((a, b) => {
-            const nameA = state.lang === 'te' ? CATEGORIES[a].te : CATEGORIES[a].en;
-            const nameB = state.lang === 'te' ? CATEGORIES[b].te : CATEGORIES[b].en;
-            return nameA.localeCompare(nameB, locale);
-          });
-
-          sortedIndices.forEach((idx) => {
-            const c = CATEGORIES[idx];
-            const opt = document.createElement('option');
-            opt.value = String(idx);
-            opt.textContent =
-              state.lang === 'te'
-                ? `${c.te} (${c.count})`
-                : `${c.en} — ${c.te} (${c.count})`;
-            og.appendChild(opt);
-          });
-
-          el.categorySelect.appendChild(og);
-        });
-        el.categorySelect.value = prevCat;
 
         // Sort dropdown
         const prevSort = state.sort;
@@ -4428,7 +4374,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (q) {
             state.savedOnly = false;
             state.category = 'all';
-            el.categorySelect.value = 'all';
             state.query = q;
             el.searchInput.value = q;
             applyFilterAndSort(true, 'push');
@@ -4467,7 +4412,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (catBtn) {
           state.savedOnly = false;
           state.category = catBtn.dataset.catFilter;
-          el.categorySelect.value = state.category;
           applyFilterAndSort(true, 'push');
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -4489,7 +4433,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.savedOnly = false;
         state.sort = 'featured';
         el.searchInput.value = '';
-        el.categorySelect.value = 'all';
         el.sortSelect.value = 'featured';
         applyFilterAndSort(true, hadChanges ? 'push' : 'replace');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4570,7 +4513,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (spotlightTile) {
           state.savedOnly = false;
           state.category = 'all';
-          el.categorySelect.value = 'all';
           applyFilterAndSort(true, 'push');
           return;
         }
@@ -4580,7 +4522,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const alreadyActive = !state.savedOnly && state.category === targetCat;
         state.savedOnly = false;
         state.category = alreadyActive ? 'all' : targetCat;
-        el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
       });
 
@@ -4590,7 +4531,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (!chip) return;
         state.savedOnly = false;
         state.category = chip.dataset.cat;
-        el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
       });
 
@@ -4601,13 +4541,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.searchInput.value = '';
         el.searchInput.focus();
         applyFilterAndSort(true, hadQuery ? 'push' : 'replace');
-      });
-
-      // Category & Sort selects
-      el.categorySelect.addEventListener('change', () => {
-        state.savedOnly = false;
-        state.category = el.categorySelect.value;
-        applyFilterAndSort(true, 'push');
       });
 
       el.sortSelect.addEventListener('change', () => {
@@ -4621,10 +4554,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (!chip) return;
         if (chip.dataset.savedToggle) {
           state.savedOnly = !state.savedOnly;
-          if (state.savedOnly) {
-            state.category = 'all';
-            el.categorySelect.value = 'all';
-          }
+          if (state.savedOnly) state.category = 'all';
           applyFilterAndSort(true, 'push');
           return;
         }
@@ -4636,7 +4566,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.savedOnly = false;
         state.contemporaryOnly = false;
         state.category = chip.dataset.cat;
-        el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
       });
 
@@ -4657,7 +4586,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.savedOnly = false;
         state.contemporaryOnly = false;
         el.searchInput.value = '';
-        el.categorySelect.value = 'all';
         applyFilterAndSort(true, 'push');
       });
 
