@@ -1192,6 +1192,13 @@
       border-color: var(--border-strong);
     }
 
+    .btn-ask-ai {
+      height: auto;
+      width: 38px;
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
     .btn-share-card.copied,
     .btn-modal-action.copied {
       background: #ecf7ef;
@@ -2446,6 +2453,36 @@
         const fullName = info ? info[state.lang] || info.en : label;
         return `<span class="stat-item stat-source" title="${escAttr(fullName)}">${sourceIconHtml(label)}<span class="stat-source-label">${label}</span></span>`;
       }
+      // One-click "Ask ChatGPT" deep link (https://chatgpt.com/?q=) -- prefills a
+      // bilingual question grounded in our own title/author/description, with a
+      // link to the source, so it works even when ChatGPT can't fetch/read a
+      // scanned PDF itself. ChatGPT's own account/quota is used, not ours.
+      // Tested against ChatGPT, Claude and Gemini deep links: ChatGPT's ?q= was the
+      // only one that was both reliable and fast (Claude's worked but took over a
+      // minute; Gemini's community-reported ?prompt= didn't take at all).
+      function bookReadUrl(book) {
+        return book.sourceType === 'external' ? book.externalUrl : `https://drive.google.com/file/d/${book.driveId}/view`;
+      }
+      function askAiUrl(book) {
+        const title = book.te;
+        const titleEn = book.enDisplay;
+        const author = state.lang === 'te' ? (book.authorTe || book.authorEn) : (book.authorEn || book.authorTe);
+        const year = book.year || '';
+        const desc = state.lang === 'te' ? (book.descTe || book.descEn) : (book.descEn || book.descTe);
+        const url = bookReadUrl(book);
+        const prompt = state.lang === 'te'
+          ? `నేను ఈ తెలుగు రచన గురించి చూస్తున్నాను: "${title}" (${titleEn})` +
+            (author ? `, రచయిత: ${author}` : '') + (year ? `, ${year}` : '') + `.\n` +
+            (desc ? `క్లుప్త వివరణ: ${desc}\n` : '') +
+            `ఇక్కడ చూడవచ్చు: ${url}\n` +
+            `ఈ రచన గురించి సాహిత్య/చారిత్రక దృక్కోణం ఇవ్వగలరా, మరియు నేను అడగగల కొన్ని తదుపరి ప్రశ్నలను సూచించగలరా?`
+          : `I'm looking at this Telugu work: "${title}" (${titleEn})` +
+            (author ? `, by ${author}` : '') + (year ? `, ${year}` : '') + `.\n` +
+            (desc ? `Short description: ${desc}\n` : '') +
+            `You can view it here: ${url}\n` +
+            `Can you give me some literary/historical perspective on this work, and suggest a few follow-up questions I could ask?`;
+        return `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`;
+      }
       const EXTERNAL_SOURCE_LABELS = Array.from(
         new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
       );
@@ -2527,6 +2564,8 @@
           savedShort: 'Saved',
           copyLink: 'Copy Link',
           copyLinkTitle: 'Copy direct link to this item',
+          askAiLabel: 'Ask ChatGPT',
+          askAiTitle: (title) => `Ask ChatGPT about "${title}" (opens ChatGPT in a new tab, using your own account)`,
           copiedShort: 'Copied!',
           toastCopied: (title) => `Link copied for "${title}"`,
           toastSaved: (title) => `Saved "${title}"`,
@@ -2640,6 +2679,8 @@
           savedShort: 'సేవ్ అయింది',
           copyLink: 'లింక్ కాపీ',
           copyLinkTitle: 'ఈ అంశం డైరెక్ట్ లింక్ కాపీ చేయి',
+          askAiLabel: 'ChatGPTని అడగండి',
+          askAiTitle: (title) => `"${title}" గురించి ChatGPTని అడగండి (మీ స్వంత ఖాతాతో కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)`,
           copiedShort: 'కాపీ అయింది!',
           toastCopied: (title) => `"${title}" డైరెక్ట్ లింక్ కాపీ అయింది`,
           toastSaved: (title) => `"${title}" సేవ్ చేయబడింది`,
@@ -3042,6 +3083,7 @@
 
       const BOOKMARK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
       const SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+      const ASK_AI_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 7l1.8 3.7L17.5 12l-3.7 1.3L12 17l-1.8-3.7L6.5 12l3.7-1.3z"/></svg>';
       const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
       const COVER_ICONS = {
@@ -3828,7 +3870,16 @@
         shareBtn.title = t.copyLinkTitle;
         shareBtn.innerHTML = SHARE_SVG;
 
-        actions.append(readBtn, shareBtn);
+        const askAiBtn = document.createElement('a');
+        askAiBtn.className = 'btn-icon btn-ask-ai';
+        askAiBtn.href = askAiUrl(book);
+        askAiBtn.target = '_blank';
+        askAiBtn.rel = 'noopener noreferrer';
+        askAiBtn.setAttribute('aria-label', `${t.askAiLabel}: ${accessibleTitle}`);
+        askAiBtn.title = t.askAiTitle(accessibleTitle);
+        askAiBtn.innerHTML = ASK_AI_SVG;
+
+        actions.append(readBtn, askAiBtn, shareBtn);
         footer.append(actions);
         content.append(top, titles, stats);
 
