@@ -1418,17 +1418,42 @@
 
     .book-stats {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
       font-size: 0.83rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
+    }
+
+    /* Page count / file size share a row -- they're both short and always present
+       together, so they stay compact instead of each claiming their own line. */
+    .stat-format-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
     .stat-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+    }
+
+    /* Source attribution gets its own row and a distinct pill shape -- the same
+       treatment for every source (internal or external) regardless of how long
+       its full name is, so it never has to compete with other stats for space. */
+    .stat-source {
+      max-width: 100%;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      padding: 3px 10px 3px 6px;
+    }
+
+    .stat-source-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .card-actions {
@@ -2410,6 +2435,16 @@
           return `<img src="${info.icon}" alt="" width="14" height="14" class="source-icon">`;
         }
         return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="source-icon-fallback"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';
+      }
+      function escAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      }
+      // Compact, truncating pill for card footers -- keeps every source's badge the
+      // same shape regardless of how long its full name is (e.g. "Free Gurukul").
+      function sourceBadgeHtml(label) {
+        const info = SOURCE_INFO[label];
+        const fullName = info ? info[state.lang] || info.en : label;
+        return `<span class="stat-item stat-source" title="${escAttr(fullName)}">${sourceIconHtml(label)}<span class="stat-source-label">${label}</span></span>`;
       }
       const EXTERNAL_SOURCE_LABELS = Array.from(
         new Set(BOOKS.filter((b) => b.sourceType === 'external').map((b) => b.sourceLabel).filter(Boolean))
@@ -3768,10 +3803,12 @@
         const stats = document.createElement('div');
         stats.className = 'book-stats';
         stats.innerHTML = book.sourceType === 'external'
-          ? `<span class="stat-item">${sourceIconHtml(book.sourceLabel)}${book.sourceLabel}</span>`
-          : `<span class="stat-item">${sourceIconHtml('Free Gurukul')}${SOURCE_INFO['Free Gurukul'][state.lang]}</span>` +
+          ? sourceBadgeHtml(book.sourceLabel)
+          : sourceBadgeHtml('Free Gurukul') +
+            `<div class="stat-format-row">` +
             `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
-            `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
+            `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>` +
+            `</div>`;
 
         const actions = document.createElement('div');
         actions.className = 'card-actions';
