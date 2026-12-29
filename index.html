@@ -568,8 +568,6 @@
       margin-bottom: 20px;
     }
 
-    /* No separate heading here -- it would just repeat the "Browse by
-       Collection" home-tab label directly above it. */
     .collections-sub {
       margin: 0 0 10px;
       font-size: calc(0.84rem * var(--text-scale));
@@ -1215,48 +1213,18 @@
       cursor: help;
     }
 
-    .home-tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
+    /* Both home sections are always on screen together now (no tab to switch
+       between them), so each needs its own heading to say what it is. */
+    .section-heading {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: calc(1.05rem * var(--text-scale));
+      color: var(--text);
     }
-    .home-tab {
-      appearance: none;
-      background: none;
-      border: none;
-      border-bottom: 2px solid transparent;
-      padding: 0.55rem 0.25rem;
-      margin-bottom: -1px;
-      font: inherit;
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .home-tab:hover { color: var(--text); }
-    .home-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
     .spotlight-section { margin-bottom: 2rem; }
-    /* No separate heading here -- it would just repeat whichever spotlight
-       tab is active, directly below. The caption carries the one piece of
-       information the tab label itself doesn't: what this view means. */
-    .spotlight-sub { color: var(--text-soft); margin: 0.4rem 0 0.9rem; font-size: calc(0.84rem * var(--text-scale)); }
-    .spotlight-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0; }
-    .spotlight-tab {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 999px;
-      padding: 0.3rem 0.75rem;
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-    .spotlight-tab:hover { color: var(--text); border-color: var(--text-muted); }
-    .spotlight-tab.active { color: #fff; background: var(--accent); border-color: var(--accent); }
+    .spotlight-sub { color: var(--text-soft); margin: 0.2rem 0 0.9rem; font-size: calc(0.84rem * var(--text-scale)); }
     .spotlight-grid { margin-bottom: 0; }
     .spotlight-empty { color: var(--text-muted); font-size: 0.92rem; padding: 1rem 0; }
 
@@ -2175,18 +2143,14 @@
   <main>
     <div class="container">
       <div id="homeSection" class="home-section" hidden>
-        <div class="home-tabs" role="tablist" aria-label="Homepage view">
-          <button type="button" id="homeTabSpotlight" class="home-tab" role="tab">✨ <span id="homeTabSpotlightLabel">Spotlight</span></button>
-          <button type="button" id="homeTabCollections" class="home-tab" role="tab">📚 <span id="homeTabCollectionsLabel">Browse by Collection</span></button>
-        </div>
-
         <div id="spotlightSection" class="spotlight-section">
-          <div id="spotlightTabs" class="spotlight-tabs" role="tablist" aria-label="Spotlight view"></div>
+          <h2 id="spotlightHeading" class="section-heading">✨ <span id="spotlightHeadingLabel"></span></h2>
           <p id="spotlightSub" class="spotlight-sub"></p>
-          <div id="spotlightGrid" class="books-grid spotlight-grid" role="tabpanel"></div>
+          <div id="spotlightGrid" class="books-grid spotlight-grid"></div>
         </div>
 
-        <div id="collectionsSection" class="collections-showcase" hidden>
+        <div id="collectionsSection" class="collections-showcase">
+          <h2 id="collectionsHeading" class="section-heading">📚 <span id="collectionsHeadingLabel"></span></h2>
           <p id="collectionsSub" class="collections-sub">6 curated reading rooms across 34 categories</p>
           <div id="collectionsBreadcrumb" class="collections-breadcrumb" hidden>
             <img id="collectionsBreadcrumbArt" class="collections-breadcrumb-art" alt="" width="40" height="40" decoding="async">
@@ -2466,127 +2430,83 @@
       const CONTEMPORARY_YEAR_THRESHOLD = new Date().getFullYear() - CONTEMPORARY_YEARS_WINDOW;
       const CONTEMPORARY_COUNT = BOOKS.filter((b) => b.yearNum && b.yearNum >= CONTEMPORARY_YEAR_THRESHOLD).length;
 
-      // Spotlight section has several switchable lenses, not just one auto-picked
-      // pool: "Today" (an occasion/anniversary match for the visitor's local date,
-      // shown only when one actually exists), "Editor's Picks" (hand-picked, no
-      // claim of measured popularity — an "NYT Best Sellers" framing until the site
-      // has a real popularity signal), "Classics" (the original curated `entries`
-      // pool, recognized/canonical works), and "What's New" (computed, by original
-      // publication recency — NOT by date_added, which is the separate "New Arrivals"
-      // fallback below).
-      function getAutoTodayPool() {
-        return getTodaysSpotlightPool();
-      }
-      const SPOTLIGHT_TAB_DEFS = [
-        { id: 'editors_picks', en: "Editor's Picks", te: 'సంపాదక ఎంపికలు' },
-        { id: 'classics', en: 'Classics', te: 'క్లాసిక్స్' },
-        { id: 'whats_new', en: "What's New", te: 'కొత్తవి' },
-      ];
+      // The homepage lead strip used to be three separate sub-tabs (Editor's
+      // Picks / Classics / What's New) a visitor had to pick between before
+      // seeing anything. Now it's one small, always-visible blended set --
+      // nothing to switch between. A genuine calendar occasion for the
+      // visitor's local date still takes over the whole strip, same as before.
       function hasTodayPick() {
-        const today = getAutoTodayPool();
+        const today = getTodaysSpotlightPool();
         return today.kind === 'calendar_theme' || today.kind === 'date';
       }
-      // Default lens, resolved once on first render (not at top-level script scope —
-      // `state` isn't declared yet here): today's occasion if one genuinely matches,
-      // else Editor's Picks. A manual tab click always overrides this afterward.
-      let spotlightDefaultResolved = false;
-      function resolveSpotlightDefaultOnce() {
-        if (spotlightDefaultResolved) return;
-        spotlightDefaultResolved = true;
-        if (state.spotlightTab === 'auto' && !hasTodayPick()) {
-          state.spotlightTab = 'editors_picks';
-        }
-      }
-      function resolveSpotlightPool() {
-        if (state.spotlightTab === 'auto') return getAutoTodayPool();
-        if (state.spotlightTab === 'editors_picks') return { kind: 'editors_picks', entries: SPOTLIGHT_RAW.editors_picks || [] };
-        if (state.spotlightTab === 'classics') return { kind: 'curated', entries: SPOTLIGHT_RAW.entries };
-        if (state.spotlightTab === 'whats_new') return getWhatsNewPool();
-        return getAutoTodayPool();
-      }
-      function renderSpotlightTabs() {
-        // Rebuilding destroys and recreates every tab button, which would
-        // otherwise silently drop keyboard focus on each switch -- restore it
-        // to the newly-active tab when that's where focus was.
-        const hadFocus = document.activeElement && document.activeElement.classList.contains('spotlight-tab');
-        el.spotlightTabs.innerHTML = '';
-        const tabs = [];
-        if (hasTodayPick()) tabs.push({ id: 'auto', en: 'Today', te: 'ఈ రోజు' });
-        tabs.push(...SPOTLIGHT_TAB_DEFS);
-        tabs.forEach((tab) => {
-          const isActive = state.spotlightTab === tab.id;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.id = `spotlightTab-${tab.id}`;
-          btn.className = 'spotlight-tab' + (isActive ? ' active' : '');
-          btn.setAttribute('role', 'tab');
-          btn.setAttribute('aria-selected', String(isActive));
-          btn.textContent = state.lang === 'te' ? tab.te : tab.en;
-          btn.addEventListener('click', () => {
-            state.spotlightTab = tab.id;
-            renderSpotlightSection();
-          });
-          el.spotlightTabs.appendChild(btn);
-          if (isActive) {
-            el.spotlightGrid.setAttribute('aria-labelledby', btn.id);
-            if (hadFocus) btn.focus();
-          }
+      function getHighlightsPool() {
+        const today = getTodaysSpotlightPool();
+        if (today.kind === 'calendar_theme' || today.kind === 'date') return today;
+        const seen = new Set();
+        const combined = [];
+        (SPOTLIGHT_RAW.editors_picks || []).forEach((e) => {
+          if (seen.has(e.catalog_no)) return;
+          seen.add(e.catalog_no);
+          combined.push({ ...e, _src: 'editors_picks' });
         });
+        (SPOTLIGHT_RAW.entries || []).forEach((e) => {
+          if (seen.has(e.catalog_no)) return;
+          seen.add(e.catalog_no);
+          combined.push({ ...e, _src: 'curated' });
+        });
+        getWhatsNewPool().entries.forEach((e) => {
+          if (seen.has(e.catalog_no) || combined.length >= 14) return;
+          seen.add(e.catalog_no);
+          combined.push({ ...e, _src: 'whats_new' });
+        });
+        if (combined.length) return { kind: 'blended', entries: combined };
+        return today;
       }
       function renderSpotlightSection() {
-        resolveSpotlightDefaultOnce();
         const t = STRINGS[state.lang];
-        renderSpotlightTabs();
         el.spotlightGrid.innerHTML = '';
-        const spotlightPool = resolveSpotlightPool();
-        const spotlightBooks = spotlightPool.entries
-          .map((e) => BOOK_BY_NO.get(e.catalog_no))
-          .filter(Boolean)
-          .filter((b) => state.format === 'all' || FORMAT_INFO[state.format].matches(b.contentFormat));
-        if (spotlightPool.kind === 'calendar_theme') {
-          // The "Today" tab's own label is generic, so its specific theme name has
-          // nowhere else to appear -- fold it into the caption rather than drop it.
-          const title = state.lang === 'te' ? spotlightPool.theme.title_te : spotlightPool.theme.title_en;
-          const blurb = state.lang === 'te' ? spotlightPool.theme.blurb_te : spotlightPool.theme.blurb_en;
+        const pool = getHighlightsPool();
+        const books = pool.entries
+          .map((e) => ({ book: BOOK_BY_NO.get(e.catalog_no), src: e._src }))
+          .filter((x) => x.book)
+          .filter((x) => state.format === 'all' || FORMAT_INFO[state.format].matches(x.book.contentFormat));
+        if (pool.kind === 'calendar_theme') {
+          // The strip has no per-theme tab label anymore, so its specific theme
+          // name has nowhere else to appear -- fold it into the caption.
+          const title = state.lang === 'te' ? pool.theme.title_te : pool.theme.title_en;
+          const blurb = state.lang === 'te' ? pool.theme.blurb_te : pool.theme.blurb_en;
           el.spotlightSub.textContent = `${title} — ${blurb}`;
-        } else if (spotlightPool.kind === 'new_arrivals') {
+        } else if (pool.kind === 'new_arrivals') {
           el.spotlightSub.textContent = state.lang === 'te' ? 'ఇటీవల చేర్చిన అంశాలు' : 'Recently added to the collection';
-        } else if (spotlightPool.kind === 'editors_picks') {
-          el.spotlightSub.textContent = state.lang === 'te'
-            ? 'మా సిబ్బంది ప్రస్తుతం ఇష్టపడే రచనలు — కొలిచిన జనాదరణ కాదు, సంపాదకుల ఎంపిక.'
-            : 'Staff favorites from the collection right now — an editorial pick, not a measured popularity ranking (yet).';
-        } else if (spotlightPool.kind === 'whats_new') {
-          el.spotlightSub.textContent = state.lang === 'te'
-            ? 'ఇటీవల ప్రచురించిన రచనలు — వ్యాసాలు గత నెల సంచిక నుండి, పుస్తకాలు ఈ సంవత్సరం ప్రచురితమైనవి.'
-            : 'Recently published, not just recently added — articles from the last month\u2019s issue, books published this year.';
         } else {
-          el.spotlightSub.textContent = state.spotlightTab === 'classics'
-            ? (state.lang === 'te' ? 'ఈ సేకరణలోని గుర్తింపు పొందిన, శాశ్వత రచనలు.' : 'Enduring, widely recognized works in the collection.')
-            : t.spotlightSub;
+          el.spotlightSub.textContent = t.spotlightSub;
         }
-        if (spotlightBooks.length === 0) {
+        if (books.length === 0) {
           const empty = document.createElement('p');
           empty.className = 'spotlight-empty';
           empty.textContent = t.spotlightEmptyFormat;
           el.spotlightGrid.appendChild(empty);
           return;
         }
-        spotlightBooks.forEach((b, i) => {
-          // Every card in this section should visibly say why it's here —
-          // a calendar_theme has no per-book blurb of its own, so fall back to the
-          // theme's own title+blurb as the badge tooltip; curated/date/editors_picks
-          // entries carry their own per-book blurb; what's-new is computed.
+        books.forEach(({ book: b, src }, i) => {
+          // Every card in this section should visibly say why it's here --
+          // a calendar_theme has no per-book blurb of its own, so fall back to
+          // the theme's own title+blurb as the badge tooltip; curated/date/
+          // editors_picks entries carry their own per-book blurb; what's-new
+          // is computed from publication recency.
           let reason = '';
-          if (spotlightPool.kind === 'calendar_theme') {
-            const theme = spotlightPool.theme;
+          if (pool.kind === 'calendar_theme') {
+            const theme = pool.theme;
             const title = state.lang === 'te' ? theme.title_te : theme.title_en;
             const blurb = state.lang === 'te' ? theme.blurb_te : theme.blurb_en;
             reason = `${title} — ${blurb}`;
-          } else if (spotlightPool.kind === 'date' || spotlightPool.kind === 'curated') {
+          } else if (pool.kind === 'date') {
             reason = getSpotlightBlurb(b, state.lang);
-          } else if (spotlightPool.kind === 'editors_picks') {
+          } else if (src === 'editors_picks') {
             reason = getSpotlightBlurb(b, state.lang, EDITORS_PICKS_BY_NO);
-          } else if (spotlightPool.kind === 'whats_new') {
+          } else if (src === 'curated') {
+            reason = getSpotlightBlurb(b, state.lang);
+          } else if (src === 'whats_new') {
             reason = whatsNewReason(b, state.lang);
           }
           el.spotlightGrid.appendChild(createBookCard(b, i, { spotlightReason: reason }));
@@ -2725,8 +2645,8 @@
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
           spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
-          homeTabSpotlight: 'Spotlight',
-          homeTabCollections: 'Browse by Collection',
+          spotlightHeading: 'Spotlight',
+          collectionsHeading: 'Browse by Collection',
           allInGroup: (name, n) => `All ${name} (${n})`,
           moreDesc: 'More',
           lessDesc: 'Less',
@@ -2840,8 +2760,8 @@
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
           spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
-          homeTabSpotlight: 'ప్రత్యేక వీక్షణం',
-          homeTabCollections: 'విభాగాల వారీగా చూడండి',
+          spotlightHeading: 'ప్రత్యేక వీక్షణం',
+          collectionsHeading: 'విభాగాల వారీగా చూడండి',
           allInGroup: (name, n) => `అన్ని ${name} (${n})`,
           moreDesc: 'మరిన్ని',
           lessDesc: 'తక్కువ',
@@ -3176,10 +3096,8 @@
         query: '',
         category: 'all',
         format: 'all',
-        spotlightTab: 'auto',
         savedOnly: false,
         contemporaryOnly: false,
-        homeTab: 'spotlight',
         sort: 'featured',
         visibleCount: PAGE_SIZE,
         filtered: BOOKS,
@@ -3192,13 +3110,10 @@
         skipLink: document.getElementById('skipLink'),
         brandHomeLink: document.getElementById('brandHomeLink'),
         homeSection: document.getElementById('homeSection'),
-        homeTabSpotlight: document.getElementById('homeTabSpotlight'),
-        homeTabCollections: document.getElementById('homeTabCollections'),
-        homeTabSpotlightLabel: document.getElementById('homeTabSpotlightLabel'),
-        homeTabCollectionsLabel: document.getElementById('homeTabCollectionsLabel'),
+        spotlightHeadingLabel: document.getElementById('spotlightHeadingLabel'),
+        collectionsHeadingLabel: document.getElementById('collectionsHeadingLabel'),
         spotlightSection: document.getElementById('spotlightSection'),
         spotlightSub: document.getElementById('spotlightSub'),
-        spotlightTabs: document.getElementById('spotlightTabs'),
         spotlightGrid: document.getElementById('spotlightGrid'),
         collectionsSection: document.getElementById('collectionsSection'),
         collectionsSub: document.getElementById('collectionsSub'),
@@ -3590,8 +3505,8 @@
         el.brandHomeLink.setAttribute('aria-label', t.homeLinkAria);
         el.brandHomeLink.title = t.homeLinkAria;
         el.spotlightSub.textContent = t.spotlightSub;
-        el.homeTabSpotlightLabel.textContent = t.homeTabSpotlight;
-        el.homeTabCollectionsLabel.textContent = t.homeTabCollections;
+        el.spotlightHeadingLabel.textContent = t.spotlightHeading;
+        el.collectionsHeadingLabel.textContent = t.collectionsHeading;
         el.collectionsSub.textContent = t.collectionsSub(CATEGORIES.length, CATEGORY_GROUPS.length);
         el.booksHeading.textContent = t.booksHeading;
         el.textSizeGroup.setAttribute('aria-label', t.textSizeLabel);
@@ -4107,23 +4022,13 @@
           activeFilterCount > 0 ? `${t.filtersLabel} (${activeFilterCount})` : t.filtersLabel,
         );
 
-        // Keep the home view (Spotlight / Browse by Collection tabs) steadily in place during
-        // browsing (hide only during search or Reading List); within it, only the active tab's
-        // own grid is shown — they're peer views of the same collection, not a fixed stack.
-        // Spotlight is the one tab whose content lives ONLY in its own grid (there's no
-        // separate curated-category browse under it), so the lower "Showing N of M" grid
-        // is hidden while it's active — otherwise Format-chip clicks would appear to do
-        // nothing, since they'd only be changing an unseen grid below the fold.
+        // Highlights strip, Browse-by-Collection shelves, and the full results
+        // grid are all one continuous page now (hidden together only during
+        // search or Reading List) -- no tab to pick between them first.
         const showCollections = !state.savedOnly && state.query.trim() === '';
-        const onSpotlightTab = showCollections && state.homeTab === 'spotlight';
         el.homeSection.hidden = !showCollections;
-        el.spotlightSection.hidden = !showCollections || state.homeTab !== 'spotlight';
-        el.collectionsSection.hidden = !showCollections || state.homeTab !== 'collections';
-        el.mainGridSection.hidden = onSpotlightTab;
-        el.homeTabSpotlight.setAttribute('aria-selected', String(state.homeTab === 'spotlight'));
-        el.homeTabCollections.setAttribute('aria-selected', String(state.homeTab === 'collections'));
-        el.homeTabSpotlight.classList.toggle('active', state.homeTab === 'spotlight');
-        el.homeTabCollections.classList.toggle('active', state.homeTab === 'collections');
+        el.spotlightSection.hidden = !showCollections;
+        el.collectionsSection.hidden = !showCollections;
         renderSpotlightSection();
 
         // Sync chip pressed state & saved badge count
@@ -4785,19 +4690,6 @@
         handleSearchChange(false);
       });
 
-      // Home view tabs — Spotlight and Browse by Collection are peer views of the same
-      // collection; switching tabs is a pure DOM toggle, no filter/state change needed.
-      el.homeTabSpotlight.addEventListener('click', () => {
-        if (state.homeTab === 'spotlight') return;
-        state.homeTab = 'spotlight';
-        renderBooks();
-      });
-      el.homeTabCollections.addEventListener('click', () => {
-        if (state.homeTab === 'collections') return;
-        state.homeTab = 'collections';
-        renderBooks();
-      });
-
       // Visual 6-card Collection Showcase clicks (in-place toggle, no jarring scroll jump)
       el.collectionsGrid.addEventListener('click', (e) => {
         const card = e.target.closest('.collection-card[data-cat]');
@@ -4843,9 +4735,6 @@
       // Category & Sort selects
       el.categorySelect.addEventListener('change', () => {
         state.savedOnly = false;
-        // Picking a specific category is a "Browse by Collection" action — switch to that
-        // tab so the effect is actually visible even if the visitor was on Spotlight.
-        if (el.categorySelect.value !== 'all') state.homeTab = 'collections';
         state.category = el.categorySelect.value;
         applyFilterAndSort(true, 'push');
       });
@@ -4870,17 +4759,12 @@
         }
         if (chip.dataset.contemporaryToggle) {
           state.contemporaryOnly = !state.contemporaryOnly;
-          // This filter only applies to the main grid, not the Spotlight tab's own
-          // pools — without switching tabs here, toggling it while on Spotlight
-          // would silently change nothing visible on screen.
-          if (state.contemporaryOnly) state.homeTab = 'collections';
           applyFilterAndSort(true, 'push');
           return;
         }
         state.savedOnly = false;
         state.contemporaryOnly = false;
         state.category = chip.dataset.cat;
-        state.homeTab = 'collections';
         el.categorySelect.value = state.category;
         applyFilterAndSort(true, 'push');
       });
