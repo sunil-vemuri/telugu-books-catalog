@@ -3664,8 +3664,8 @@
     },
     {
       "catalog_no": 9719,
-      "category": "జ్ఞాన యోగం",
-      "category_en": "Jnana Yoga",
+      "category": "భాగవతము",
+      "category_en": "Bhagavatam",
       "telugu_title": "శ్రీశుకపక్షీయాఖ్యా",
       "english_title": "Shriishukapaqs-iiyaakhyaa",
       "pages": 61,
@@ -3934,8 +3934,8 @@
     },
     {
       "catalog_no": 9737,
-      "category": "కావ్యాలు",
-      "category_en": "Poetry & Classics (Kavyalu)",
+      "category": "శతకాలు",
+      "category_en": "Shatakalu (Century Verses)",
       "telugu_title": "తెలుగు కావ్యములు",
       "english_title": "Telugu Kaavyamulu",
       "pages": 178,
@@ -132724,16 +132724,18 @@
       }
     },
     "9701": {
-      "author_te": "Turgēnīv, IṢ",
-      "year": "1879",
+      "author_te": "తుర్గనేవ్ (మూలం, రష్యన్ నుండి)",
+      "year": 1879,
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu translation of a Russian romance; the title-page OCR names the author as Turgenev. The narrator, heartbroken over a widow in a Rhine town, is drawn to the Russian siblings Gagin and Asya -- likely Turgenev's novella 'Asya', though the specific source work is not independently confirmed. Published by Navodaya Publishers, Vijayawada. Publication date per DLI metadata (1879), not confirmed from the scan.",
+      "desc_te": "ఇది ఒక రష్యన్ శృంగార కథకు తెలుగు అనువాదం; టైటిల్ పేజీ OCR రచయితగా తుర్గనేవ్ పేరును చూపుతుంది. రైన్ నదీ తీర పట్టణంలో ఒక వితంతువుపై మనసు పారేసుకున్న కథకుడు రష్యన్ సోదరీసోదరులు గాగిన్, అస్యాల వైపు ఆకర్షితుడవుతాడు — ఇది బహుశా తుర్గనేవ్ రాసిన 'అస్యా' నవలికే కావచ్చు, అయితే మూల రచన ఖచ్చితంగా నిర్ధారణ కాలేదు. విజయవాడలోని నవోదయ పబ్లిషర్స్ ప్రచురణ. DLI పేర్కొన్న 1879 తేదీ స్కాన్ నుండి ధృవీకరించబడలేదు."
     },
     "9702": {
       "author_te": "Turgenīv",
@@ -132748,16 +132750,18 @@
       }
     },
     "9703": {
-      "author_te": "Puṣhkin, Alegjāndar",
-      "year": "1879",
+      "author_te": "పుష్కిన్ (మూలం), రెంటాల గోపాలకృష్ణ (అను.)",
+      "year": 1948,
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu translation of Alexander Pushkin's 'Queen of Spades', translated by Rentala Gopalakrishna, published by Visalandhra Publishing House (printed at Andhra Printers, Vijayawada); character names in the text (Herman, the Countess, Lizaveta Ivanovna, Tomsky) confirm the source story. Publication date: the scan's title page reads 'Vaisakha 1870' in the Saka calendar, which converts to roughly 1948 CE; DLI's recorded 1879 is not supported by the scan.",
+      "desc_te": "అలెగ్జాండర్ పుష్కిన్ రాసిన 'ఇస్పేటు రాణి' (Queen of Spades)కు రెంటాల గోపాలకృష్ణ చేసిన తెలుగు అనువాదం; విశాలాంధ్ర పబ్లిషింగ్ హౌస్ ప్రచురణ (విజయవాడలోని ఆంధ్రా ప్రింటర్స్‌లో ముద్రణ). కథలోని పాత్రల పేర్లు (హెర్మన్, కౌంటెస్, లిజవెటా ఇవనోవ్నా, టామ్‌స్కీ) మూల కథను ధృవీకరిస్తాయి. ప్రచురణ తేదీ: స్కాన్ టైటిల్ పేజీ శక సంవత్సరం 'వైశాఖం 1870'గా చూపుతుంది, ఇది సుమారు 1948 క్రీ.శ.కు సమానం; DLI పేర్కొన్న 1879 తేదీకి స్కాన్‌లో ఆధారం లేదు."
     },
     "9704": {
       "author_te": "Makarenkō",
@@ -132778,11 +132782,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu collection of wordplay verse built on words with multiple simultaneous meanings, each followed by a prose gloss explaining the intended reading(s); attributed on archive.org to Kuchcharlapati Suryanarayana Raju, though DLI's own author field says 'Not Available'. Printed at the Sita Rama Nilaya press in Tuni, Godavari district. Publication date per archive.org (1892), not independently confirmed from the scan.",
+      "desc_te": "ఒకే పదానికి అనేక అర్థాలు స్ఫురించేలా రాసిన చమత్కార పద్యాల సంకలనం; ప్రతి పద్యం తర్వాత ఉద్దేశించిన అర్థాలను వివరించే గద్య వ్యాఖ్య ఉంటుంది. archive.org దీన్ని కుచ్చర్లపాటి సూర్యనారాయణరాజుకు ఆపాదించినా, DLI స్వంత రచయిత ఫీల్డ్ 'అందుబాటులో లేదు' అని చూపుతుంది. గోదావరి జిల్లా తునిలోని సీతారామ నిలయం ముద్రణాలయంలో ముద్రితం. ప్రచురణ తేదీ archive.org ప్రకారం 1892; ఇది స్కాన్ నుండి స్వతంత్రంగా ధృవీకరించబడలేదు."
     },
     "9706": {
       "author_te": "రామానుజాచార్య",
@@ -132851,16 +132857,18 @@
     },
     "9711": {
       "author_te": "చెదలవాడ సుందరరామశాస్త్రులు",
-      "year": "1892",
+      "year": 1892,
       "publisher_en": "Saradamba Vilasa Mudraksharasala , Chennai",
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Sanskrit verses of Valmiki's Ramayana (Aranya Kanda, Volume 2) with Telugu word-by-word meaning and prose explanation by Chedalavada Sundararama Sastrulu, apparently under a commentary titled 'Paramarthachandrika' (the name is garbled in the scan); printed by Saradamba Vilasa Press, Chennai. The scan's own title page carries the date 1892, so this is not a DLI placeholder.",
+      "desc_te": "వాల్మీకి రామాయణంలోని అరణ్యకాండ రెండవ భాగం సంస్కృత శ్లోకాలకు చెదలవాడ సుందరరామశాస్త్రులు రాసిన తెలుగు పద-పద అర్థం, గద్య వ్యాఖ్యానంతో కూడిన ప్రతి; బహుశా 'పరమార్థచంద్రిక' అనే వ్యాఖ్యాన నామంతో (స్కాన్‌లో ఈ పేరు అస్పష్టంగా ఉంది). చెన్నైలోని శారదాంబా విలాస ముద్రణాలయం ప్రచురణ. స్కాన్ టైటిల్ పేజీపైనే 1892 తేదీ ముద్రితమై ఉంది గనుక ఇది DLI స్థానభర్తీ తేదీ కాదు."
     },
     "9712": {
       "author_te": "పరవస్తు శ్రీనివాస జగన్నాథస్వామి అయ్యవారు",
@@ -132895,11 +132903,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu rendering of the Panchatantra fables, original attributed to Vishnu Sharma, rendered/translated by Nelaturi Raghavayya; published by Sharada Nilaya Press, Nelaturi; 94 pages. DLI metadata gives conflicting dates (1892 citation vs. 1912 copyright), and the scan's own title page is too garbled to settle which, if either, is correct.",
+      "desc_te": "పంచతంత్ర కథలకు తెలుగు రూపం, మూలం విష్ణు శర్మ రచించినదిగా పేర్కొనబడింది, నేలటూరు రాఘవయ్య అనువాదం/రూపొందింపు; నేలటూరులోని శారదా నిలయం ముద్రణాలయం ప్రచురణ; 94 పేజీలు. DLI మెటాడేటాలో రెండు పరస్పర విరుద్ధ తేదీలు ఉన్నాయి (సైటేషన్ 1892, కాపీరైట్ 1912), మరియు స్కాన్ టైటిల్ పేజీ ఏదీ నిర్ధారించలేనంత అస్పష్టంగా ఉంది."
     },
     "9715": {
       "author_te": "వేంకటకవి",
@@ -132960,11 +132970,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu commentary on the Garbhastuti passage of the Bhagavata Purana's Tenth Book (Dashama Skandha, chapter 2), attributed to Shuka Bhagavatpada Acharya and edited by Thoopalli Venkatacharya; 61 pages, printed by Sharada Vagishvari Press. Despite its title's apparent reference to Shuka ('the parrot'), the scan shows no connection to the unrelated Shukasaptati story-cycle. Date per DLI metadata (1892), not legible in the scan.",
+      "desc_te": "భాగవత పురాణం దశమ స్కంధంలోని రెండవ అధ్యాయంలో ఉన్న గర్భస్తుతిపై తెలుగు వ్యాఖ్యానం; శుకభగవత్పాదాచార్య రచించినదిగా, తూప్పల్ వెంకటాచార్య సంపాదకత్వం వహించినదిగా పేర్కొనబడింది; 61 పేజీలు, శారదా వాగీశ్వరీ ముద్రణాలయం ప్రచురణ. శీర్షికలో 'శుక' (చిలుక) ప్రస్తావన ఉన్నా, ఇది సంబంధం లేని శుకసప్తతి కథాచక్రానికి చెందినది కాదు. తేదీ DLI మెటాడేటా ప్రకారం 1892; స్కాన్‌లో ఇది చదవలేనంత అస్పష్టంగా ఉంది."
     },
     "9720": {
       "author_te": "వరగంటి శేషగిరిదాసు",
@@ -133024,11 +133036,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu-script edition of Kalidasa's Meghaduta: the Sanskrit verses are given with Mallinatha Suri's commentary (possibly named 'Sanjeevani', per OCR that could not be fully verified) and a Telugu prose gloss -- a commentary edition, not an independent Telugu poem. Publisher and the 1892 date are from DLI metadata, not confirmed from the scan's title page.",
+      "desc_te": "కాళిదాసు మేఘదూతానికి తెలుగు లిపిలో ప్రతి: సంస్కృత శ్లోకాలతో పాటు మల్లినాథ సూరి వ్యాఖ్యానం (బహుశా 'సంజీవనీ' అనే పేరుతో — ఇది OCRలో పూర్తిగా ధృవీకరించలేకపోయాం) మరియు తెలుగు గద్య అర్థవివరణ ఉన్నాయి — ఇది స్వతంత్ర తెలుగు కావ్యం కాదు, వ్యాఖ్యాన ప్రతి మాత్రమే. ప్రచురణకర్త, 1892 తేదీ DLI మెటాడేటా నుండి తీసుకున్నవి; స్కాన్ టైటిల్ పేజీ నుండి ధృవీకరించబడలేదు."
     },
     "9725": {
       "year": "1892",
@@ -133088,11 +133102,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "partial_excerpt",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu verse narrative titled after the Syamantaka jewel legend (a Puranic episode involving Krishna and Satrajit), by Amaravadi Ramayya; published by S. Sitaramaiah, 62 pages. Publication date per DLI metadata (1893), only partly supported by a garbled fragment in the scan.",
+      "desc_te": "శమంతకమణి గాథ (కృష్ణుడు, సత్రాజిత్తులకు సంబంధించిన పురాణ ఘట్టం) పేరిట అమరవాది రామయ్య రచించిన తెలుగు కథాకావ్యం; ఎస్. సీతారామయ్య ప్రచురణ, 62 పేజీలు. ప్రచురణ తేదీ DLI మెటాడేటా ప్రకారం 1893; స్కాన్‌లోని ఒక అస్పష్ట భాగం దీన్ని పాక్షికంగానే సమర్థిస్తుంది."
     },
     "9730": {
       "author_te": "కొక్కొండ వేంకటరత్న శర్మ",
@@ -133178,11 +133194,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "full_text_read",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Telugu translation, by Sripati Suryanarayana Sarma (Head Master, Samsthanam High School, Bobbili), of Annie Besant's pamphlet 'Why I Became a Theosophist', with the translator's own additional arguments in defence of the doctrine of karma; dedicated to the Rajah of Bobbili. Chennai: Jyothishma Mudraksharasala, 1893 -- confirmed directly from the scan's title page.",
+      "desc_te": "అనీ బిసెంట్ రాసిన 'వై ఐ బికేమ్ ఎ థియోసాఫిస్ట్' (నేను థియోసాఫిస్టుగా ఎందుకు మారాను) కరపత్రానికి శ్రీపతి సూర్యనారాయణశర్మ (బొబ్బిలి సంస్థానం హైస్కూల్ హెడ్‌మాస్టర్) చేసిన తెలుగు అనువాదం, కర్మ సిద్ధాంతాన్ని సమర్థిస్తూ అనువాదకుడు స్వయంగా చేర్చిన అదనపు వాదనలతో; బొబ్బిలి రాజుకు అంకితం. చెన్నై: జ్యోతిష్మా ముద్రాక్షరశాల, 1893 — ఇది స్కాన్ టైటిల్ పేజీ నుండి నేరుగా ధృవీకరించబడింది."
     },
     "9737": {
       "author_te": "మదిన సుభద్రయ్యమ్మ",
@@ -133191,11 +133209,13 @@
       "provenance": {
         "origin": "ai_generated",
         "model": "unknown",
-        "grounding": "title_only",
+        "grounding": "full_text_read",
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
-      }
+      },
+      "desc_en": "Part 1 of a collection of devotional satakams (century-verse poems) by Madina Subhadrayyamma (born 1781, per the preface) on Rama, Krishna, Venkateswara and other deities, including the Sri Rama Dandakamu and several named satakams; published 1893 at Aiyavara Press, Vizagapatam, with a preface by N. Gujputee Rao -- all confirmed directly from the scan's title page and preface.",
+      "desc_te": "మదిన సుభద్రయ్యమ్మ (ముందుమాట ప్రకారం జననం 1781) రచించిన రామ, కృష్ణ, వేంకటేశ్వర తదితర దేవతలపై భక్తి శతకాల సంకలనంలో మొదటి భాగం; ఇందులో శ్రీరామ దండకము, పలు ఇతర శతకాలు ఉన్నాయి; 1893లో విశాఖపట్నంలోని అయ్యవార పత్రికాలయం ప్రచురణ, ఎన్. గుజ్‌పుతీ రావు ముందుమాటతో — ఇవన్నీ స్కాన్ టైటిల్ పేజీ, ముందుమాట నుండి నేరుగా ధృవీకరించబడ్డాయి."
     },
     "9738": {
       "author_te": "శంకరాచార్య",
