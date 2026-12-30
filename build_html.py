@@ -2858,7 +2858,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Saints, Deities & Biographies',
           te: 'గురువులు, దేవతలు & జీవిత చరిత్రలు',
           art: 'collections/saints.jpg',
-          cats: ['Gurus', 'Biographies', 'Deities', 'Devotees'],
+          cats: ['Gurus', 'Biographies', 'Deities', 'Devotees', 'Christian Literature', 'Islamic Literature'],
         },
         {
           id: 'vedas',

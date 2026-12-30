@@ -126617,6 +126617,2271 @@
       "source_label": "koumudi.net",
       "date_added": "2026-12-29",
       "source_id": "KOUMUDI_Adhika_prasangam"
+    },
+    {
+      "catalog_no": 17618,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "పంచబంధ విముక్తి",
+      "english_title": "Panchabandha Vimukti (Release from the Five Bonds)",
+      "pages": 36,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332390",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332390"
+    },
+    {
+      "catalog_no": 17619,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ఉత్తర రామచరిత నాటకము",
+      "english_title": "Uttara Ramacharita Natakamu",
+      "pages": 180,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389363",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389363"
+    },
+    {
+      "catalog_no": 17620,
+      "category": "కథలు",
+      "category_en": "Stories",
+      "telugu_title": "చోరశిఖామణి",
+      "english_title": "Chora Shikhamani (Prince of Thieves)",
+      "pages": 168,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330440",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.330440"
+    },
+    {
+      "catalog_no": 17621,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "ఆత్మయొక్కసేవ",
+      "english_title": "Aatmayokkaseiva",
+      "pages": 78,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332340",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332340"
+    },
+    {
+      "catalog_no": 17622,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "ఆంతరంగికజీవితము (ప్రథమ ద్వితీయ భాగములు)",
+      "english_title": "Aan'taran'gikajiivitamu",
+      "pages": 136,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332250",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332250"
+    },
+    {
+      "catalog_no": 17623,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "లూతేరన్ కీర్తన పుస్తకము",
+      "english_title": "Luuteiran Kiirtana Pustakamu",
+      "pages": 458,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332097",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332097"
+    },
+    {
+      "catalog_no": 17624,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "కాశ్మీర్ మధ్యవర్తి డాక్టర్ గ్రాహాంకు ఇండియా ప్రముఖ ముస్లింల నివేదిక",
+      "english_title": "Kaashmiir Madhvavarti D'aakt'ar Phraan'k Graahaa'n'ku In'd'iyaa Muslin' Pramukhala Niveidika",
+      "pages": 12,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372787",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372787"
+    },
+    {
+      "catalog_no": 17625,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "కన్యమరియమ్మ పిల్లల సభ యొక్క క్రమ పుస్తకము",
+      "english_title": "Aartaraqs-aamand-i",
+      "pages": 84,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332204",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332204"
+    },
+    {
+      "catalog_no": 17626,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "పాఠపూజ ఆత్మలపూజ వేస్పెరి",
+      "english_title": "Paat'hapuuja Aatmalapuuja Veisperi",
+      "pages": 44,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332386",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332386"
+    },
+    {
+      "catalog_no": 17627,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "జీససు సందేశము",
+      "english_title": "Jiisasu San'deishan' T'aal St'aayi",
+      "pages": 151,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.371033",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.371033"
+    },
+    {
+      "catalog_no": 17628,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "యెహాను సువార్త",
+      "english_title": "Yehaanu Suvaarta",
+      "pages": 130,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332461",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332461"
+    },
+    {
+      "catalog_no": 17629,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "శ్రీదీక్షితపద్దతి నియమావళి",
+      "english_title": "Sri Dikshita Paddhati Niyamavali (Rules of the Dikshita Procedure)",
+      "pages": 52,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332138",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332138"
+    },
+    {
+      "catalog_no": 17630,
+      "category": "భగవద్గీత",
+      "category_en": "Bhagavad Gita",
+      "telugu_title": "భగవద్గీత",
+      "english_title": "Bhagavad Gita",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.28046",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.28046"
+    },
+    {
+      "catalog_no": 17631,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శకుంతలాపరిణయము",
+      "english_title": "Sakuntala Parinayamu (The Marriage of Sakuntala)",
+      "pages": 80,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386803",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386803"
+    },
+    {
+      "catalog_no": 17632,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "ఆర్యధర్మప్రత్యక్షఫలబోధిని",
+      "english_title": "Arya Dharma Pratyaksha Phala Bodhini",
+      "pages": 192,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.388461",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.388461"
+    },
+    {
+      "catalog_no": 17633,
+      "category": "కథలు",
+      "category_en": "Stories",
+      "telugu_title": "పాణిగృహీతా శ్రవణానంద శృంఖల",
+      "english_title": "Panigruhita, Sravanananda Srunkhala",
+      "pages": 155,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333220",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333220"
+    },
+    {
+      "catalog_no": 17634,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "విజయనందన విలాసము",
+      "english_title": "Vijayanandana Vilasamu",
+      "pages": 136,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373298",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373298"
+    },
+    {
+      "catalog_no": 17635,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "విజయనగర సామ్రాజ్యము",
+      "english_title": "Vijayanagara Samrajyamu (The Vijayanagara Empire)",
+      "pages": 319,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.392687",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.392687"
+    },
+    {
+      "catalog_no": 17636,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "విమర్శ వినోదము",
+      "english_title": "Vimarsa Vinodamu (The Pleasures of Criticism)",
+      "pages": 68,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333247",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333247"
+    },
+    {
+      "catalog_no": 17637,
+      "category": "కవులు",
+      "category_en": "Poets",
+      "telugu_title": "ఆడిదము సూరకవి",
+      "english_title": "Adidamu Surakavi",
+      "pages": 160,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389539",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389539"
+    },
+    {
+      "catalog_no": 17638,
+      "category": "ఉప వేదాలు",
+      "category_en": "Upavedas",
+      "telugu_title": "హిందూగృహవైద్యము ప్రథమ భాగము",
+      "english_title": "Hindu Gruha Vaidyamu, Part 1 (Hindu Home Medicine)",
+      "pages": 112,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390372",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390372"
+    },
+    {
+      "catalog_no": 17639,
+      "category": "విజ్ఞానము",
+      "category_en": "Science & Knowledge",
+      "telugu_title": "పశు శాస్త్రము",
+      "english_title": "Pasu Sastramu (The Science of Cattle)",
+      "pages": 136,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.385782",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.385782"
+    },
+    {
+      "catalog_no": 17640,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ముక్తావళి నాటకము",
+      "english_title": "Muktavali Natakamu",
+      "pages": 103,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389767",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389767"
+    },
+    {
+      "catalog_no": 17641,
+      "category": "రాజ యోగం",
+      "category_en": "Raja Yoga",
+      "telugu_title": "మయూరాసనము",
+      "english_title": "Mayurasanamu (The Peacock Posture)",
+      "pages": 44,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390293",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390293"
+    },
+    {
+      "catalog_no": 17642,
+      "category": "సామాజిక అవగాహన",
+      "category_en": "Social Awareness",
+      "telugu_title": "బాల వితంతు విలాపము",
+      "english_title": "Bala Vitantu Vilapamu (The Child Widow's Lament)",
+      "pages": 57,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330366",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.330366"
+    },
+    {
+      "catalog_no": 17643,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "మాఘకావ్యము సంస్కృతాంధ్ర వ్యాఖ్యాన శబ్దసమాససహితము",
+      "english_title": "Magha Kavyamu with Sanskrit and Telugu Commentary",
+      "pages": 381,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.393716",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.393716"
+    },
+    {
+      "catalog_no": 17644,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "అవిమారకము",
+      "english_title": "Avimarakamu",
+      "pages": 102,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333161",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333161"
+    },
+    {
+      "catalog_no": 17645,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "రామరాజీయము",
+      "english_title": "Ramarajiyamu",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386474",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386474"
+    },
+    {
+      "catalog_no": 17646,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "బిల్హణీయము",
+      "english_title": "Bilhaniyamu",
+      "pages": 89,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386850",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386850"
+    },
+    {
+      "catalog_no": 17647,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "విశ్వగుణాదర్శము",
+      "english_title": "Visvagunadarsamu",
+      "pages": 736,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387677",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387677"
+    },
+    {
+      "catalog_no": 17648,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "గుంటూరి సీమ, ఉత్తర రంగము",
+      "english_title": "Gunturi Sima, Uttara Rangamu",
+      "pages": 174,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389872",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389872"
+    },
+    {
+      "catalog_no": 17649,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "నవచోళ చరిత్ర",
+      "english_title": "Nava Chola Charitra",
+      "pages": 156,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.328686",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.328686"
+    },
+    {
+      "catalog_no": 17650,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "బుద్ధబోధ సుధ",
+      "english_title": "Buddha Bodha Sudha (Nectar of the Buddha's Teaching)",
+      "pages": 293,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330378",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.330378"
+    },
+    {
+      "catalog_no": 17651,
+      "category": "కథలు",
+      "category_en": "Stories",
+      "telugu_title": "దుర్మార్గచరిత్రము (A fool and his family)",
+      "english_title": "Durmarga Charitramu (A Fool and His Family)",
+      "pages": 65,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389260",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389260"
+    },
+    {
+      "catalog_no": 17652,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "తపతీసంవరణము",
+      "english_title": "Tapati Samvaranamu",
+      "pages": 90,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389314",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389314"
+    },
+    {
+      "catalog_no": 17653,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "వృత్తిప్రభాకరము",
+      "english_title": "Vrutti Prabhakaramu",
+      "pages": 532,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386083",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386083"
+    },
+    {
+      "catalog_no": 17654,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శివలీలావిలాసము",
+      "english_title": "Siva Lila Vilasamu",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386735",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386735"
+    },
+    {
+      "catalog_no": 17655,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "చంపూరామాయణము",
+      "english_title": "Champu Ramayanamu",
+      "pages": 168,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.388068",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.388068"
+    },
+    {
+      "catalog_no": 17656,
+      "category": "భాగవతము",
+      "category_en": "Bhagavatam",
+      "telugu_title": "శ్రీమద్భాగవతసారము",
+      "english_title": "Srimad Bhagavata Saramu",
+      "pages": 421,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372875",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372875"
+    },
+    {
+      "catalog_no": 17657,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "జ్ఞానలహరీ",
+      "english_title": "Jnana Lahari",
+      "pages": 41,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332049",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332049"
+    },
+    {
+      "catalog_no": 17658,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "విభీషణపట్టాభిషేక నాటకము",
+      "english_title": "Vibhishana Pattabhisheka Natakamu",
+      "pages": 134,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372931",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372931"
+    },
+    {
+      "catalog_no": 17659,
+      "category": "భగవద్గీత",
+      "category_en": "Bhagavad Gita",
+      "telugu_title": "భగవద్గీత",
+      "english_title": "Bhagavad Gita",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.28047",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.28047"
+    },
+    {
+      "catalog_no": 17660,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "కువలయాశ్వ చరిత్రము",
+      "english_title": "Kuvalayasva Charitramu",
+      "pages": 114,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373285",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373285"
+    },
+    {
+      "catalog_no": 17661,
+      "category": "సామాజిక అవగాహన",
+      "category_en": "Social Awareness",
+      "telugu_title": "అపూర్వ సంఘసంస్కరణము",
+      "english_title": "Apurva Sangha Samskaranamu (An Extraordinary Social Reform)",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.391474",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.391474"
+    },
+    {
+      "catalog_no": 17662,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "'నవయుగము' గాంధి విజయము",
+      "english_title": "Navayugamu: Gandhi Vijayamu (The New Age: The Triumph of Gandhi)",
+      "pages": 104,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.388953",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.388953"
+    },
+    {
+      "catalog_no": 17663,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "రసపుత్ర కదనము",
+      "english_title": "Rasaputra Kadanamu (The Rajput War)",
+      "pages": 124,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333087",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333087"
+    },
+    {
+      "catalog_no": 17664,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శివతత్వసారము",
+      "english_title": "Siva Tattva Saramu",
+      "pages": 92,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333223",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333223"
+    },
+    {
+      "catalog_no": 17665,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "రామచంద్రోపాఖ్యానము",
+      "english_title": "Ramachandropakhyanamu",
+      "pages": 339,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387103",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387103"
+    },
+    {
+      "catalog_no": 17666,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "బలజా సౌభద్రీయము",
+      "english_title": "Balaja Saubhadriyamu",
+      "pages": 80,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389927",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389927"
+    },
+    {
+      "catalog_no": 17667,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "నిర్వచనోత్తర రామాయణము",
+      "english_title": "Nirvachanottara Ramayanamu",
+      "pages": 145,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395109",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395109"
+    },
+    {
+      "catalog_no": 17668,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "సంగీత సైంధవార్జునము",
+      "english_title": "Sangita Saindhavarjunamu",
+      "pages": 78,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395446",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395446"
+    },
+    {
+      "catalog_no": 17669,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "విజ్ఞాన చంద్రికా మండలి 1913వ సంవత్సరము వరకు కార్యనివేదనము",
+      "english_title": "Vignana Chandhrika Mandali",
+      "pages": 48,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387613",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387613"
+    },
+    {
+      "catalog_no": 17670,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "బాలజేసునాధునియొక్క నవదిన ప్రసంగము",
+      "english_title": "Baalajeisunaadhuniyokka Navadina Prasan'gamu",
+      "pages": 84,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332621",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332621"
+    },
+    {
+      "catalog_no": 17671,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "క్రైస్తవ గూఢార్ధ ప్రదీపిక",
+      "english_title": "Kraistava Goodarda Pradeepika",
+      "pages": 159,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390234",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390234"
+    },
+    {
+      "catalog_no": 17672,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "జ్ఞానోపదేశ సంక్షేపము ప్రతిరోజు చెప్పతగిన తిరుమంత్రములు",
+      "english_title": "Jnj-aanoopadeishasan'qs-eipamu Pratirooju Cheppatagina Tirumaan'tramulu",
+      "pages": 91,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332296",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332296"
+    },
+    {
+      "catalog_no": 17673,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "సత్యవేదసంక్షేప సంగ్రహము",
+      "english_title": "Satyaveidasan'qs-eipa San'graamamu",
+      "pages": 48,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332607",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332607"
+    },
+    {
+      "catalog_no": 17674,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "లోకరక్షకుని జననము",
+      "english_title": "Lookaraqs-akunijananamu",
+      "pages": 30,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332410",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332410"
+    },
+    {
+      "catalog_no": 17675,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "క్రైస్తవ భక్తిగీతములు",
+      "english_title": "Kraistavabhaktigiitaalu",
+      "pages": 34,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332418",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332418"
+    },
+    {
+      "catalog_no": 17676,
+      "category": "ఇస్లామిక్ సాహిత్యం",
+      "category_en": "Islamic Literature",
+      "telugu_title": "బిస్ మిల్లా హిఱ్ఱహమా నిఱ్ఱహీమ్",
+      "english_title": "Bismilla Hirrahama Nirahim",
+      "pages": 63,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386872",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386872"
+    },
+    {
+      "catalog_no": 17677,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "నెహ్రూ - సోషలిజం",
+      "english_title": "Nehru-socialism",
+      "pages": 62,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.396193",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.396193"
+    },
+    {
+      "catalog_no": 17678,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "ఉత్తరించు ఆత్మలయొక్క స్మరణమాసము",
+      "english_title": "Uttarin'chu Aatmalayokka Smarand-amaasamu",
+      "pages": 268,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332318",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332318"
+    },
+    {
+      "catalog_no": 17679,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "పరిశుద్ద బాప్తిస్తము",
+      "english_title": "Parishudda Baaptistamu",
+      "pages": 46,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332360",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332360"
+    },
+    {
+      "catalog_no": 17680,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "కాశ్మీర్ ముస్లిం ప్రముఖుడు కనుగొనిన వృత్తాంతము",
+      "english_title": "Kaashmiir Muslin' Pramukhud'u Kanugonina Vrxttaan'tamu",
+      "pages": 18,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372882",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372882"
+    },
+    {
+      "catalog_no": 17681,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "శశాంక (నాటకమ్)",
+      "english_title": "Shashaan’ka Naat’akam",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.371670",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.371670"
+    },
+    {
+      "catalog_no": 17682,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ప్రతిమా నాటకము",
+      "english_title": "Pratimaanaat’akamu",
+      "pages": 164,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.331291",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.331291"
+    },
+    {
+      "catalog_no": 17683,
+      "category": "కవిత్వం & కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "ప్రాచీన కావ్యమంజరి",
+      "english_title": "Praachiina Kaavyaman’jari",
+      "pages": 190,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.492161",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.492161"
+    },
+    {
+      "catalog_no": 17684,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "శ్రీమద్రామాయణకల్పవృక్షము - బాలకాండము",
+      "english_title": "Shriimadraamaayand-a Kalpavrxqs-amu Baalakaan’d’amu",
+      "pages": 401,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.371623",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.371623"
+    },
+    {
+      "catalog_no": 17685,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "శ్రీ మద్రామాయణ కల్పవృక్షము అయోధ్యాకాండము",
+      "english_title": "Shrii Madraamaayand-a Kalpavrxqs-amu Ayoodhyaakaan’d’amu",
+      "pages": 373,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.371556",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.371556"
+    },
+    {
+      "catalog_no": 17686,
+      "category": "వ్యాసాలు & సమీక్షలు",
+      "category_en": "Essays & Criticism",
+      "telugu_title": "తెలుగు పోటీపరీక్షా వ్యాసములు",
+      "english_title": "Telugu Poti Pareekshya Vyasamulu",
+      "pages": 206,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387394",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387394"
+    },
+    {
+      "catalog_no": 17687,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "రాజా ఈడిపస్",
+      "english_title": "Rajaa Eedipas",
+      "pages": 150,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389021",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389021"
+    },
+    {
+      "catalog_no": 17688,
+      "category": "జీవిత చరిత్రలు",
+      "category_en": "Biographies",
+      "telugu_title": "రాణాప్రతాపసింహచరిత్ర",
+      "english_title": "Ranaprathapacharitra-ithihasika Prabandamu",
+      "pages": 348,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373664",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373664"
+    },
+    {
+      "catalog_no": 17689,
+      "category": "కథలు, నవలలు",
+      "category_en": "Novels",
+      "telugu_title": "మృత్యుంజయుడు",
+      "english_title": "Mrutyanjayudu",
+      "pages": 189,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395000",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395000"
+    },
+    {
+      "catalog_no": 17690,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "శాంతియుత సహజీవనం",
+      "english_title": "శాంతియుత సహజీవనం",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.30417",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.30417"
+    },
+    {
+      "catalog_no": 17691,
+      "category": "వ్యాసాలు & సమీక్షలు",
+      "category_en": "Essays & Criticism",
+      "telugu_title": "భారతీయ ప్రతిభ",
+      "english_title": "Barathiya Prathiba",
+      "pages": 186,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330259",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.330259"
+    },
+    {
+      "catalog_no": 17692,
+      "category": "కవిత్వం & కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శశిదూతము",
+      "english_title": "Shasi Doothamu",
+      "pages": 26,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373636",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373636"
+    },
+    {
+      "catalog_no": 17693,
+      "category": "కరపత్రాలు & వివిధ రచనలు",
+      "category_en": "Pamphlets & Ephemera",
+      "telugu_title": "శ్రీ త్యాగరాజ స్వామి శతవార్షికోత్సవ సంచిక",
+      "english_title": "Shrii Tyaagaraaja Svaami Shatavaarshhikootsava San’chika",
+      "pages": 260,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372892",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372892"
+    },
+    {
+      "catalog_no": 17694,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శ్రీ మహేంద్ర విజయము",
+      "english_title": "Sri Mahendra Vijayamu (The Triumph of Mahendra)",
+      "pages": 209,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333216",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333216"
+    },
+    {
+      "catalog_no": 17695,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "రంగరాయ చరిత్రము",
+      "english_title": "Rangaraya Charitramu (The Story of Ranga Raya)",
+      "pages": 178,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333239",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333239"
+    },
+    {
+      "catalog_no": 17696,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "భోజసుతాపరిణయము",
+      "english_title": "Bhojasuta Parinayamu (The Marriage of Bhoja's Daughter)",
+      "pages": 110,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333290",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333290"
+    },
+    {
+      "catalog_no": 17697,
+      "category": "కథలు",
+      "category_en": "Stories",
+      "telugu_title": "ఆసోప్యస్పాబాల్స్",
+      "english_title": "Asopyaspabals (Aesop's Fables)",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.27773",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.27773"
+    },
+    {
+      "catalog_no": 17698,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ఉత్తరరామచరిత నాటకము",
+      "english_title": "Uttara Rama Charita Natakamu",
+      "pages": 170,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330007",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.330007"
+    },
+    {
+      "catalog_no": 17699,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "జ్ఞానలహరీ",
+      "english_title": "Jnana Lahari (Wave of Knowledge)",
+      "pages": 44,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332217",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332217"
+    },
+    {
+      "catalog_no": 17700,
+      "category": "భగవద్గీత",
+      "category_en": "Bhagavad Gita",
+      "telugu_title": "భగవద్గీత",
+      "english_title": "Bhagavad Gita",
+      "pages": 90,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332797",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332797"
+    },
+    {
+      "catalog_no": 17701,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "పంచబంధ విముక్తి",
+      "english_title": "Panchabandha Vimukti (Release from the Five Bonds)",
+      "pages": 44,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332954",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332954"
+    },
+    {
+      "catalog_no": 17702,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "మల్లికా మారుత ప్రకరణము",
+      "english_title": "Mallika Maruta Prakaranamu",
+      "pages": 135,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333171",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333171"
+    },
+    {
+      "catalog_no": 17703,
+      "category": "సూక్తులు",
+      "category_en": "Quotes & Aphorisms",
+      "telugu_title": "ఆచార్య సూక్తి ముక్తావళి",
+      "english_title": "Acharya Sukti Muktavali",
+      "pages": 572,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333484",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333484"
+    },
+    {
+      "catalog_no": 17704,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "ప్రణయ కుసుమము",
+      "english_title": "Pranaya Kusumamu (Flower of Love)",
+      "pages": 108,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333149",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333149"
+    },
+    {
+      "catalog_no": 17705,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "ఆధానపంచకం",
+      "english_title": "Adhana Panchakam",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.27523",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.27523"
+    },
+    {
+      "catalog_no": 17706,
+      "category": "భక్తి యోగం",
+      "category_en": "Bhakti Yoga",
+      "telugu_title": "కర్ణామృతము",
+      "english_title": "Karnamritamu (Nectar for the Ears)",
+      "pages": 20,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332280",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332280"
+    },
+    {
+      "catalog_no": 17707,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "చాటుపద్య మణిమంజరి (ద్వితీయ భాగము)",
+      "english_title": "Chatupadya Manimanjari, Part 2",
+      "pages": 174,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373109",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373109"
+    },
+    {
+      "catalog_no": 17708,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "యుద్ధమల్లుని బెజవాడ శిలాశాసనము (9వ క్రైస్తవశతాబ్దము నాటిది)",
+      "english_title": "Yuddhamalluni Bejavada Silasasanamu (Yuddhamalla's Bezwada Inscription)",
+      "pages": 34,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.384907",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.384907"
+    },
+    {
+      "catalog_no": 17709,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "విక్రమోర్వశీయము",
+      "english_title": "Vikramorvasiyamu",
+      "pages": 72,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389425",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389425"
+    },
+    {
+      "catalog_no": 17710,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "మిత్రవిందా పరిణయ నాటకము",
+      "english_title": "Mitravinda Parinaya Natakamu",
+      "pages": 87,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.394987",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.394987"
+    },
+    {
+      "catalog_no": 17711,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "సీమంతినీ కళ్యాణము",
+      "english_title": "Simantini Kalyanamu (The Marriage of Simantini)",
+      "pages": 152,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386660",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386660"
+    },
+    {
+      "catalog_no": 17712,
+      "category": "విజ్ఞానము",
+      "category_en": "Science & Knowledge",
+      "telugu_title": "భేషజకల్పము",
+      "english_title": "Bheshaja Kalpamu",
+      "pages": 187,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386717",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386717"
+    },
+    {
+      "catalog_no": 17713,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "మయూరాసనము",
+      "english_title": "Mayurasanamu (The Peacock Throne)",
+      "pages": 42,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.391958",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.391958"
+    },
+    {
+      "catalog_no": 17714,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ముక్తావళి నాటకము",
+      "english_title": "Muktavali Natakamu",
+      "pages": 104,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.328614",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.328614"
+    },
+    {
+      "catalog_no": 17715,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శ్రీ యాచశూరేంద్రవిజయము",
+      "english_title": "Sri Yacha Surendra Vijayamu",
+      "pages": 136,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387275",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387275"
+    },
+    {
+      "catalog_no": 17716,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "నర్మదాపురుకుత్సీయము",
+      "english_title": "Narmada Purukutsiyamu",
+      "pages": 137,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395061",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395061"
+    },
+    {
+      "catalog_no": 17717,
+      "category": "వేదాంగాలు",
+      "category_en": "Vedangas",
+      "telugu_title": "ప్రాకృతభాషోత్పత్తి",
+      "english_title": "Prakrita Bhashotpatti (The Origin of the Prakrit Languages)",
+      "pages": 89,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386293",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386293"
+    },
+    {
+      "catalog_no": 17718,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "లక్ష్మణరాయ వ్యాసావళి ప్రథమ సంపుటము",
+      "english_title": "Lakshmanaraya Vyasavali, Volume 1",
+      "pages": 331,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390247",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390247"
+    },
+    {
+      "catalog_no": 17719,
+      "category": "విజ్ఞానము",
+      "category_en": "Science & Knowledge",
+      "telugu_title": "వైద్యామృతము",
+      "english_title": "Vaidyamritamu",
+      "pages": 208,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.392680",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.392680"
+    },
+    {
+      "catalog_no": 17720,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "విశ్వగుణాదర్శము",
+      "english_title": "Visvagunadarsamu",
+      "pages": 752,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373225",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373225"
+    },
+    {
+      "catalog_no": 17721,
+      "category": "కవులు",
+      "category_en": "Poets",
+      "telugu_title": "సంస్కృతకవిజీవితము",
+      "english_title": "Samskrita Kavi Jivitamu (Lives of the Sanskrit Poets)",
+      "pages": 252,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.491947",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.491947"
+    },
+    {
+      "catalog_no": 17722,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "అలంకార తత్త్వ విచారము",
+      "english_title": "Alankara Tattva Vicharamu",
+      "pages": 121,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333229",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333229"
+    },
+    {
+      "catalog_no": 17723,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "శ్రీ కొండవీటి చరిత్రము",
+      "english_title": "Sri Kondaviti Charitramu (The History of Kondavidu)",
+      "pages": 166,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332173",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332173"
+    },
+    {
+      "catalog_no": 17724,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "చంద్రభాను చరిత్రము",
+      "english_title": "Chandrabhanu Charitramu",
+      "pages": 156,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333191",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333191"
+    },
+    {
+      "catalog_no": 17725,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "వసుచరిత్ర విమర్శనము",
+      "english_title": "Vasu Charitra Vimarsanamu",
+      "pages": 115,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333231",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333231"
+    },
+    {
+      "catalog_no": 17726,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "ప్రియదర్శికా నాటిక",
+      "english_title": "Priyadarsika Natika",
+      "pages": 138,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386435",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386435"
+    },
+    {
+      "catalog_no": 17727,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "రుక్మిణీపరిణయము",
+      "english_title": "Rukmini Parinayamu (The Marriage of Rukmini)",
+      "pages": 81,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386525",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386525"
+    },
+    {
+      "catalog_no": 17728,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "పాంచాలీస్వయంవరము",
+      "english_title": "Panchali Svayamvaramu",
+      "pages": 84,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390367",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390367"
+    },
+    {
+      "catalog_no": 17729,
+      "category": "సూక్తులు",
+      "category_en": "Quotes & Aphorisms",
+      "telugu_title": "నీతి ముక్తావళి- ప్రథమ భాగము",
+      "english_title": "Niti Muktavali, Part 1",
+      "pages": 59,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395077",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395077"
+    },
+    {
+      "catalog_no": 17730,
+      "category": "భక్తి యోగం",
+      "category_en": "Bhakti Yoga",
+      "telugu_title": "ప్రపన్న సౌభాగ్యస్తుతి",
+      "english_title": "Prapanna Saubhagya Stuti",
+      "pages": 88,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.372960",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.372960"
+    },
+    {
+      "catalog_no": 17731,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "రామరాయ విలాసము",
+      "english_title": "Rama Raya Vilasamu",
+      "pages": 130,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.329055",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.329055"
+    },
+    {
+      "catalog_no": 17732,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "ధార్మికోల్లాసిని",
+      "english_title": "Dharmikollasini",
+      "pages": 77,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.392406",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.392406"
+    },
+    {
+      "catalog_no": 17733,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "శ్రీరామజననము",
+      "english_title": "Sri Rama Jananamu (The Birth of Rama)",
+      "pages": 42,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395789",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395789"
+    },
+    {
+      "catalog_no": 17734,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శకుంతలా పరిణయము",
+      "english_title": "Sakuntala Parinayamu",
+      "pages": 80,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389099",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389099"
+    },
+    {
+      "catalog_no": 17735,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "గుంటూరి సీమ, ఉత్తరరంగము",
+      "english_title": "Gunturi Sima: Uttararangamu",
+      "pages": 180,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.329531",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.329531"
+    },
+    {
+      "catalog_no": 17736,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "శ్రీవేంకట రామకృష్ణ గ్రంథమాల-ద్వితీయ గుచ్ఛకము",
+      "english_title": "Sri Venkata Ramakrishna Granthamala, Second Cluster",
+      "pages": 378,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.370873",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.370873"
+    },
+    {
+      "catalog_no": 17737,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "చమత్కార మంజరి",
+      "english_title": "Chamatkara Manjari",
+      "pages": 64,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373244",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.373244"
+    },
+    {
+      "catalog_no": 17738,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "నా మహారాష్ట్రయాత్ర ప్రథమ భాగము",
+      "english_title": "Na Maharashtra Yatra, Part 1 (My Travels in Maharashtra)",
+      "pages": 270,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.385263",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.385263"
+    },
+    {
+      "catalog_no": 17739,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "చింతామణి",
+      "english_title": "Chintamani",
+      "pages": 130,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387772",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387772"
+    },
+    {
+      "catalog_no": 17740,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "చారుమతీపరిణయము",
+      "english_title": "Charumati Parinayamu",
+      "pages": 131,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.388079",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.388079"
+    },
+    {
+      "catalog_no": 17741,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "పార్వతీపరిణయనాటకము",
+      "english_title": "Parvati Parinaya Natakamu",
+      "pages": 44,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.392101",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.392101"
+    },
+    {
+      "catalog_no": 17742,
+      "category": "పురాణములు",
+      "category_en": "Puranas",
+      "telugu_title": "మత్స్య పురాణము",
+      "english_title": "Matsya Puranamu",
+      "pages": 132,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.394970",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.394970"
+    },
+    {
+      "catalog_no": 17743,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "సారంగధర చరిత్రము",
+      "english_title": "Sarangadhara Charitramu",
+      "pages": 193,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387182",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387182"
+    },
+    {
+      "catalog_no": 17744,
+      "category": "విజ్ఞానము",
+      "category_en": "Science & Knowledge",
+      "telugu_title": "భౌతిక శాస్త్రము",
+      "english_title": "Bhautika Sastramu (Physics)",
+      "pages": 474,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389981",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389981"
+    },
+    {
+      "catalog_no": 17745,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "నిరంకుశోపాఖ్యానము",
+      "english_title": "Nirankusopakhyanamu",
+      "pages": 56,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395097",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395097"
+    },
+    {
+      "catalog_no": 17746,
+      "category": "ధర్మము",
+      "category_en": "Dharma",
+      "telugu_title": "ప్రాయశ్చిత్తపశుమీమాంసా",
+      "english_title": "Prayaschitta Pasu Mimamsa",
+      "pages": 62,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332308",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332308"
+    },
+    {
+      "catalog_no": 17747,
+      "category": "విజ్ఞానము",
+      "category_en": "Science & Knowledge",
+      "telugu_title": "వ్యవసాయశాస్త్రము ప్రధమ సంపుటము మొదటిభాగము",
+      "english_title": "Vyavasaya Sastramu, Volume 1, Part 1 (Agriculture)",
+      "pages": 332,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389474",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389474"
+    },
+    {
+      "catalog_no": 17748,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "ఆంధ్ర బిల్హణీయము",
+      "english_title": "Andhra Bilhaniyamu",
+      "pages": 105,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.389829",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.389829"
+    },
+    {
+      "catalog_no": 17749,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "త్రైశంకు విజయము",
+      "english_title": "Traisanku Vijayamu",
+      "pages": 52,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332261",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332261"
+    },
+    {
+      "catalog_no": 17750,
+      "category": "కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "స్నేహలతాదేవి",
+      "english_title": "Snehalata Devi",
+      "pages": 42,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333154",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333154"
+    },
+    {
+      "catalog_no": 17751,
+      "category": "వ్యక్తిత్వ వికాసం",
+      "category_en": "Personality Development",
+      "telugu_title": "ధైర్యకవచము",
+      "english_title": "Dhairya Kavachamu (The Armour of Courage)",
+      "pages": 122,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333209",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.333209"
+    },
+    {
+      "catalog_no": 17752,
+      "category": "భగవద్గీత",
+      "category_en": "Bhagavad Gita",
+      "telugu_title": "శ్రీభగవద్గీతాగర్భిత భావబోధిని",
+      "english_title": "Sri Bhagavad Gita Garbhita Bhava Bodhini",
+      "pages": 752,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.329221",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.329221"
+    },
+    {
+      "catalog_no": 17753,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "బాప్తిసమునకు సిద్ధపడేవారికి నేర్పవలసిన పాఠములు",
+      "english_title": "Baaptisamunaku Siddhapad'eivaariki Neirpavalasina Paat'hamulu",
+      "pages": 30,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332391",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332391"
+    },
+    {
+      "catalog_no": 17754,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "సత్యవేదచరిత్రసంగ్రహము",
+      "english_title": "Satyaveidacharitrasan'grahamu",
+      "pages": 144,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332326",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332326"
+    },
+    {
+      "catalog_no": 17755,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "బైబిల్ పదాల నిఘంటువు తెలుగు",
+      "english_title": "Bible Concordence Telugu",
+      "pages": 1158,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.370917",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.370917"
+    },
+    {
+      "catalog_no": 17756,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "పరిశుద్ధ లేఖనములు",
+      "english_title": "Parishuddha Leikanamulu",
+      "pages": 40,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332653",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.332653"
+    },
+    {
+      "catalog_no": 17757,
+      "category": "కథలు, నవలలు",
+      "category_en": "Stories",
+      "telugu_title": "Mahasweetha Devi : uttama Kathalu",
+      "english_title": "Mahasweetha Devi : uttama Kathalu",
+      "pages": 0,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/dli.ministry.29386",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "dli.ministry.29386"
+    },
+    {
+      "catalog_no": 17758,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "నిజాం రాష్ట్రం ఆంధ్రమహాసభ అధ్యక్షోపన్యాసములు",
+      "english_title": "Nizam Rasta Asta Mandhra Mahasabha (adyakshopanyasamu)",
+      "pages": 36,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395120",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395120"
+    },
+    {
+      "catalog_no": 17759,
+      "category": "పురాణాలు",
+      "category_en": "Puranas",
+      "telugu_title": "ఆంధ్రవచన శివమహాపురాణం",
+      "english_title": "Andhravachana Shivamahapuranam",
+      "pages": 955,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.448430",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.448430"
+    },
+    {
+      "catalog_no": 17760,
+      "category": "కవులు",
+      "category_en": "Poets",
+      "telugu_title": "శ్రీ దేవులపల్లి కృష్ణశాస్త్రి కృతులు కృష్ణపక్షము ప్రవాసము ఊర్వశి",
+      "english_title": "Shrii Deivulapalli Krxshhnd-ashaastri Krxtulu",
+      "pages": 162,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.492249",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.492249"
+    },
+    {
+      "catalog_no": 17761,
+      "category": "భాగవతం",
+      "category_en": "Bhagavatam",
+      "telugu_title": "శ్రీభాగవత దర్శనము భాగవత కథ ప్రథమ ఖండము",
+      "english_title": "Sri Bhagavatha Darshanamu -bhagavatha Katha- Prathama Kandamu",
+      "pages": 302,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386918",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386918"
+    },
+    {
+      "catalog_no": 17762,
+      "category": "జానపద కళలు",
+      "category_en": "Folk & Performing Arts",
+      "telugu_title": "యువజనోద్యమము బుర్రకథ",
+      "english_title": "Vaishya Yuvajanoodyamamu",
+      "pages": 76,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.491614",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.491614"
+    },
+    {
+      "catalog_no": 17763,
+      "category": "కథలు, నవలలు",
+      "category_en": "Stories",
+      "telugu_title": "హాహా హూహూ",
+      "english_title": "Haahaa Huu Huu",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.370911",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.370911"
+    },
+    {
+      "catalog_no": 17764,
+      "category": "జీవిత చరిత్రలు",
+      "category_en": "Biographies",
+      "telugu_title": "రాణాప్రతాపసింహచరిత్ర",
+      "english_title": "Ranapratapa Simha Charitra-ithi Hasika Prabandamu",
+      "pages": 356,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386488",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.386488"
+    },
+    {
+      "catalog_no": 17765,
+      "category": "కవిత్వం & కావ్యాలు",
+      "category_en": "Poetry & Classics (Kavyalu)",
+      "telugu_title": "ఖండకావ్యములు",
+      "english_title": "Khanda Kavyamulu",
+      "pages": 434,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.390222",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.390222"
+    },
+    {
+      "catalog_no": 17766,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "విజయనగర రాజుల కథలు",
+      "english_title": "Vijayanagara Rajula Kathalu",
+      "pages": 53,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387619",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387619"
+    },
+    {
+      "catalog_no": 17767,
+      "category": "వ్యాసాలు & సమీక్షలు",
+      "category_en": "Essays & Criticism",
+      "telugu_title": "భారతదేశం-విశ్వవైభవం",
+      "english_title": "Bharata Desham-vishwa Vaibhavam",
+      "pages": 49,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387989",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.387989"
+    },
+    {
+      "catalog_no": 17768,
+      "category": "దేవతలు",
+      "category_en": "Deities",
+      "telugu_title": "ప్రద్యుమ్న చరిత్రము",
+      "english_title": "Pradyumnacaritramu",
+      "pages": 186,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.395250",
+      "source_label": "Internet Archive (DLI)",
+      "date_added": "2026-12-30",
+      "source_id": "in.ernet.dli.2015.395250"
     }
   ],
   "descriptions": {
@@ -259458,6 +261723,2120 @@
         "human_reviewed": "none",
         "reviewer": null,
         "review_date": null
+      }
+    },
+    "17618": {
+      "author_en": "",
+      "author_te": "పుట్టా పక్కీరదాసానందయోగి",
+      "year": 1911,
+      "desc_en": "Spiritual treatise by a yogi of the Avadhuta line.",
+      "desc_te": "పంచబంధ విముక్తి — అవధూత పరంపరకు చెందిన ఒక యోగి రచించిన ఆధ్యాత్మిక గ్రంథం (రచయిత పేరు గ్రంథంలో ధృవీకరించబడలేదు).",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17619": {
+      "author_en": "",
+      "author_te": "భవభూతి (మూలం), మల్లాది సూర్యనారాయణశాస్త్రి (అను.)",
+      "year": 1909,
+      "desc_en": "Telugu translation of Bhavabhuti's play. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "ఉత్తర రామచరిత నాటకము — భవభూతి సంస్కృత నాటకానికి మల్లాది సూర్యనారాయణశాస్త్రి చేసిన తెలుగు అనువాదం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17620": {
+      "author_en": "",
+      "author_te": "శరత చంద్ర పర్కరు (మూలం, బెంగాలీ నుండి), శ్రీనివాసరావు (అను.)",
+      "year": 1923,
+      "desc_en": "Crime story; the scan appears to be of a later (1940s) edition. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "చోరశిఖామణి — నేరకథ; ఈ ప్రతి తరువాతి (1940ల నాటి) ముద్రణదిగా కనిపిస్తుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17621": {
+      "author_en": "",
+      "author_te": "ఎ జె గోద్డాన్",
+      "year": 1915,
+      "desc_en": "Christian devotional/spiritual work in Telugu, by A. J. Goddan (per source metadata), 1915.",
+      "desc_te": "ఆత్మయొక్కసేవ — తెలుగులో ఒక క్రైస్తవ ఆధ్యాత్మిక గ్రంథం; మూలాల ప్రకారం రచయిత A. J. Goddan, 1915.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17622": {
+      "author_en": "",
+      "author_te": "నిడమర్తి వేంకటనరసింహారావు(అను.)",
+      "year": 1919,
+      "desc_en": "Telugu translation of a Christian devotional classic, appears to be a rendering of Thomas a Kempis's 'The Imitation of Christ'; translated by Nidamarti Venkata Narasimha Rao, 1919.",
+      "desc_te": "ఆంతరంగికజీవితము (ప్రథమ ద్వితీయ భాగములు) — ఒక క్రైస్తవ భక్తిగ్రంథ తెలుగు అనువాదం, Thomas a Kempis రచించిన 'The Imitation of Christ'కు దగ్గరగా ఉంది; నిడమర్తి వేంకటనరసింహారావు అనువాదం, 1919.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17623": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1916,
+      "desc_en": "A Lutheran Christian hymnal in Telugu, 1916.",
+      "desc_te": "లూతేరన్ కీర్తన పుస్తకము — తెలుగులో ఒక లూథరన్ కీర్తనల పుస్తకం, 1916.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17624": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1951,
+      "desc_en": "A memorandum from prominent Indian Muslim leaders to Dr. Frank Graham, the UN mediator on Kashmir; the DLI-recorded year (1923) is wrong -- Graham's mediation was in the early 1950s, so this is from about 1951, not 1923.",
+      "desc_te": "కాశ్మీర్ మధ్యవర్తి డాక్టర్ గ్రాహాంకు ఇండియా ప్రముఖ ముస్లింల నివేదిక — కాశ్మీర్ అంశంపై ఐరాస మధ్యవర్తి డాక్టర్ ఫ్రాంక్ గ్రాహంకు ప్రముఖ భారతీయ ముస్లిం నాయకులు సమర్పించిన నివేదిక; DLI పేర్కొన్న 1923 తేదీ తప్పు — గ్రాహం మధ్యవర్తిత్వం 1950ల తొలినాళ్ళలో జరిగింది, కనుక ఇది సుమారు 1951 నాటిది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17625": {
+      "author_en": "",
+      "author_te": "వైజాగపట్టణం బిషప్",
+      "year": 1920,
+      "desc_en": "Catholic children's sodality (Children of Mary) rule book issued by the Bishop of Vizagapatam, 1920.",
+      "desc_te": "కన్యమరియమ్మ పిల్లల సభ యొక్క క్రమ పుస్తకము — విశాఖపట్నం బిషప్ విడుదల చేసిన కాథలిక్ పిల్లల సభ (Children of Mary) నియమావళి, 1920.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17626": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1914,
+      "desc_en": "Catholic Mass and Vespers prayer book in Telugu, 1914.",
+      "desc_te": "పాఠపూజ ఆత్మలపూజ వేస్పెరి — తెలుగులో కాథలిక్ మాస్, వెస్పర్స్ ప్రార్థనా గ్రంథం, 1914.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17627": {
+      "author_en": "",
+      "author_te": "టాల్ స్టాయ్(మూలం), తల్లాప్రగడ ప్రకాశరాయుడు(అను.)",
+      "year": 1920,
+      "desc_en": "Telugu translation of Leo Tolstoy's writing on the message/teachings of Jesus; translated by Tallapragada Prakasa Rayudu, 1920.",
+      "desc_te": "జీససు సందేశము — లియో టాల్‌స్టాయ్ యేసు బోధనలపై రాసిన రచనకు తెలుగు అనువాదం; తల్లాప్రగడ ప్రకాశరాయుడు అనువాదం, 1920.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17628": {
+      "author_en": "",
+      "author_te": "జి యన్ తాంసన్",
+      "year": 1909,
+      "desc_en": "Gospel of John in Telugu with commentary by G. N. Thomson (per source metadata), 1909.",
+      "desc_te": "యెహాను సువార్త — G. N. Thomson వ్యాఖ్యానంతో తెలుగులో యోహాను సువార్త, 1909.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17629": {
+      "author_en": "",
+      "author_te": "కోటీశ్వరశాస్త్రిశర్మ",
+      "year": 1905,
+      "desc_en": "Manual of ritual rules and observances.",
+      "desc_te": "శ్రీదీక్షితపద్దతి నియమావళి — కర్మకాండ నియమాల మాన్యువల్.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17630": {
+      "author_en": "",
+      "author_te": "శ్రీకృష్ణ (మూలం), లక్ష్మణాచార్యులు (వ్యాఖ్య)",
+      "year": 1920,
+      "desc_en": "Gita edition/commentary by Lakshmanaachaaryulu. Telugu-script title was reconstructed from the romanized source title. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "భగవద్గీత — లక్ష్మణాచార్యులు రచించిన గీతా ప్రతి/వ్యాఖ్యానం. తెలుగు-లిపి శీర్షిక రోమనైజ్డ్ మూల శీర్షిక నుండి పునర్నిర్మించబడింది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17631": {
+      "author_en": "",
+      "author_te": "కృష్ణకవి",
+      "year": 1916,
+      "desc_en": "Classical kavya by Krishna Kavi.",
+      "desc_te": "శకుంతలాపరిణయము — కృష్ణకవి రచించిన సాంప్రదాయిక కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17632": {
+      "author_en": "",
+      "author_te": "ముదిగొండ నాగలింగశాస్త్రి",
+      "year": 1923,
+      "desc_en": "Explains the tangible benefits of Hindu religious practice.",
+      "desc_te": "ఆర్యధర్మప్రత్యక్షఫలబోధిని — హిందూ ధార్మిక ఆచరణ వల్ల కలిగే ప్రత్యక్ష ఫలాలను వివరించే గ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17633": {
+      "author_en": "",
+      "author_te": "శ్రీపాద సుబ్రమణ్యశాస్త్రి",
+      "year": 1913,
+      "desc_en": "Early prose fiction by Sripada Subrahmanya Sastri.",
+      "desc_te": "పాణిగృహీతా శ్రవణానంద శృంఖల — శ్రీపాద సుబ్రహ్మణ్యశాస్త్రి రచించిన తొలినాటి తెలుగు గద్య కథాసాహిత్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17634": {
+      "author_en": "",
+      "author_te": "మంగళగిరి ఆనందకవి",
+      "year": 1919,
+      "desc_en": "Kavya by Mangalagiri Ananda Kavi.",
+      "desc_te": "విజయనందన విలాసము — మంగళగిరి ఆనందకవి రచించిన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17635": {
+      "author_en": "",
+      "author_te": "దుగ్గిరాల రాఘవచంద్రయ్య చౌదరి",
+      "year": 1913,
+      "desc_en": "History of Vijayanagara by Duggirala Raghavachandrayya Chaudari.",
+      "desc_te": "విజయనగర సామ్రాజ్యము — దుగ్గిరాల రాఘవచంద్రయ్య చౌదరి రచించిన విజయనగర చరిత్ర.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17636": {
+      "author_en": "",
+      "author_te": "వేదమువేంకటరాయ శాస్త్రి",
+      "year": 1920,
+      "desc_en": "Literary criticism by Vedam Venkataraya Sastri.",
+      "desc_te": "విమర్శ వినోదము — వేదము వేంకటరాయ శాస్త్రి రచించిన సాహిత్య విమర్శ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17637": {
+      "author_en": "",
+      "author_te": "ఆడిదము రామారావు",
+      "year": 1919,
+      "desc_en": "Life and work of the poet Adidamu Surakavi.",
+      "desc_te": "ఆడిదము సూరకవి — కవి ఆడిదము సూరకవి జీవితం, రచనలపై గ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17638": {
+      "author_en": "",
+      "author_te": "హెచ్ సుబ్బరాయశాస్త్రి",
+      "year": 1916,
+      "desc_en": "Home remedies in the Indian tradition.",
+      "desc_te": "హిందూగృహవైద్యము ప్రథమ భాగము — భారతీయ సంప్రదాయ గృహవైద్య చిట్కాలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17639": {
+      "author_en": "",
+      "author_te": "టేకుమళ్ల రాజగోపాలరావు",
+      "year": 1912,
+      "desc_en": "Manual on livestock and their care.",
+      "desc_te": "పశు శాస్త్రము — టేకుమళ్ల రాజగోపాలరావు రచించిన పశుపోషణ మాన్యువల్.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17640": {
+      "author_en": "",
+      "author_te": "ధర్మవరం రామకృష్ణమాచార్యులు",
+      "year": 1915,
+      "desc_en": "Play by Dharmavaram Ramakrishnamacharyulu.",
+      "desc_te": "ముక్తావళి నాటకము — ధర్మవరం రామకృష్ణమాచార్యులు రచించిన నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17641": {
+      "author_en": "",
+      "author_te": "కొణకంచి చక్రధరరావు",
+      "year": 1912,
+      "desc_en": "Short work titled after the yogic peacock posture; the subject is read from the title.",
+      "desc_te": "మయూరాసనము — యోగ మయూరాసనం పేరిట ఉన్న చిన్న రచన; విషయం శీర్షిక ద్వారానే తెలుస్తుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17642": {
+      "author_en": "",
+      "author_te": "ముట్నూరి వెంకటసుబ్బారాయుడు, మంగిపూడి వేంకటశర్మ",
+      "year": 1908,
+      "desc_en": "Reform-era verse on the plight of child widows.",
+      "desc_te": "బాల వితంతు విలాపము — బాల వితంతువుల దుస్థితిపై సంస్కరణ యుగపు పద్యరచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17643": {
+      "author_en": "",
+      "author_te": "మల్లినాథసూరి",
+      "year": 1914,
+      "desc_en": "Magha's Sisupalavadha with word-by-word commentary.",
+      "desc_te": "మాఘకావ్యము సంస్కృతాంధ్ర వ్యాఖ్యాన శబ్దసమాససహితము — మాఘుని శిశుపాలవధకు పద, సమాస వివరణతో కూడిన వ్యాఖ్యానం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17644": {
+      "author_en": "",
+      "author_te": "భాసుడు(మూలం), మానవల్లి రామకృష్ణ కవి(అను.)",
+      "year": 1916,
+      "desc_en": "Telugu translation of Bhasa's play by Manavalli Ramakrishna Kavi.",
+      "desc_te": "అవిమారకము — భాసుని నాటకానికి మానవల్లి రామకృష్ణ కవి చేసిన తెలుగు అనువాదం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17645": {
+      "author_en": "",
+      "author_te": "వెంకయ్య, గుస్టావ్ ఆప్పెర్ట్(సం.)",
+      "year": 1923,
+      "desc_en": "Venkayya's verse chronicle of the Aravidu dynasty, edited by Gustav Oppert. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "రామరాజీయము — వెంకయ్య రచించిన ఆరవీటి వంశ చరిత్ర పద్యకావ్యం, గుస్టావ్ ఆప్పెర్ట్ సంపాదకత్వం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17646": {
+      "author_en": "",
+      "author_te": "పండిపెద్ది కృష్ణస్వామి",
+      "year": "",
+      "desc_en": "Poem on the love of the poet Bilhana. Publication year unknown: the recorded 1905 is a DLI placeholder.",
+      "desc_te": "బిల్హణీయము — కవి బిల్హణుని ప్రేమకథపై పండిపెద్ది కృష్ణస్వామి రచన. ప్రచురణ తేదీ తెలియదు: నమోదైన 1905 DLI స్థానభర్తీ తేదీ మాత్రమే.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17647": {
+      "author_en": "",
+      "author_te": "దేవరాజ పెరుమాళ్లయ్య",
+      "year": 1914,
+      "desc_en": "Telugu work after Venkatadhvari's travelogue-satire of the world's virtues and faults.",
+      "desc_te": "విశ్వగుణాదర్శము — వేంకటాధ్వరి ప్రపంచ గుణదోషాలపై రాసిన యాత్రా-వ్యంగ్య కావ్యానికి అనుసరించి దేవరాజ పెరుమాళ్లయ్య రాసిన తెలుగు రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17648": {
+      "author_en": "",
+      "author_te": "తిరుపతి వేంకటేశ్వరులు",
+      "year": 1914,
+      "desc_en": "Verses on the Guntur literary controversy by Tirupati Venkata Kavulu.",
+      "desc_te": "గుంటూరి సీమ, ఉత్తర రంగము — గుంటూరు సాహిత్య వివాదంపై తిరుపతి వేంకటకవుల పద్యాలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17649": {
+      "author_en": "",
+      "author_te": "పోశెట్టి లింగనకవి",
+      "year": 1923,
+      "desc_en": "Virasaiva kavya on nine Chola kings by Posetti Lingana Kavi.",
+      "desc_te": "నవచోళ చరిత్ర — తొమ్మిది చోళ రాజులపై పోశెట్టి లింగనకవి రచించిన వీరశైవ కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17650": {
+      "author_en": "",
+      "author_te": "పానుగంటి లక్ష్మీనరసింహా రావు",
+      "year": 1910,
+      "desc_en": "Account of the Buddha's teachings.",
+      "desc_te": "బుద్ధబోధ సుధ — బుద్ధుని బోధనల వివరణ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17651": {
+      "author_en": "",
+      "author_te": "విష్ణుభట్ల సుబ్రహ్మణ్యేశ్వర",
+      "year": 1906,
+      "desc_en": "Early Telugu prose fiction with a reforming moral.",
+      "desc_te": "దుర్మార్గచరిత్రము (A fool and his family) — విష్ణుభట్ల సుబ్రహ్మణ్యేశ్వర రచించిన సంస్కరణాత్మక నీతితో కూడిన తొలినాటి తెలుగు గద్య కథ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17652": {
+      "author_en": "",
+      "author_te": "కాకర్ల కొండలరావు(అను.)",
+      "year": 1923,
+      "desc_en": "Telugu translation of the Sanskrit play on Tapati and Samvarana. DLI names Maruti Ram and Co as rights holder.",
+      "desc_te": "తపతీసంవరణము — తపతీ-సంవరణ కథపై సంస్కృత నాటకానికి కాకర్ల కొండలరావు చేసిన తెలుగు అనువాదం. హక్కుదారుగా DLI Maruti Ram and Co అనే సంస్థను పేర్కొంటుంది.",
+      "publisher_en": "",
+      "rights_status": "restricted",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17653": {
+      "author_en": "",
+      "author_te": "సాధునిశ్చలదాసయోగి,వాడపల్లి పట్టాభిరామశర్మ(అను.)",
+      "year": 1912,
+      "desc_en": "Nischaldas's Advaita treatise in Telugu translation. DLI names TTD, Tirupati as rights holder.",
+      "desc_te": "వృత్తిప్రభాకరము — నిశ్చలదాసు రాసిన అద్వైత గ్రంథానికి తెలుగు అనువాదం. హక్కుదారుగా DLI తిరుమల తిరుపతి దేవస్థానంను పేర్కొంటుంది.",
+      "publisher_en": "",
+      "rights_status": "restricted",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17654": {
+      "author_en": "",
+      "author_te": "కూచిమంచి తిమ్మకవి",
+      "year": "",
+      "desc_en": "Saiva kavya by Kuchimanchi Timmakavi. Publication year unknown: the recorded 1905 is a DLI placeholder.",
+      "desc_te": "శివలీలావిలాసము — కూచిమంచి తిమ్మకవి రచించిన శైవ కావ్యం. ప్రచురణ తేదీ తెలియదు: నమోదైన 1905 DLI స్థానభర్తీ తేదీ మాత్రమే.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17655": {
+      "author_en": "",
+      "author_te": "ఋగ్వేదకవి వేంకటాచలపతి(అను.)",
+      "year": 1915,
+      "desc_en": "Telugu version of Bhoja's Champu Ramayana by Rugvedakavi Venkatachalapati. Year taken from DLI's citation field; archive.org shows 1905.",
+      "desc_te": "చంపూరామాయణము — భోజుని చంపూ రామాయణానికి ఋగ్వేదకవి వేంకటాచలపతి చేసిన తెలుగు రూపం. తేదీ DLI సైటేషన్ ఫీల్డ్ నుండి తీసుకోబడింది; archive.org 1905గా చూపుతుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17656": {
+      "author_en": "",
+      "author_te": "వావిలాల వేంకటశివావధానులు",
+      "year": 1918,
+      "desc_en": "Essence of the Bhagavatam by Vavilala Venkata Sivavadhanulu. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "శ్రీమద్భాగవతసారము — వావిలాల వేంకటశివావధానులు రచించిన భాగవత సారాంశం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17657": {
+      "author_en": "",
+      "author_te": "సుసర్ల గోపాలశాస్త్రి(సం.)",
+      "year": 1911,
+      "desc_en": "Short Vedantic verse work.",
+      "desc_te": "జ్ఞానలహరీ — చిన్న వేదాంత పద్య రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17658": {
+      "author_en": "",
+      "author_te": "కే.సుబ్రహ్మణ్య శాస్త్రులు",
+      "year": 1918,
+      "desc_en": "Play on Vibhishana's coronation.",
+      "desc_te": "విభీషణపట్టాభిషేక నాటకము — విభీషణుని పట్టాభిషేకంపై నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17659": {
+      "author_en": "",
+      "author_te": "శ్రీకృష్ణ (మూలం), కాళహస్తి సుబ్రహ్మణ్యశాస్త్రి (వ్యాఖ్య)",
+      "year": 1907,
+      "desc_en": "Gita edition by Kalahasti Subrahmanya Sastrulu. Telugu-script title was reconstructed from the romanized source title. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "భగవద్గీత — కాళహస్తి సుబ్రహ్మణ్యశాస్త్రులు రచించిన గీతా ప్రతి. తెలుగు-లిపి శీర్షిక రోమనైజ్డ్ మూల శీర్షిక నుండి పునర్నిర్మించబడింది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17660": {
+      "author_en": "",
+      "author_te": "సవరము చిననారాయణ నాయక",
+      "year": 1903,
+      "desc_en": "Classical kavya on King Kuvalayasva.",
+      "desc_te": "కువలయాశ్వ చరిత్రము — కువలయాశ్వ మహారాజుపై సవరము చిననారాయణ నాయక రచించిన సాంప్రదాయిక కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17661": {
+      "author_en": "",
+      "author_te": "కాళ్లకూరి గోపాలరావు",
+      "year": 1916,
+      "desc_en": "Social-reform work, possibly a satire or play, by Kallakuri Gopala Rao.",
+      "desc_te": "అపూర్వ సంఘసంస్కరణము — కాళ్లకూరి గోపాలరావు రచించిన సాంఘిక సంస్కరణ రచన; నాటకం లేదా వ్యంగ్యరచన కావచ్చు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17662": {
+      "author_en": "",
+      "author_te": "దామరాజు పుండరీకాక్షుడు",
+      "year": 1921,
+      "desc_en": "Nationalist play by Damaraju Pundarikakshudu; related to his 1920 Gandhi Vijayamu but with a different publisher and length.",
+      "desc_te": "'నవయుగము' గాంధి విజయము — దామరాజు పుండరీకాక్షుడు రచించిన జాతీయోద్యమ నాటకం; ఇతని 1920నాటి గాంధి విజయముకు సంబంధించినదే అయినా వేరే ప్రచురణకర్త, పొడవుతో ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17663": {
+      "author_en": "",
+      "author_te": "కొండపల్లి లక్ష్మణ పెరుమాళ్ళు",
+      "year": 1922,
+      "desc_en": "Historical play on the Rajputs.",
+      "desc_te": "రసపుత్ర కదనము — రాజపుత్రులపై చారిత్రక నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17664": {
+      "author_en": "",
+      "author_te": "మల్లికార్జున పండితారాథ్య",
+      "year": 1922,
+      "desc_en": "Mallikarjuna Panditaradhya's 12th-century Saiva classic.",
+      "desc_te": "శివతత్వసారము — మల్లికార్జున పండితారాధ్యుని 12వ శతాబ్ది శైవ క్లాసిక్ రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17665": {
+      "author_en": "",
+      "author_te": "వారణాసి వేంకటేశ్వరకవి",
+      "year": 1911,
+      "desc_en": "Varanasi Venkateswara Kavi's kavya on Rama.",
+      "desc_te": "రామచంద్రోపాఖ్యానము — వారణాసి వేంకటేశ్వరకవి రాముని గురించి రాసిన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17666": {
+      "author_en": "",
+      "author_te": "కస్తూరి శివశంకరకవి",
+      "year": 1903,
+      "desc_en": "Poem by Kasturi Sivasankara Kavi.",
+      "desc_te": "బలజా సౌభద్రీయము — కస్తూరి శివశంకరకవి రచించిన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17667": {
+      "author_en": "",
+      "author_te": "తిక్కనామాత్య",
+      "year": 1916,
+      "desc_en": "Tikkana's all-verse Uttara Ramayana.",
+      "desc_te": "నిర్వచనోత్తర రామాయణము — తిక్కన రచించిన సంపూర్ణ పద్య ఉత్తర రామాయణం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17668": {
+      "author_en": "",
+      "author_te": "గాడేపల్లి సూర్యనారాయణశర్మ",
+      "year": 1912,
+      "desc_en": "Musical play on Arjuna and Saindhava.",
+      "desc_te": "సంగీత సైంధవార్జునము — అర్జునుడు, సైంధవులపై సంగీత నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17669": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1914,
+      "desc_en": "An activity report (up to 1913) of the Vijnana Chandrika Mandali, a Telugu publishing society -- institutional record rather than a book, kept for its historical interest.",
+      "desc_te": "విజ్ఞాన చంద్రికా మండలి 1913వ సంవత్సరము వరకు కార్యనివేదనము — తెలుగు ప్రచురణ సంస్థ అయిన విజ్ఞాన చంద్రికా మండలి కార్యకలాపాల నివేదిక (1913 వరకు) — ఇది గ్రంథం కంటే సంస్థాగత రికార్డు; చారిత్రక ఆసక్తి కోసం భద్రపరచబడింది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17670": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1919,
+      "desc_en": "Novena-style nine-day devotions to the Child Jesus, in Telugu, 1919.",
+      "desc_te": "బాలజేసునాధునియొక్క నవదిన ప్రసంగము — శిశు యేసుపై నవదిన భక్తి ప్రార్థనలు, తెలుగులో, 1919.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17671": {
+      "author_en": "",
+      "author_te": "మంత్రిప్రగడ భుజంగరావు",
+      "year": 1915,
+      "desc_en": "A tract by Mantripragada Bhujangarao interpreting hidden/esoteric meanings in Christianity, 1915; tone may be polemical.",
+      "desc_te": "క్రైస్తవ గూఢార్ధ ప్రదీపిక — క్రైస్తవ మతంలోని రహస్యార్థాలను వివరించే మంత్రిప్రగడ భుజంగరావు రచన, 1915; ధోరణి వివాదాస్పదంగా ఉండవచ్చు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17672": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1922,
+      "desc_en": "Catholic catechism summary with daily prayers to be recited, in Telugu, 1922.",
+      "desc_te": "జ్ఞానోపదేశ సంక్షేపము ప్రతిరోజు చెప్పతగిన తిరుమంత్రములు — తెలుగులో కాథలిక్ మత బోధనల సంక్షిప్తం, దినచర్య ప్రార్థనలతో, 1922.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17673": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1913,
+      "desc_en": "A summary of the 'True Veda' -- a Christian Bible-history and catechism text in Telugu, 1913.",
+      "desc_te": "సత్యవేదసంక్షేప సంగ్రహము — తెలుగులో బైబిల్ చరిత్ర, మత బోధనల సంక్షిప్తం, 1913.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17674": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1920,
+      "desc_en": "A short Christian work on the Nativity of the Saviour, in Telugu, 1920.",
+      "desc_te": "లోకరక్షకుని జననము — యేసు జననంపై తెలుగులో చిన్న క్రైస్తవ రచన, 1920.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17675": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1922,
+      "desc_en": "A collection of Christian devotional songs in Telugu, 1922.",
+      "desc_te": "క్రైస్తవ భక్తిగీతములు — తెలుగులో క్రైస్తవ భక్తి గీతాల సంకలనం, 1922.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17676": {
+      "author_en": "",
+      "author_te": "హెచ్ యస్ ఎ యమ్ మంజుమియా",
+      "year": 1903,
+      "desc_en": "An Islamic devotional work in Telugu titled with the Bismillah invocation, by H. S. A. M. Manjumiya (per source metadata), 1903.",
+      "desc_te": "బిస్ మిల్లా హిఱ్ఱహమా నిఱ్ఱహీమ్ — బిస్మిల్లా ప్రార్థనా వాక్యంతో పేరు పెట్టిన తెలుగులో ఇస్లామిక్ భక్తి రచన; మూలాల ప్రకారం రచయిత H. S. A. M. Manjumiya, 1903.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17677": {
+      "author_en": "",
+      "author_te": "వంగపండు అప్పలస్వామి",
+      "year": "",
+      "desc_en": "'Nehru and Socialism', a political tract by Vangapandu Appalaswamy; the DLI-recorded year (1905) is a placeholder and cannot be right since it discusses Nehru -- actual date unknown but modern (20th century), and the work is presumptively still in copyright.",
+      "desc_te": "నెహ్రూ - సోషలిజం — వంగపండు అప్పలస్వామి రచించిన రాజకీయ రచన; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే కాగలదు, ఇందులో నెహ్రూ ప్రస్తావన ఉన్నందున అది సరికాదు — అసలు తేదీ తెలియదు కానీ ఆధునికమైనది (20వ శతాబ్దం), మరియు ఇది ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17678": {
+      "author_en": "",
+      "author_te": "పూదోట చిన్నయ్య",
+      "year": 1919,
+      "desc_en": "Catholic month-of-remembrance devotions for souls in purgatory, by Poodota Chinnayya, 1919.",
+      "desc_te": "ఉత్తరించు ఆత్మలయొక్క స్మరణమాసము — శుద్ధిలోకంలోని ఆత్మల స్మరణార్థం కాథలిక్ మాసభక్తి ప్రార్థనలు, పూదోట చిన్నయ్య రచన, 1919.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17679": {
+      "author_en": "",
+      "author_te": "జి కాంతయ్య",
+      "year": 1919,
+      "desc_en": "A tract on Holy Baptism by G. Kantayya, 1919.",
+      "desc_te": "పరిశుద్ద బాప్తిస్తము — పవిత్ర బాప్తిస్మంపై జి కాంతయ్య రచన, 1919.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17680": {
+      "author_en": "",
+      "author_te": "మౌలానా మహ్మద్ మసూది",
+      "year": "",
+      "desc_en": "'What a Kashmiri Muslim Leader Found', a political pamphlet by Maulana Masoodi; the DLI-recorded year (1922) is wrong since Masoodi was active in Kashmiri politics from the 1930s-50s -- actual date likely 1950s, presumptively still in copyright.",
+      "desc_te": "కాశ్మీర్ ముస్లిం ప్రముఖుడు కనుగొనిన వృత్తాంతము — మౌలానా మహ్మద్ మసూది రచించిన రాజకీయ కరపత్రం; DLI పేర్కొన్న 1922 తేదీ తప్పు, ఎందుకంటే మసూది 1930-50ల్లో కాశ్మీర్ రాజకీయాల్లో చురుగ్గా ఉన్నారు — అసలు తేదీ బహుశా 1950లది, ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17681": {
+      "author_en": "",
+      "author_te": "గుడిపాటి వెంకటచలం",
+      "year": 1950,
+      "desc_en": "Chalam's play 'Sasanka'; the DLI-recorded year (1905) is wrong -- DLI's own citation field says 1950, and its rights field already marks this IN_COPYRIGHT.",
+      "desc_te": "శశాంక (నాటకమ్) — చలం రచించిన నాటకం 'శశాంక'; DLI పేర్కొన్న 1905 తేదీ తప్పు — DLI స్వంత సైటేషన్ ఫీల్డ్ 1950గా చూపుతుంది, దాని హక్కుల ఫీల్డ్ ఇప్పటికే దీన్ని కాపీరైట్ పరిధిలో ఉన్నట్టు పేర్కొంటుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17682": {
+      "author_en": "",
+      "author_te": "భాస (మూలం), వేటూరి ప్రభాకరశాస్త్రి (అను.)",
+      "year": 1934,
+      "desc_en": "Veturi Prabhakara Sastri's Telugu translation of Bhasa's Sanskrit play 'Pratima'; the DLI-recorded year (1905) is wrong -- DLI's own citation says 1934.",
+      "desc_te": "ప్రతిమా నాటకము — భాసుని సంస్కృత నాటకం 'ప్రతిమ'కు వేటూరి ప్రభాకరశాస్త్రి చేసిన తెలుగు అనువాదం; DLI పేర్కొన్న 1905 తేదీ తప్పు — DLI సైటేషన్ 1934గా చూపుతుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17683": {
+      "author_en": "",
+      "author_te": "గంటి జోగిసోమయాజి(సం.)",
+      "year": "",
+      "desc_en": "An anthology of classical Telugu verse ('Pracina Kavya Manjari'), edited by Ganti Jogi Somayaji; the DLI-recorded year (1905) is wrong -- it was issued by Visalandhra Publishing House, a mid-20th-century publisher, so the actual date is unknown but much later.",
+      "desc_te": "ప్రాచీన కావ్యమంజరి — గంటి జోగిసోమయాజి సంపాదకత్వంలో వెలువడిన సాంప్రదాయిక తెలుగు పద్య సంకలనం; DLI పేర్కొన్న 1905 తేదీ తప్పు — ఇది విశాలాంధ్ర పబ్లిషింగ్ హౌస్ అనే 20వ శతాబ్ది మధ్యకాలపు ప్రచురణ సంస్థ ద్వారా వెలువడింది, కనుక అసలు తేదీ తెలియదు కానీ చాలా తరువాతిది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17684": {
+      "author_en": "",
+      "author_te": "విశ్వనాథ సత్యనారాయణ",
+      "year": "",
+      "desc_en": "Bala Kanda of Viswanatha Satyanarayana's celebrated Ramayana Kalpavruksham; the DLI-recorded year (1910) is wrong -- it was written decades later. Satyanarayana died in 1976, so the work is presumptively still in copyright.",
+      "desc_te": "శ్రీమద్రామాయణకల్పవృక్షము - బాలకాండము — విశ్వనాథ సత్యనారాయణ ప్రసిద్ధ రామాయణ కల్పవృక్షములోని బాలకాండం; DLI పేర్కొన్న 1910 తేదీ తప్పు — ఇది దశాబ్దాల తరువాత రాయబడింది. సత్యనారాయణ 1976లో మరణించారు, కనుక ఇది ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17685": {
+      "author_en": "",
+      "author_te": "విశ్వనాథ సత్యనారాయణ",
+      "year": "",
+      "desc_en": "Ayodhya Kanda of Viswanatha Satyanarayana's celebrated Ramayana Kalpavruksham; the DLI-recorded year (1920) is wrong -- it was written decades later. Satyanarayana died in 1976, so the work is presumptively still in copyright.",
+      "desc_te": "శ్రీ మద్రామాయణ కల్పవృక్షము అయోధ్యాకాండము — విశ్వనాథ సత్యనారాయణ ప్రసిద్ధ రామాయణ కల్పవృక్షములోని అయోధ్యాకాండం; DLI పేర్కొన్న 1920 తేదీ తప్పు — ఇది దశాబ్దాల తరువాత రాయబడింది. సత్యనారాయణ 1976లో మరణించారు, కనుక ఇది ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17686": {
+      "author_en": "",
+      "author_te": "మహావాది వేంకటరత్న",
+      "year": "",
+      "desc_en": "A modern study guide of essays for Telugu competitive examinations; the DLI-recorded year (1905) is wrong -- this is a 20th-century study aid, presumptively still in copyright.",
+      "desc_te": "తెలుగు పోటీపరీక్షా వ్యాసములు — తెలుగు పోటీ పరీక్షల కోసం ఆధునిక వ్యాస గైడ్; DLI పేర్కొన్న 1905 తేదీ తప్పు — ఇది 20వ శతాబ్దపు స్టడీ గైడ్, ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17687": {
+      "author_en": "",
+      "author_te": "మొదలి నాగభూషణశర్మ",
+      "year": "",
+      "desc_en": "'Raja Oedipus' by the modern theatre scholar Modali Nagabhushana Sarma; the DLI-recorded year (1905) is wrong -- this is a modern work, presumptively still in copyright.",
+      "desc_te": "రాజా ఈడిపస్ — ఆధునిక నాటక పండితుడు మొదలి నాగభూషణశర్మ రచించిన 'రాజా ఈడిపస్'; DLI పేర్కొన్న 1905 తేదీ తప్పు — ఇది ఆధునిక రచన, ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17688": {
+      "author_en": "",
+      "author_te": "డి రాజశేఖర శతావధాని",
+      "year": 1955,
+      "desc_en": "'Rana Pratapasimha Charitra', a historical biography of Rana Pratap Singh; the DLI-recorded year (1905) is wrong -- DLI's own citation says 1955. A second scan of the same title by the same author (catalogued 1936) is also in this set -- likely a different, earlier edition rather than a true duplicate.",
+      "desc_te": "రాణాప్రతాపసింహచరిత్ర — రాణా ప్రతాప్ సింహుని చారిత్రక జీవితచరిత్ర; DLI పేర్కొన్న 1905 తేదీ తప్పు — DLI సైటేషన్ 1955గా చూపుతుంది. అదే రచయిత రచించిన అదే శీర్షికగల మరో ప్రతి (1936గా నమోదు) కూడా ఈ సమూహంలో ఉంది — ఇది నిజమైన నకిలీ కాకుండా వేరే, ముందటి ముద్రణ కావచ్చు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17689": {
+      "author_en": "",
+      "author_te": "శివసాగర్ మిశ్రా (మూలం), వాసిరెడ్డి సీతాదేవి (అను.)",
+      "year": 1982,
+      "desc_en": "Vasireddy Sitadevi's Telugu translation of a Hindi novel by Shivasagar Mishra; the DLI-recorded year (1905) is wrong -- DLI's own citation reads '19882', likely 1982. Presumptively still in copyright.",
+      "desc_te": "మృత్యుంజయుడు — శివసాగర్ మిశ్రా హిందీ నవలకు వాసిరెడ్డి సీతాదేవి చేసిన తెలుగు అనువాదం; DLI పేర్కొన్న 1905 తేదీ తప్పు — DLI సైటేషన్ '19882'గా ఉంది, బహుశా 1982. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17690": {
+      "author_en": "",
+      "author_te": "Lenin V.I.",
+      "year": "",
+      "desc_en": "A Telugu translation of Lenin's 'Peaceful Coexistence'; the DLI-recorded year (1917) is not plausible for a Telugu translation, so the actual date is unknown.",
+      "desc_te": "శాంతియుత సహజీవనం — లెనిన్ రచించిన 'శాంతియుత సహజీవనం'కు తెలుగు అనువాదం; DLI పేర్కొన్న 1917 తేదీ తెలుగు అనువాదానికి సాధ్యం కాదు, కనుక అసలు తేదీ తెలియదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17691": {
+      "author_en": "",
+      "author_te": "కల్లూరి చంద్రమౌళి, వడ్లమూడి వెంకటరత్నం(సం.)",
+      "year": "",
+      "desc_en": "'Bharatiya Pratibha' ('Indian Genius') by the modern author Kalluri Chandramouli, edited by Vadlamudi Venkataratnam; the DLI-recorded year (1905) is wrong since this is a modern work, presumptively still in copyright.",
+      "desc_te": "భారతీయ ప్రతిభ — ఆధునిక రచయిత కల్లూరి చంద్రమౌళి రచన, వడ్లమూడి వెంకటరత్నం సంపాదకత్వం; DLI పేర్కొన్న 1905 తేదీ తప్పు, ఇది ఆధునిక రచన కాబట్టి, ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17692": {
+      "author_en": "",
+      "author_te": "విశ్వనాథ సత్యనారాయణ",
+      "year": "",
+      "desc_en": "'Sasidutamu', a messenger-poem (duta-kavya) by Viswanatha Satyanarayana (born 1895); the DLI-recorded year (1913) is doubtful given the author's age, so probably later. Satyanarayana died in 1976, so presumptively still in copyright.",
+      "desc_te": "శశిదూతము — విశ్వనాథ సత్యనారాయణ (జననం 1895) రచించిన దూతకావ్యం; DLI పేర్కొన్న 1913 తేదీ రచయిత వయసును బట్టి సందేహాస్పదం, కనుక బహుశా తరువాతిది. సత్యనారాయణ 1976లో మరణించారు, కనుక ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17693": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1947,
+      "desc_en": "A souvenir volume for the Tyagaraja centenary; the DLI-recorded year (1923) is wrong -- Tyagaraja died in 1847, so this is likely from about 1947, the actual centenary year.",
+      "desc_te": "శ్రీ త్యాగరాజ స్వామి శతవార్షికోత్సవ సంచిక — త్యాగరాజ శతవార్షికోత్సవం సందర్భంగా వెలువడిన స్మారక సంచిక; DLI పేర్కొన్న 1923 తేదీ తప్పు — త్యాగరాజు 1847లో మరణించారు, కనుక ఇది సుమారు 1947 నాటిది, అసలు శతవార్షికోత్సవ సంవత్సరం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17694": {
+      "author_en": "",
+      "author_te": "దేవులపల్లి సుబ్బరాయ శాస్త్రి",
+      "year": 1907,
+      "desc_en": "Early 20th-century printing (catalogued 1907): courtly verse work in the \"vijayamu\" tradition.",
+      "desc_te": "శ్రీ మహేంద్ర విజయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1907గా నమోదు): 'విజయము' సంప్రదాయంలో ఆస్థాన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17695": {
+      "author_en": "",
+      "author_te": "నారాయణ కవి",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): heroic narrative poem on Ranga Rao of Bobbili and the Bobbili battle.",
+      "desc_te": "రంగరాయ చరిత్రము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): బొబ్బిలి రంగారావు, బొబ్బిలి యుద్ధంపై వీరోచిత కథాకావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17696": {
+      "author_en": "",
+      "author_te": "కోటిశ్వర",
+      "year": 1908,
+      "desc_en": "Early 20th-century printing (catalogued 1908): classical-style narrative poem on a royal marriage.",
+      "desc_te": "భోజసుతాపరిణయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1908గా నమోదు): రాజకుటుంబ వివాహంపై సాంప్రదాయిక శైలి కథాకావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17697": {
+      "author_en": "",
+      "author_te": "Rāmamūrti, G. V.",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): apparently G. V. Ramamurti's edition of Aesop's Fables; the Telugu title is reconstructed from a romanized record and should be checked against the scan.",
+      "desc_te": "ఆసోప్యస్పాబాల్స్ — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): G. V. Ramamurti సంపాదకత్వంలో ఈసప్ కథల ప్రతిగా కనిపిస్తుంది; తెలుగు శీర్షిక రోమనైజ్డ్ రికార్డు నుండి పునర్నిర్మించబడింది, ప్రతితో సరిచూడాలి.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17698": {
+      "author_en": "",
+      "author_te": "భవభూతి (మూలం), వేదము వేంకటరాయశాస్త్రి (అను.)",
+      "year": 1920,
+      "desc_en": "Early 20th-century printing (catalogued 1920): Vedam Venkataraya Sastry's Telugu version of Bhavabhuti's Sanskrit play. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "ఉత్తరరామచరిత నాటకము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1920గా నమోదు): భవభూతి సంస్కృత నాటకానికి వేదము వేంకటరాయశాస్త్రి చేసిన తెలుగు రూపం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17699": {
+      "author_en": "",
+      "author_te": "సుసర్ల గోపాలశాస్త్రి",
+      "year": 1910,
+      "desc_en": "Early 20th-century printing (catalogued 1910): philosophical verse.",
+      "desc_te": "జ్ఞానలహరీ — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1910గా నమోదు): తాత్విక పద్య రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17700": {
+      "author_en": "",
+      "author_te": "శ్రీకృష్ణ (మూలం), సుసర్ల గోపాలశాస్త్రి (వ్యాఖ్య)",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): edition of the Gita by Susarla Gopala Sastry. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "భగవద్గీత — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): సుసర్ల గోపాలశాస్త్రి రచించిన గీతా ప్రతి.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17701": {
+      "author_en": "",
+      "author_te": "వరదా సూర్యనారాయణ",
+      "year": 1915,
+      "desc_en": "Early 20th-century printing (catalogued 1915): spiritual tract on liberation. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "పంచబంధ విముక్తి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1915గా నమోదు): మోక్షంపై ఆధ్యాత్మిక రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17702": {
+      "author_en": "",
+      "author_te": "భవభూతి(మూలం), వడ్డాది సుబ్బారాయుడు(అను.)",
+      "year": 1903,
+      "desc_en": "Early 20th-century printing (catalogued 1903): Vaddadi Subbarayudu's Telugu version of the Sanskrit play; the source record credits Bhavabhuti, though the play is usually ascribed to Uddandin. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "మల్లికా మారుత ప్రకరణము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1903గా నమోదు): వడ్డాది సుబ్బారాయుడు చేసిన సంస్కృత నాటక తెలుగు రూపం; మూల రికార్డు దీన్ని భవభూతికి ఆపాదించినా, ఈ నాటకం సాధారణంగా ఉద్దండునికే ఆపాదించబడుతుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17703": {
+      "author_en": "",
+      "author_te": "నంబూరి కేశవాచారి, దేవరాజసుథీ(సం.)",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): garland of sayings of the Vaishnava teachers.",
+      "desc_te": "ఆచార్య సూక్తి ముక్తావళి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): వైష్ణవ ఆచార్యుల సూక్తుల మాలిక.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17704": {
+      "author_en": "",
+      "author_te": "దీపాల పిచ్చయ్యశాస్త్రి",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): romantic verse by Dipala Pichayya Sastry.",
+      "desc_te": "ప్రణయ కుసుమము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): దీపాల పిచ్చయ్యశాస్త్రి రచించిన ప్రణయ పద్యాలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17705": {
+      "author_en": "",
+      "author_te": "Lasxminrusimhaśastri",
+      "year": 1921,
+      "desc_en": "Early 20th-century printing (catalogued 1921): text on the rites of establishing the sacred fires.",
+      "desc_te": "ఆధానపంచకం — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1921గా నమోదు): అగ్నిహోత్ర స్థాపన కర్మల గ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17706": {
+      "author_en": "",
+      "author_te": "గోళ్ల సూర్యనారాయణ",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): devotional verse.",
+      "desc_te": "కర్ణామృతము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): భక్తి పద్యాలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17707": {
+      "author_en": "",
+      "author_te": "వేటూరి ప్రభాకరశాస్త్రి",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): Veturi Prabhakara Sastri's landmark anthology of stray verses.",
+      "desc_te": "చాటుపద్య మణిమంజరి (ద్వితీయ భాగము) — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): వేటూరి ప్రభాకరశాస్త్రి చాటు పద్యాల ప్రసిద్ధ సంకలనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17708": {
+      "author_en": "",
+      "author_te": "జయంతి రామయ్య",
+      "year": 1917,
+      "desc_en": "Early 20th-century printing (catalogued 1917): epigraphic study of a 9th-century Telugu verse inscription.",
+      "desc_te": "యుద్ధమల్లుని బెజవాడ శిలాశాసనము (9వ క్రైస్తవశతాబ్దము నాటిది) — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1917గా నమోదు): 9వ శతాబ్దపు తెలుగు పద్య శాసనంపై పురావస్తు అధ్యయనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17709": {
+      "author_en": "",
+      "author_te": "వడ్డాది సుబ్బారాయుడు",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): Vaddadi Subbarayudu's Telugu version of Kalidasa's play.",
+      "desc_te": "విక్రమోర్వశీయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): కాళిదాసు నాటకానికి వడ్డాది సుబ్బారాయుడు చేసిన తెలుగు రూపం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17710": {
+      "author_en": "",
+      "author_te": "సూరపరాజు వేంకటరమణ",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): play on the marriage of Krishna and Mitravinda.",
+      "desc_te": "మిత్రవిందా పరిణయ నాటకము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): కృష్ణుడు, మిత్రవింద వివాహంపై నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17711": {
+      "author_en": "",
+      "author_te": "పెనుమళ్ల సోమమంత్రి",
+      "year": 1919,
+      "desc_en": "Early 20th-century printing (catalogued 1919): poem on the devout queen Simantini.",
+      "desc_te": "సీమంతినీ కళ్యాణము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1919గా నమోదు): భక్తురాలైన సీమంతిని రాణిపై కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17712": {
+      "author_en": "",
+      "author_te": "వేంకటాచార్యులు, డి గోపాలాచార్యులు(ఆంధ్రటీకా)",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): Ayurvedic text on preparing medicines, with Telugu commentary.",
+      "desc_te": "భేషజకల్పము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): ఔషధ తయారీపై తెలుగు వ్యాఖ్యతో కూడిన ఆయుర్వేద గ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17713": {
+      "author_en": "",
+      "author_te": "కొణకంచి చక్రధరరావు",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): work on the Mughal Peacock Throne, apparently a historical drama.",
+      "desc_te": "మయూరాసనము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): మొఘల్ నెమలి సింహాసనంపై రచన, చారిత్రక నాటకంగా కనిపిస్తుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17714": {
+      "author_en": "",
+      "author_te": "ధర్మవరము రామకృష్ణమాచార్యులు",
+      "year": 1915,
+      "desc_en": "Early 20th-century printing (catalogued 1915): play by Dharmavaram Ramakrishnamacharyulu.",
+      "desc_te": "ముక్తావళి నాటకము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1915గా నమోదు): ధర్మవరము రామకృష్ణమాచార్యులు రచించిన నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17715": {
+      "author_en": "",
+      "author_te": "బాలాంత్రపు వేంకటరాయకవి",
+      "year": 1910,
+      "desc_en": "Early 20th-century printing (catalogued 1910): court poem honouring a Yacha chieftain.",
+      "desc_te": "శ్రీ యాచశూరేంద్రవిజయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1910గా నమోదు): యాచ వంశ నాయకుని కొనియాడుతూ ఆస్థాన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17716": {
+      "author_en": "",
+      "author_te": "పానుగంటి లక్ష్మీనరసింహారావు",
+      "year": 1909,
+      "desc_en": "Early 20th-century printing (catalogued 1909): play by Panuganti Lakshmi Narasimha Rao.",
+      "desc_te": "నర్మదాపురుకుత్సీయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1909గా నమోదు): పానుగంటి లక్ష్మీనరసింహారావు రచించిన నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17717": {
+      "author_en": "",
+      "author_te": "మేడేపల్లి వేంకటరమణాచార్యులు",
+      "year": 1921,
+      "desc_en": "Early 20th-century printing (catalogued 1921): philological study of Prakrit.",
+      "desc_te": "ప్రాకృతభాషోత్పత్తి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1921గా నమోదు): ప్రాకృత భాషపై భాషాశాస్త్ర అధ్యయనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17718": {
+      "author_en": "",
+      "author_te": "వేమూరి విశ్వనాథశర్మ(సం.)",
+      "year": "",
+      "desc_en": "Date unverified (DLI year 1905 is a placeholder): collected essays of the historian K. V. Lakshmana Rao.",
+      "desc_te": "లక్ష్మణరాయ వ్యాసావళి ప్రథమ సంపుటము — తేదీ నిర్ధారణ కాలేదు (DLI పేర్కొన్న 1905 స్థానభర్తీ తేదీ మాత్రమే): చరిత్రకారుడు కె.వి.లక్ష్మణరావు రాసిన వ్యాసాల సంకలనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17719": {
+      "author_en": "",
+      "author_te": "మోరేశ్వరుడు(మూలం), పిడుగు సుబ్బరామయ్య(అను.)",
+      "year": 1920,
+      "desc_en": "Early 20th-century printing (catalogued 1920): Moresvara's Ayurvedic text in Telugu translation.",
+      "desc_te": "వైద్యామృతము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1920గా నమోదు): మోరేశ్వరుని ఆయుర్వేద గ్రంథానికి తెలుగు అనువాదం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17720": {
+      "author_en": "",
+      "author_te": "దేవరాజ పెరుమాళ్లయ్య",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): Venkatadhvari's Sanskrit satirical travel poem in Telugu verse.",
+      "desc_te": "విశ్వగుణాదర్శము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): వేంకటాధ్వరి సంస్కృత వ్యంగ్య యాత్రా కావ్యానికి తెలుగు పద్యరూపం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17721": {
+      "author_en": "",
+      "author_te": "మల్లాది సూర్యనారాయణ శాస్త్రి",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): biographical history of Sanskrit poets.",
+      "desc_te": "సంస్కృతకవిజీవితము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): సంస్కృత కవుల జీవిత చరిత్రలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17722": {
+      "author_en": "",
+      "author_te": "కురుగంటి సీతారామయ్య",
+      "year": 1915,
+      "desc_en": "Early 20th-century printing (catalogued 1915): inquiry into the principles of poetics.",
+      "desc_te": "అలంకార తత్త్వ విచారము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1915గా నమోదు): అలంకార శాస్త్ర సిద్ధాంతాలపై విచారణ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17723": {
+      "author_en": "",
+      "author_te": "మద్దులపల్లి గురుబ్రహ్మశర్మ",
+      "year": 1907,
+      "desc_en": "Early 20th-century printing (catalogued 1907): history of the Kondavidu fort and region.",
+      "desc_te": "శ్రీ కొండవీటి చరిత్రము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1907గా నమోదు): కొండవీడు దుర్గం, ప్రాంత చరిత్ర.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17724": {
+      "author_en": "",
+      "author_te": "తరిగొప్పుల మల్లనమంత్రి",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): Tarigoppula Mallana's classical verse romance.",
+      "desc_te": "చంద్రభాను చరిత్రము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): తరిగొప్పుల మల్లనమంత్రి రచించిన సాంప్రదాయిక ప్రణయ కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17725": {
+      "author_en": "",
+      "author_te": "వజ్ఝుల చినసీతారామస్వామి శాస్త్రులు",
+      "year": 1915,
+      "desc_en": "Early 20th-century printing (catalogued 1915): Vajjhala Chinasitaramaswami Sastri's critical study of the Vasucharitramu.",
+      "desc_te": "వసుచరిత్ర విమర్శనము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1915గా నమోదు): వజ్ఝుల చినసీతారామస్వామి శాస్త్రులు వసుచరిత్రముపై చేసిన విమర్శనాత్మక అధ్యయనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17726": {
+      "author_en": "",
+      "author_te": "వేదము వేంకటరాయశాస్త్రి(సం.)",
+      "year": 1909,
+      "desc_en": "Early 20th-century printing (catalogued 1909): Harsha's Sanskrit play edited by Vedam Venkataraya Sastry.",
+      "desc_te": "ప్రియదర్శికా నాటిక — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1909గా నమోదు): హర్షుని సంస్కృత నాటకానికి వేదము వేంకటరాయశాస్త్రి సంపాదకత్వం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17727": {
+      "author_en": "",
+      "author_te": "కూచిమంచి తిమ్మకవి",
+      "year": 1923,
+      "desc_en": "Early 20th-century printing (catalogued 1923): classical poem by Kuchimanchi Timmakavi.",
+      "desc_te": "రుక్మిణీపరిణయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1923గా నమోదు): కూచిమంచి తిమ్మకవి రచించిన సాంప్రదాయిక కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17728": {
+      "author_en": "",
+      "author_te": "ధర్మవరం రామకృష్ణమాచార్యులు",
+      "year": 1918,
+      "desc_en": "Early 20th-century printing (catalogued 1918): play by Dharmavaram Ramakrishnamacharyulu on Draupadi's svayamvara.",
+      "desc_te": "పాంచాలీస్వయంవరము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1918గా నమోదు): ధర్మవరం రామకృష్ణమాచార్యులు రచించిన ద్రౌపది స్వయంవరంపై నాటకం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17729": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1923,
+      "desc_en": "Early 20th-century printing (catalogued 1923): moral verse or prose anthology.",
+      "desc_te": "నీతి ముక్తావళి- ప్రథమ భాగము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1923గా నమోదు): నీతి పద్య లేదా గద్య సంకలనం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17730": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): praise of the blessedness of surrender.",
+      "desc_te": "ప్రపన్న సౌభాగ్యస్తుతి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): శరణాగతి భాగ్యంపై స్తుతి.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17731": {
+      "author_en": "",
+      "author_te": "దేవులపల్లి సుబ్బరాయశాస్త్రి",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): court poem by Devulapalli Subbaraya Sastry.",
+      "desc_te": "రామరాయ విలాసము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): దేవులపల్లి సుబ్బరాయశాస్త్రి రచించిన ఆస్థాన కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17732": {
+      "author_en": "",
+      "author_te": "నాదెళ్ల పురుషోత్తమకవి",
+      "year": 1917,
+      "desc_en": "Early 20th-century printing (catalogued 1917): work on righteous conduct.",
+      "desc_te": "ధార్మికోల్లాసిని — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1917గా నమోదు): ధర్మాచరణపై రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17733": {
+      "author_en": "",
+      "author_te": "ద్రోణమరాజు సీతారామారావు",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): work on Rama's birth by Dronamraju Sitarama Rao.",
+      "desc_te": "శ్రీరామజననము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): ద్రోణమరాజు సీతారామారావు రచించిన రామజననంపై రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17734": {
+      "author_en": "",
+      "author_te": "కృష్ణకవి",
+      "year": 1916,
+      "desc_en": "Early 20th-century printing (catalogued 1916): poem on Sakuntala's marriage by Krishnakavi.",
+      "desc_te": "శకుంతలా పరిణయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1916గా నమోదు): కృష్ణకవి రచించిన శకుంతలా పరిణయ కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17735": {
+      "author_en": "",
+      "author_te": "తిరువతి వేంకటేశ్వరులు",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): second part of the Tirupati Venkata Kavulu's polemical verse from the Guntur literary dispute.",
+      "desc_te": "గుంటూరి సీమ, ఉత్తరరంగము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): గుంటూరు సాహిత్య వివాదంపై తిరుపతి వేంకటకవుల వివాదాత్మక పద్యరచన రెండవ భాగం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17736": {
+      "author_en": "",
+      "author_te": "వేంకట రామకృష్ణ కవులు",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): collected verse of the Venkata Ramakrishna Kavulu.",
+      "desc_te": "శ్రీవేంకట రామకృష్ణ గ్రంథమాల-ద్వితీయ గుచ్ఛకము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): వేంకట రామకృష్ణ కవుల సంకలిత పద్యాలు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17737": {
+      "author_en": "",
+      "author_te": "సింహాద్రి వెంకటాచార్యులు",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): work of poetic wit.",
+      "desc_te": "చమత్కార మంజరి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): కవితా చమత్కార రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17738": {
+      "author_en": "",
+      "author_te": "జొన్నలగడ్డ సత్యనారాయణమూర్తి",
+      "year": "",
+      "desc_en": "Date unverified (DLI year 1905 is a placeholder): travelogue. Named rights holder in DLI metadata: TTD,Tirupati.",
+      "desc_te": "నా మహారాష్ట్రయాత్ర ప్రథమ భాగము — తేదీ నిర్ధారణ కాలేదు (DLI పేర్కొన్న 1905 స్థానభర్తీ తేదీ మాత్రమే): యాత్రా చరిత్ర. DLI మెటాడేటాలో పేర్కొన్న హక్కుదారు: తిరుమల తిరుపతి దేవస్థానం.",
+      "publisher_en": "",
+      "rights_status": "restricted",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17739": {
+      "author_en": "",
+      "author_te": "రామనారాయణకవులు",
+      "year": 1922,
+      "desc_en": "Early 20th-century printing (catalogued 1922): work by the Ramanarayana Kavulu on the Chintamani theme.",
+      "desc_te": "చింతామణి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1922గా నమోదు): రామనారాయణ కవులు చింతామణి ఇతివృత్తంపై రచించిన రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17740": {
+      "author_en": "",
+      "author_te": "మంత్రిప్రెగడ భుజంగరాయకవి",
+      "year": 1917,
+      "desc_en": "Early 20th-century printing (catalogued 1917): poem on Charumati's marriage by Mantripragada Bhujanga Rao.",
+      "desc_te": "చారుమతీపరిణయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1917గా నమోదు): చారుమతి వివాహంపై మంత్రిప్రగడ భుజంగరాయకవి కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17741": {
+      "author_en": "",
+      "author_te": "చిలకమర్తి లక్ష్మీనరసింహము",
+      "year": 1919,
+      "desc_en": "Early 20th-century printing (catalogued 1919): Chilakamarti Lakshmi Narasimham's play on Parvati's marriage.",
+      "desc_te": "పార్వతీపరిణయనాటకము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1919గా నమోదు): చిలకమర్తి లక్ష్మీనరసింహం పార్వతీ వివాహంపై నాటకం.",
+      "publisher_en": "",
+      "rights_status": "confirmed-open",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17742": {
+      "author_en": "",
+      "author_te": "హరి భట్టారక",
+      "year": 1912,
+      "desc_en": "Early 20th-century printing (catalogued 1912): Hari Bhatta's Telugu verse Matsya Purana.",
+      "desc_te": "మత్స్య పురాణము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1912గా నమోదు): హరి భట్టారక రచించిన తెలుగు పద్య మత్స్య పురాణం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17743": {
+      "author_en": "",
+      "author_te": "చేమకూర వేంకటకవి, వేదము వేంకటరాయశాస్త్రి(వ్యాఖ్య)",
+      "year": 1910,
+      "desc_en": "Early 20th-century printing (catalogued 1910): Chemakura Venkatakavi's classical poem with Vedam Venkataraya Sastry's commentary; the DLI English title field wrongly reads Kalapurnodayamu.",
+      "desc_te": "సారంగధర చరిత్రము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1910గా నమోదు): చేమకూర వేంకటకవి సాంప్రదాయిక కావ్యానికి వేదము వేంకటరాయశాస్త్రి వ్యాఖ్యానం; DLI ఆంగ్ల శీర్షిక ఫీల్డ్ తప్పుగా కళాపూర్ణోదయముగా చూపుతుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17744": {
+      "author_en": "",
+      "author_te": "మయినంపాటి నరసింహము",
+      "year": 1911,
+      "desc_en": "Early 20th-century printing (catalogued 1911): early Telugu physics textbook.",
+      "desc_te": "భౌతిక శాస్త్రము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1911గా నమోదు): తొలినాటి తెలుగు భౌతికశాస్త్ర పాఠ్యగ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17745": {
+      "author_en": "",
+      "author_te": "కందుకూరి రుద్రకవి",
+      "year": 1916,
+      "desc_en": "Early 20th-century printing (catalogued 1916): Kandukuri Rudrakavi's 16th-century narrative poem.",
+      "desc_te": "నిరంకుశోపాఖ్యానము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1916గా నమోదు): కందుకూరి రుద్రకవి 16వ శతాబ్దపు కథాకావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17746": {
+      "author_en": "",
+      "author_te": "ఆదిబట్ట రామమూర్తిశాస్త్రి,అయ్యగారీ రామావధానులు",
+      "year": 1920,
+      "desc_en": "Early 20th-century printing (catalogued 1920): ritual debate on expiatory animal offerings.",
+      "desc_te": "ప్రాయశ్చిత్తపశుమీమాంసా — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1920గా నమోదు): ప్రాయశ్చిత్త పశుబలులపై శాస్త్ర చర్చ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17747": {
+      "author_en": "",
+      "author_te": "గోటేటి జోగిరాజు",
+      "year": 1913,
+      "desc_en": "Early 20th-century printing (catalogued 1913): Goteti Jogiraju's agricultural science textbook.",
+      "desc_te": "వ్యవసాయశాస్త్రము ప్రధమ సంపుటము మొదటిభాగము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1913గా నమోదు): గోటేటి జోగిరాజు వ్యవసాయశాస్త్ర పాఠ్యగ్రంథం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17748": {
+      "author_en": "",
+      "author_te": "వేదము వేంకటరాయశాస్త్రి(అను.)",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): Vedam Venkataraya Sastry's Telugu version of the Bilhana romance.",
+      "desc_te": "ఆంధ్ర బిల్హణీయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): బిల్హణ ప్రణయకథకు వేదము వేంకటరాయశాస్త్రి చేసిన తెలుగు రూపం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17749": {
+      "author_en": "",
+      "author_te": "బీ బాలాజీదాసుడు",
+      "year": 1913,
+      "desc_en": "Early 20th-century printing (catalogued 1913): the legend of King Trisanku.",
+      "desc_te": "త్రైశంకు విజయము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1913గా నమోదు): త్రిశంకు మహారాజు గాథ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17750": {
+      "author_en": "",
+      "author_te": "రాయప్రోలు సుబ్బారావు",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): Rayaprolu Subba Rao's early Romantic poem on the dowry victim Snehalata.",
+      "desc_te": "స్నేహలతాదేవి — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): వరకట్న బాధితురాలైన స్నేహలతపై రాయప్రోలు సుబ్బారావు తొలినాటి రొమాంటిక్ కావ్యం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17751": {
+      "author_en": "",
+      "author_te": "వెన్నెలకంటి సుందరరామయ్య",
+      "year": 1914,
+      "desc_en": "Early 20th-century printing (catalogued 1914): work on courage. [author corrected per Rao Vemuri review, 2026-12-29]",
+      "desc_te": "ధైర్యకవచము — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1914గా నమోదు): ధైర్యంపై రచన.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17752": {
+      "author_en": "",
+      "author_te": "కోకా వేంకట రామానుజులు నాయుడు",
+      "year": 1903,
+      "desc_en": "Early 20th-century printing (catalogued 1903): exposition of the Gita's inner meaning.",
+      "desc_te": "శ్రీభగవద్గీతాగర్భిత భావబోధిని — 20వ శతాబ్ది తొలినాళ్ళ ముద్రణ (1903గా నమోదు): గీతలోని అంతరార్థం వివరణ.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17753": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1913,
+      "desc_en": "Catechetical lessons for those preparing for Christian baptism, in Telugu, 1913.",
+      "desc_te": "బాప్తిసమునకు సిద్ధపడేవారికి నేర్పవలసిన పాఠములు — క్రైస్తవ బాప్తిస్మానికి సిద్ధపడేవారికి బోధన పాఠాలు, తెలుగులో, 1913.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17754": {
+      "author_en": "",
+      "author_te": "ఈరిక్ ఊ షుగ్రీన్",
+      "year": 1910,
+      "desc_en": "A summary of Bible history ('True Veda history'), in Telugu, 1910.",
+      "desc_te": "సత్యవేదచరిత్రసంగ్రహము — తెలుగులో బైబిల్ చరిత్ర సంగ్రహం, 1910.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17755": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1923,
+      "desc_en": "A Telugu Bible concordance (word index), 1923.",
+      "desc_te": "బైబిల్ పదాల నిఘంటువు తెలుగు — తెలుగులో బైబిల్ పదకోశం (పద సూచిక), 1923.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17756": {
+      "author_en": "",
+      "author_te": "",
+      "year": 1913,
+      "desc_en": "A Telugu translation of Christian scripture portions ('Holy Scriptures'), 1913.",
+      "desc_te": "పరిశుద్ధ లేఖనములు — క్రైస్తవ లేఖనాల భాగాలకు ('పరిశుద్ధ లేఖనములు') తెలుగు అనువాదం, 1913.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17757": {
+      "author_en": "",
+      "author_te": "Santha Sundari, R.",
+      "year": "",
+      "desc_en": "A Telugu translation of short stories by Mahasweta Devi (born 1926); the DLI-recorded year (1923) is impossible since it predates the author's birth. Presumptively still in copyright.",
+      "desc_te": "Mahasweetha Devi: uttama Kathalu — మహాశ్వేతాదేవి (జననం 1926) చిన్న కథలకు తెలుగు అనువాదం; DLI పేర్కొన్న 1923 తేదీ రచయిత పుట్టుకకు ముందుదే కావడంతో అసాధ్యం. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17758": {
+      "author_en": "",
+      "author_te": "రావి నారాయణరెడ్డి",
+      "year": "",
+      "desc_en": "Presidential addresses by Ravi Narayana Reddy to the Andhra Mahasabha in the Nizam's Hyderabad State; the DLI-recorded year (1905) is a placeholder -- these addresses date from the 1940s. Reddy died in 1991, so presumptively still in copyright.",
+      "desc_te": "నిజాం రాష్ట్రం ఆంధ్రమహాసభ అధ్యక్షోపన్యాసములు — నిజాం హైదరాబాద్ రాష్ట్రంలో ఆంధ్ర మహాసభకు రావి నారాయణరెడ్డి అధ్యక్షోపన్యాసాలు; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే — ఈ ఉపన్యాసాలు 1940ల నాటివి. రెడ్డి 1991లో మరణించారు, కనుక ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17759": {
+      "author_en": "",
+      "author_te": "ఏలూరిపాటి లక్ష్మీసరస్వతి",
+      "year": "",
+      "desc_en": "A modern Telugu prose rendering of the Shiva Purana by Eluripati Lakshmi Saraswati; the DLI-recorded year (1909) looks doubtful given the author appears to be a modern writer. Presumptively still in copyright.",
+      "desc_te": "ఆంధ్రవచన శివమహాపురాణం — ఏలూరిపాటి లక్ష్మీసరస్వతి రచించిన శివ మహాపురాణ ఆధునిక తెలుగు గద్యరూపం; DLI పేర్కొన్న 1909 తేదీ సందేహాస్పదం, రచయిత ఆధునిక రచయిత్రిగా కనిపిస్తారు. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17760": {
+      "author_en": "",
+      "author_te": "దేవులపల్లి కృష్ణశాస్త్రి",
+      "year": "",
+      "desc_en": "A collection of poems by Devulapalli Krishna Sastri (1897-1980); the DLI-recorded year (1905) is a placeholder -- he published from the 1920s onward. Still in copyright.",
+      "desc_te": "శ్రీ దేవులపల్లి కృష్ణశాస్త్రి కృతులు కృష్ణపక్షము ప్రవాసము ఊర్వశి — దేవులపల్లి కృష్ణశాస్త్రి (1897-1980) కవితల సంకలనం; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే — ఈయన 1920ల నుండి ప్రచురించారు. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17761": {
+      "author_en": "",
+      "author_te": "ప్రభుదత్త బ్రహ్మచారి మహారాజు (మూలం), కుందుర్తి వేంకటనరసయ్య (అను.)",
+      "year": 1964,
+      "desc_en": "Part 1 of a Bhagavatam-story translation/retelling; the DLI-recorded year (1905) is a placeholder -- a companion volume of the same translation is already in the catalog dated 1964, so this volume likely shares that date. Presumptively still in copyright.",
+      "desc_te": "శ్రీభాగవత దర్శనము భాగవత కథ ప్రథమ ఖండము — భాగవత కథ అనువాదం/పునర్కథనంలో మొదటి భాగం; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే — అదే అనువాదంలోని మరో సంపుటం ఇప్పటికే కేటలాగ్‌లో 1964గా నమోదైంది, కనుక ఈ సంపుటం కూడా అదే తేదీది కావచ్చు. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17762": {
+      "author_en": "",
+      "author_te": "యక్కలి రామయ్య",
+      "year": "",
+      "desc_en": "A burrakatha (folk ballad) script on the Vaisya youth movement, by Yakkali Ramayya; the DLI-recorded year (1905) is a placeholder -- the subject matter suggests a later, 20th-century date.",
+      "desc_te": "యువజనోద్యమము బుర్రకథ — వైశ్య యువజనోద్యమంపై యక్కలి రామయ్య రచించిన బుర్రకథ; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే — అంశాన్ని బట్టి ఇది 20వ శతాబ్దపు తరువాతి కాలానిదిగా కనిపిస్తుంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17763": {
+      "author_en": "",
+      "author_te": "విశ్వనాథ సత్యనారాయణ",
+      "year": "",
+      "desc_en": "'Haha Huhu', a well-known story by Viswanatha Satyanarayana; the DLI-recorded year (1923) is doubtful -- it is thought to have been written later. Satyanarayana died in 1976, so presumptively still in copyright.",
+      "desc_te": "హాహా హూహూ — విశ్వనాథ సత్యనారాయణ ప్రసిద్ధ కథ 'హాహా హూహూ'; DLI పేర్కొన్న 1923 తేదీ సందేహాస్పదం — ఇది తరువాత రాయబడిందని భావిస్తారు. సత్యనారాయణ 1976లో మరణించారు, కనుక ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17764": {
+      "author_en": "",
+      "author_te": "డి రాజశేఖర శతావధాని",
+      "year": 1936,
+      "desc_en": "'Rana Pratapasimha Charitra', a historical biography of Rana Pratap Singh; year field says 1905, but the citation field says 1936. A second scan of the same title by the same author (catalogued 1955) is also in this set -- likely a different, later edition rather than a true duplicate.",
+      "desc_te": "రాణాప్రతాపసింహచరిత్ర — రాణా ప్రతాప్ సింహుని చారిత్రక జీవితచరిత్ర; సంవత్సరం ఫీల్డ్ 1905గా ఉన్నా, సైటేషన్ ఫీల్డ్ 1936గా చూపుతుంది. అదే రచయిత రచించిన అదే శీర్షికగల మరో ప్రతి (1955గా నమోదు) కూడా ఈ సమూహంలో ఉంది — ఇది నిజమైన నకిలీ కాకుండా వేరే, తరువాతి ముద్రణ కావచ్చు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17765": {
+      "author_en": "",
+      "author_te": "ఉమర్ ఆలీషా",
+      "year": "",
+      "desc_en": "A 434-page poetry collection by Umar Alisha; the DLI-recorded year (1905) is wrong -- Umar Alisha would have been about 20, and the book comes from a later institutional publisher. Umar Alisha died in 1945, so the work is in the public domain.",
+      "desc_te": "ఖండకావ్యములు — ఉమర్ ఆలీషా రచించిన 434 పేజీల కవితా సంకలనం; DLI పేర్కొన్న 1905 తేదీ తప్పు — ఆ సమయానికి ఉమర్ ఆలీషాకు సుమారు 20 ఏళ్లే, ఈ గ్రంథం తరువాతి సంస్థాగత ప్రచురణకర్త నుండి వచ్చింది. ఉమర్ ఆలీషా 1945లో మరణించారు, కనుక ఈ రచన ఇప్పుడు పబ్లిక్ డొమైన్‌లో ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17766": {
+      "author_en": "",
+      "author_te": "శ్రీపాద సుబ్రహ్మణ్యశాస్త్రి",
+      "year": "",
+      "desc_en": "Stories of the Vijayanagara kings, by Sripada Subrahmanya Sastri (born 1891); the DLI-recorded year (1905) is impossible since it predates the author's birth. Sastri died in 1961, so the work is in the public domain.",
+      "desc_te": "విజయనగర రాజుల కథలు — శ్రీపాద సుబ్రహ్మణ్యశాస్త్రి (జననం 1891) రచించిన విజయనగర రాజుల కథలు; DLI పేర్కొన్న 1905 తేదీ రచయిత పుట్టుకకు ముందుదే కావడంతో అసాధ్యం. శాస్త్రి 1961లో మరణించారు, కనుక ఈ రచన ఇప్పుడు పబ్లిక్ డొమైన్‌లో ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17767": {
+      "author_en": "",
+      "author_te": "శ్యామ్ ప్రకాశ్(అను.)",
+      "year": "",
+      "desc_en": "'Bharatadesam - Viswavaibhavam' ('India - World Glory'), translated by Shyam Prakash; the DLI-recorded year (1918) looks wrong given the publisher (Sevika Prakashan) suggests a modern work. Presumptively still in copyright.",
+      "desc_te": "భారతదేశం-విశ్వవైభవం — శ్యామ్ ప్రకాశ్ అనువాదం; DLI పేర్కొన్న 1918 తేదీ తప్పుగా కనిపిస్తుంది, ప్రచురణకర్త (సేవికా ప్రకాశన్) ఆధునిక రచనను సూచిస్తుంది. ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17768": {
+      "author_en": "",
+      "author_te": "ముప్పిరాల సుబ్బరాయకవి (మూలం), జీరెడ్డి చెన్నారెడ్డి(సం.)",
+      "year": "",
+      "desc_en": "'Pradyumna Charitra', the traditional story of Krishna's son Pradyumna, by Muppirala Subbarayakavi, in a modern edition by Prof. J. Chenna Reddy; the DLI-recorded year (1905) is a placeholder.",
+      "desc_te": "ప్రద్యుమ్న చరిత్రము — కృష్ణుని కుమారుడు ప్రద్యుమ్నుని సంప్రదాయ గాథ, ముప్పిరాల సుబ్బరాయకవి రచన, ప్రొ. జీరెడ్డి చెన్నారెడ్డి ఆధునిక సంపాదకత్వంలో; DLI పేర్కొన్న 1905 తేదీ స్థానభర్తీ మాత్రమే.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "title_and_metadata",
+        "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
       }
     }
   }
