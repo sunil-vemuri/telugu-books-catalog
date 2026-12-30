@@ -1,0 +1,51 @@
+# AI Training Data — Content & Permissions Tracker
+
+Tracks what content this project has gathered, by source, and its current legal/permission status for use as AI training data. This is a planning document, separate from the per-row `rights_status`/`provenance` fields already recorded on every catalog entry (see `DATA_LICENSE.md` and `huggingface_dataset/README.md` for those). Here the unit is the **source**, not the individual book — useful for deciding where to spend legal-clearance effort next.
+
+Last updated: 2026-12-30.
+
+## Status legend
+
+- **Clear** — usable for AI training today, no further permission needed.
+- **Mixed** — some items individually cleared, most not; per-item `rights_status` already distinguishes them.
+- **Unknown (default)** — no individual verification done; rights unclear, treat as not cleared.
+- **Outreach pending** — a specific person/organization has been identified to ask, contact not yet resolved.
+- **Likely restricted** — flagged reasons to expect "no" or a hard "ask first," not yet attempted.
+
+## Sources
+
+| Source | Items | Status | Notes |
+|---|---|---|---|
+| **Catalog's own curated metadata** (human-directed, AI-assisted titles, years, and bilingual descriptions compiled by this project) | ~11,734 rows across 8 sources | **Clear** | Released under CC BY 4.0 by Sunil Vemuri & Prof. Rao Vemuri, with per-row AI origin, grounding, and human-review status transparently recorded in `provenance`. Covers only the catalog metadata layer — not the underlying books. Ready to publish/use today (`huggingface_dataset/README.md` already packages this). |
+| **Free Gurukul Education Foundation catalog** (`book_descriptions.json`) | 3,438 | **Unknown (default)** | Free Gurukul compiled and shares these PDFs (NGO Regd. No: 315/2018), but neither they nor we have verified copyright status per book. All marked `link-only-unknown`. No contact made yet. |
+| **eemaata.com** (Telugu literary webzine) | 4,432 | **Unknown (default)** | Original webzine content, author-retained copyright presumed, no blanket license identified. All but 6 marked `link-only-unknown`. No contact made yet — would need eemaata's editors/contributing authors, likely many individual authors rather than one rightsholder. |
+| **Internet Archive / Digital Library of India (DLI)** | 2,477 | **Mixed** | Mostly pre-1950s scans; DLI's own per-item rights field is often `OUT_OF_COPYRIGHT`. 30 `confirmed-open`, 19 `restricted` (explicit DLI in-copyright flag), 19 `link-only-presumed-in-copyright` (modern author, death+60 years not yet elapsed), 1 `link-only-in-copyright` (Chalam play, DLI-confirmed), rest `link-only-unknown` default (the 199 items with no rights_status at all have since been classified to an explicit default). Best-understood source — public-domain status is usually inferable from author death year, which this session has been doing case-by-case. A block of 183 items that had no description at all (catalog_no 9700-9892) is being individually researched and resolved as of 2026-12-30. |
+| **maganti.org** (Maganti Vamsi Mohan's Telugu culture archive) | 958 | **Outreach pending** | No site-wide license; page-level notice-and-takedown only. All `link-only-unknown` except 4 `restricted`. Outreach already sent to Prof. Rao Vemuri (2026-12-26) asking him to introduce Sunil to Vamsi Mohan for a broader permissions conversation — the site's AIR oral-history audio archive (~1,000+ recordings, not yet in this count) was separately assessed as the single most valuable Telugu-AI asset on the site, and the hardest to clear (commercial 78 RPM/film recordings likely still rights-encumbered). |
+| **koumudi.net** | 258 | **Unknown (default)** | All `link-only-unknown`. No contact made yet. |
+| **Vanguri Foundation** | 120 | **Unknown (default)** | 118 `link-only-unknown`, 2 `restricted`. No contact made yet; a foundation is often an easier single point of contact than an individual webzine's many authors. |
+| **Telugu Wikisource** | 45 | **Mixed, mostly Clear** | Wikimedia projects are inherently open-licensed (CC BY-SA or public domain by Wikisource policy); 6 `confirmed-open`, but 8 marked `restricted` and 31 still `link-only-unknown` pending individual verification — worth revisiting since this source's *default* expectation should be openness, unlike the others. |
+| **Project Gutenberg** | 6 | **Clear** | All 6 (Mahidhara Ramamohan Rao novels) checked directly against Gutenberg's own rights line, which reads "Public domain in the USA" for each — reclassified from an earlier, incorrect blanket `restricted` tag to `confirmed-open` on 2026-12-30. |
+| **Prof. Rao Vemuri's own works** (`rao_vemuri_works.json`, not yet merged into the live catalog) | 19 books + 30 short stories | **Outreach pending / self-clearable** | The cleanest possible acquisition in the whole project — he's a co-curator and directly reachable, so his self-published full-length books need only his own sign-off (no third-party rights tracing). One book (a Ramanujan essay collection) is already CC BY-SA 4.0. The 30 short stories are murkier — originally published in third-party magazines/anthologies (Andhra Patrika, eemaata, TANA/ATA souvenirs), so would need individual checking even after his sign-off on the collection as a whole. |
+
+## What "Clear" actually requires, as a checklist
+
+For any source to move from "Unknown" to genuinely AI-training-ready, each of these needs a yes:
+
+1. Is the original work itself out of copyright (public domain), or
+2. Does the current rightsholder (author, publisher, estate, or an organization with authority to grant it) give explicit permission for AI training use, and
+3. Do we have that permission in a form we can point to later (an email, a published license, a signed agreement) — not just a verbal understanding.
+
+Most of the "Unknown (default)" rows above fail step 3 today even where step 1 or 2 might actually hold — nobody has asked yet.
+
+## Suggested next steps, roughly in order of effort-to-value
+
+1. **Publish the metadata-only Hugging Face dataset now** — it's already clear, costs nothing further, and is useful on its own (bilingual title/author/description data for Telugu NLP).
+2. **Close the loop with Prof. Rao Vemuri on his own works** — lowest-effort, highest-certainty full-text acquisition available. Needs one more email/conversation, not a legal process.
+3. **DLI/archive.org**: push further case-by-case public-domain classification (continuing this session's author-death-year approach) — no outreach needed, just research time.
+4. **Reach out to Vanguri Foundation and koumudi.net** — likely single points of contact (a foundation, a magazine), simpler than per-author outreach.
+5. **maganti.org** — resume outreach once Rao Vemuri responds about introducing Vamsi Mohan; treat the AIR audio archive as a separate, harder, longer-term negotiation.
+6. **eemaata.com** — hardest: many individual contributing authors rather than one rightsholder. Consider asking eemaata's editors first about a blanket approach before going author-by-author.
+
+## Maintenance note
+
+This file should be regenerated/updated whenever a source's permission status changes materially (an outreach reply comes in, a new source is added, a block of items gets individually recleared). The authoritative per-item data always lives in `rights_status` + `provenance` on each catalog entry; this file is a rollup for planning, not a second source of truth — if the two ever disagree, trust the per-item data and fix this file.
