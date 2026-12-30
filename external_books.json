@@ -128882,6 +128882,150 @@
       "source_label": "Internet Archive (DLI)",
       "date_added": "2026-12-30",
       "source_id": "in.ernet.dli.2015.395250"
+    },
+    {
+      "catalog_no": 17769,
+      "category": "రామాయణం",
+      "category_en": "Ramayana",
+      "telugu_title": "అధ్యాత్మరామాయణము (బాలకాండము)",
+      "english_title": "Adhyatma Ramayanamu (Bala Kandamu)",
+      "pages": 256,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333284",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.333284",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17770,
+      "category": "పురాణములు",
+      "category_en": "Puranas",
+      "telugu_title": "రామేశ్వర మహాత్మ్యము",
+      "english_title": "Rameswara Mahatmyamu",
+      "pages": 173,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.333194",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.333194",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17771,
+      "category": "జ్ఞాన యోగం",
+      "category_en": "Jnana Yoga",
+      "telugu_title": "శ్రీ చిద్విలాస బ్రహ్మానందాభ్యుదయము",
+      "english_title": "Sri Chidvilasa Brahmanandabhyudayamu",
+      "pages": 90,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332151",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.332151",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17772,
+      "category": "కథలు",
+      "category_en": "Stories",
+      "telugu_title": "భోజచరిత్రమ్",
+      "english_title": "Bhojacharitramu",
+      "pages": 74,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332153",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.332153",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17773,
+      "category": "శతకాలు",
+      "category_en": "Shatakalu (Century Verses)",
+      "telugu_title": "లోక పావన శతకము",
+      "english_title": "Loka Pavana Satakamu",
+      "pages": 27,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.330938",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.330938",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17774,
+      "category": "గురువులు",
+      "category_en": "Gurus",
+      "telugu_title": "అనుష్ఠానము - సాకోరి శ్రీ ఉపాసనీ బాబాగారి ప్రవచనము",
+      "english_title": "Anushtanamu - Sakori Sri Upasani Baba Garu Pravachanamu",
+      "pages": 56,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.387874",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.387874",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17775,
+      "category": "క్రైస్తవ సాహిత్యం",
+      "category_en": "Christian Literature",
+      "telugu_title": "గృహధర్మోద్యానము యొక్క ముఖ్యాంశములు",
+      "english_title": "Gruhadharmodyanamu Yokka Mukhyamshamulu",
+      "pages": 144,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.332369",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.332369",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17776,
+      "category": "చరిత్ర",
+      "category_en": "History",
+      "telugu_title": "భారత రాజ్యాంగ చరిత్ర ఆదికాండము (1600-1948)",
+      "english_title": "Bharata Rajyanga Charitra Adikandamu (1600-1948)",
+      "pages": 635,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.386495",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.386495",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
+    },
+    {
+      "catalog_no": 17777,
+      "category": "నాటకాలు",
+      "category_en": "Dramas & Plays",
+      "telugu_title": "శ్రీ విభీషణ పట్టాభిషేక నాటకము",
+      "english_title": "Sri Vibhishana Pattabhisheka Natakamu",
+      "pages": 82,
+      "size_mb": 0,
+      "drive_id": "",
+      "source_type": "external",
+      "external_url": "https://archive.org/details/in.ernet.dli.2015.373383",
+      "source_label": "Internet Archive (DLI)",
+      "source_id": "in.ernet.dli.2015.373383",
+      "rights_status_raw": "",
+      "date_added": "2026-12-30"
     }
   ],
   "descriptions": {
@@ -263857,6 +264001,132 @@
         "origin": "ai_generated",
         "grounding": "title_and_metadata",
         "human_reviewed": "partial (Rao Vemuri reviewed the 8 duplicate groups within this batch)"
+      }
+    },
+    "17769": {
+      "author_en": null,
+      "author_te": "",
+      "year": 1907,
+      "desc_en": "The Adhyatma Ramayana (Bala Kanda portion) in Telugu verse. DLI's own metadata mislabels this item as a different work ('Adbhutottara Ramayana, Sita Mahatmyam'); archive.org's title and the scan's running headers both confirm this is the Adhyatma Ramayana instead. The author is not confirmed: DLI metadata names two different people (Kotamaraju Nagayamatya and Nadella Purushottama) for different fields, and neither name was verified from the scan itself.",
+      "desc_te": "ఇది తెలుగు పద్యంలో అధ్యాత్మ రామాయణం (బాలకాండ భాగం). DLI స్వంత మెటాడేటా దీన్ని వేరే రచనగా ('అద్భుతోత్తర రామాయణం, సీతామాహాత్మ్యం') తప్పుగా పేర్కొంది; archive.org శీర్షిక, స్కాన్‌లోని పేజీ శీర్షికలు రెండూ ఇది అధ్యాత్మ రామాయణమేనని ధృవీకరిస్తాయి. రచయిత నిర్ధారణ కాలేదు: DLI మెటాడేటా వేర్వేరు ఫీల్డ్లలో రెండు వేర్వేరు పేర్లను (కోటమరాజు నాగయామాత్య, నాదెళ్ల పురుషోత్తముడు) పేర్కొంది, కానీ స్కాన్ నుండి ఏ పేరూ ధృవీకరించబడలేదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17770": {
+      "author_en": null,
+      "author_te": "ఏనుగు లక్ష్మణకవి",
+      "year": 1903,
+      "desc_en": "A Telugu sthala-purana-style poem on the sanctity of Rameswaram and the Rama Setu, by Enugu Lakshmana Kavi, confirmed directly from the scan's title page and publisher imprint (1903). DLI's own metadata mislabels this item as a different work, 'Muralidhara Vilasamu' by other named authors -- that attribution does not match the scan.",
+      "desc_te": "రామేశ్వరం, రామసేతువుల పవిత్రతపై ఏనుగు లక్ష్మణకవి రచించిన స్థలపురాణ శైలి తెలుగు కావ్యం; ఇది స్కాన్ టైటిల్ పేజీ, ప్రచురణకర్త ముద్రణ (1903) నుండి నేరుగా ధృవీకరించబడింది. DLI స్వంత మెటాడేటా దీన్ని వేరే రచయితలతో కూడిన వేరే రచనగా ('మురళీధర విలాసము') తప్పుగా పేర్కొంది — ఆ ఆపాదన స్కాన్‌తో సరిపోలదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17771": {
+      "author_en": null,
+      "author_te": "ములుకుట్ల వేంకటకృష్ణశాస్త్రి",
+      "year": 1910,
+      "desc_en": "An allegorical Telugu Vedanta narrative by Mulukutla Venkata Krishnasastri, built around the figures of Mahamoha (delusion) and Viveka (discernment); confirmed from the scan's title page and preface. Printed in 1910 at Seethavilasa Press, Tenali -- the scan's own printed date, which differs from DLI's citation of 1915. DLI's metadata also describes this item as a Sundara Kanda excerpt from a 'Tattvasangraha Ramayana'; that description was not found in the portion of the scan read, though a short appended section on that theme cannot be ruled out.",
+      "desc_te": "మహామోహం (భ్రాంతి), వివేకం అనే పాత్రల చుట్టూ అల్లిన ములుకుట్ల వేంకటకృష్ణశాస్త్రి రచించిన ఒక రూపక వేదాంత కథాకావ్యం; ఇది స్కాన్ టైటిల్ పేజీ, ముందుమాట నుండి ధృవీకరించబడింది. 1910లో తెనాలిలోని సీతావిలాస ముద్రణాలయంలో ముద్రితం — ఇది స్కాన్‌పై ముద్రితమైన తేదీయే, DLI పేర్కొన్న 1915 సైటేషన్‌కు భిన్నంగా ఉంది. DLI మెటాడేటా దీన్ని 'తత్త్వసంగ్రహ రామాయణం' నుండి ఒక సుందరకాండ భాగంగా కూడా వర్ణిస్తుంది; చదివిన స్కాన్ భాగంలో ఆ వివరణ కనిపించలేదు, అయితే చివర్లో ఆ అంశంపై చిన్న అనుబంధం ఉండే అవకాశాన్ని కొట్టిపారేయలేం.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17772": {
+      "author_en": null,
+      "author_te": "ఆసూరి సరస్వతీ తిరువేంకటాచార్యులు (సం.)",
+      "year": 1913,
+      "desc_en": "A Telugu prose narrative (with Sanskrit verse) about King Bhoja and the poets of his court, including Kalidasa, edited by Asuri Saraswati Tiruvenkatacharyulu; confirmed from the scan's opening invocation and running headers (1913). DLI's own metadata mislabels this item as a ritual-impurity digest, 'Asaucha Nirnayamu', by different authors -- that description does not match the scan.",
+      "desc_te": "భోజ మహారాజు, కాళిదాసుతో సహా అతని ఆస్థాన కవుల గురించిన తెలుగు గద్య కథనం (సంస్కృత శ్లోకాలతో కలిపి), ఆసూరి సరస్వతీ తిరువేంకటాచార్యులు సంపాదకత్వంలో; ఇది స్కాన్ ప్రారంభ శ్లోకం, పేజీ శీర్షికల నుండి ధృవీకరించబడింది (1913). DLI స్వంత మెటాడేటా దీన్ని వేరే రచయితలతో కూడిన ఆశౌచ నిర్ణయం అనే ఆచార గ్రంథంగా తప్పుగా పేర్కొంది — ఆ వివరణ స్కాన్‌తో సరిపోలదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17773": {
+      "author_en": null,
+      "author_te": "ఆదిపూడి సోమనాథరావు",
+      "year": 1911,
+      "desc_en": "A Telugu devotional satakam (hundred-verse hymn) addressed to God, with the refrain 'Sajjanajeevana! Lokapavana!', by Adipudi Somanatha Rao, with an appended prose essay on human service; confirmed from the scan's title page (1911). DLI's own metadata mislabels this item as a completely different work, 'Jaimini Bharata Vachanamu' by Dhulipala Yajnanarayana -- neither that title nor that author appears anywhere in the scan.",
+      "desc_te": "'సజ్జనజీవన! లోకపావనా!' అనే పల్లవితో ఆదిపూడి సోమనాథరావు రచించిన భగవంతునిపై భక్తి శతకం, చివర మానవసేవపై ఒక గద్య వ్యాసం జోడించబడింది; ఇది స్కాన్ టైటిల్ పేజీ (1911) నుండి ధృవీకరించబడింది. DLI స్వంత మెటాడేటా దీన్ని పూర్తిగా వేరే రచనగా ('జైమిని భారత వచనము', ధూళిపాళ యజ్ఞనారాయణ రచన) తప్పుగా పేర్కొంది — ఆ శీర్షిక గానీ ఆ రచయిత పేరు గానీ స్కాన్‌లో ఎక్కడా కనిపించలేదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17774": {
+      "author_en": null,
+      "author_te": "ఉపాసనీ బాబా (మూలం, మరాఠీ నుండి), శిష్టా సుబ్బారావు (అను.)",
+      "year": 1911,
+      "desc_en": "A Telugu translation, by Shishta Subbarao, of a discourse by Upasani Baba of Sakori on spiritual practice (anushthanam), translated from the original Marathi; confirmed from the scan's cover and translator credit. DLI's own metadata mislabels this item as Gandhi's 'Anasakti Yoga' -- that title, and any Gandhi content, does not appear anywhere in the scan. The DLI-recorded year (1911) is not independently confirmed from the scan, which carries no legible imprint date.",
+      "desc_te": "సాకోరి ఉపాసనీ బాబా మరాఠీలో చేసిన ఒక ఆధ్యాత్మిక సాధన (అనుష్ఠానము) ప్రవచనానికి శిష్టా సుబ్బారావు చేసిన తెలుగు అనువాదం; ఇది స్కాన్ ముఖచిత్రం, అనువాదకుని పేరు నుండి ధృవీకరించబడింది. DLI స్వంత మెటాడేటా దీన్ని గాంధీ రచించిన 'అనాసక్తి యోగం'గా తప్పుగా పేర్కొంది — ఆ శీర్షిక గానీ గాంధీకి సంబంధించిన ఏ విషయం గానీ స్కాన్‌లో ఎక్కడా కనిపించలేదు. DLI పేర్కొన్న 1911 తేదీ స్కాన్ నుండి స్వతంత్రంగా ధృవీకరించబడలేదు; స్కాన్‌పై చదవగలిగే ముద్రణ తేదీ లేదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17775": {
+      "author_en": null,
+      "author_te": "హెచ్ పెజ్జోని",
+      "year": 1917,
+      "desc_en": "A Catholic Telugu moral and household-duty tract -- covering God's greatness, Christian duties, the rejection of idolatry and witchcraft, marriage, children's and girls' education, and temperance -- attributed to H. Pezzoni (per the scan's creator field; the exact authorship is only moderately confirmed). DLI's own metadata mislabels this item as the 'Patanjali Yoga Sutra' -- no such content appears in the scan, which is a Christian text instead. Date per DLI metadata (1917), not independently confirmed from the scan.",
+      "desc_te": "దేవుని మహత్తు, క్రైస్తవ కర్తవ్యాలు, విగ్రహారాధన-మాంత్రికవిద్యల నిరాకరణ, వివాహం, పిల్లల-బాలికల విద్య, మద్య నిషేధం వంటి అంశాలతో కూడిన కాథలిక్ తెలుగు నీతి, గృహ ధర్మ గ్రంథం — ఇది స్కాన్ రచయిత ఫీల్డ్ ప్రకారం హెచ్ పెజ్జోనికి ఆపాదించబడింది (ఖచ్చితమైన కర్తృత్వం మధ్యస్థ నమ్మకంతోనే). DLI స్వంత మెటాడేటా దీన్ని 'పతంజలి యోగసూత్రం'గా తప్పుగా పేర్కొంది — స్కాన్‌లో అలాంటి విషయమేదీ లేదు, ఇది క్రైస్తవ గ్రంథం మాత్రమే. తేదీ DLI మెటాడేటా ప్రకారం 1917; ఇది స్కాన్ నుండి స్వతంత్రంగా ధృవీకరించబడలేదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17776": {
+      "author_en": null,
+      "author_te": "ఆత్మకూరి గోవిందాచార్యులు",
+      "year": "",
+      "desc_en": "A Telugu history of India's constitutional development (1600-1948) by Atmakuri Govindacharya, published by Andhra University (Waltair; printed in Rajahmundry), with a foreword by Bhogaraju Pattabhi Sitaramayya -- confirmed from the scan's title page, publisher imprint, and its discussion of the 1946 Cabinet Mission and 1947 independence. DLI's own metadata mislabels this item as a commentary on the classical poem Amuktamalyada, and gives an impossible 1914 date (the book itself discusses events through 1947-48) -- neither matches the scan. The exact publication year (likely c. 1948-1950) is not pinned down; as a mid-20th-century academic work, presumptively still in copyright.",
+      "desc_te": "ఆత్మకూరి గోవిందాచార్యులు రచించిన భారతదేశ రాజ్యాంగ చరిత్ర (1600-1948)పై తెలుగు గ్రంథం, ఆంధ్ర విశ్వవిద్యాలయం (వాల్తేరు) ప్రచురణ (రాజమండ్రిలో ముద్రణ), భోగరాజు పట్టాభి సీతారామయ్య ముందుమాటతో — ఇది స్కాన్ టైటిల్ పేజీ, ప్రచురణకర్త ముద్రణ, 1946 నాటి కేబినెట్ మిషన్, 1947 స్వాతంత్ర్యం ప్రస్తావనల నుండి ధృవీకరించబడింది. DLI స్వంత మెటాడేటా దీన్ని శాస్త్రీయ కావ్యం ఆముక్తమాల్యదపై వ్యాఖ్యానంగా తప్పుగా పేర్కొని, అసాధ్యమైన 1914 తేదీని ఇచ్చింది (గ్రంథమే 1947-48 నాటి సంఘటనలను చర్చిస్తుంది) — ఈ రెండూ స్కాన్‌తో సరిపోలవు. ఖచ్చితమైన ప్రచురణ సంవత్సరం (బహుశా 1948-1950 మధ్య) నిర్ధారణ కాలేదు; 20వ శతాబ్ది మధ్యకాలపు పరిశోధనా గ్రంథంగా ఇది ఇప్పటికీ కాపీరైట్ పరిధిలో ఉండే అవకాశం ఉంది.",
+      "publisher_en": "",
+      "rights_status": "link-only-presumed-in-copyright",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
+      }
+    },
+    "17777": {
+      "author_en": null,
+      "author_te": "అబ్బరాజు వేంకటశివరావు",
+      "year": 1921,
+      "desc_en": "A Telugu Ramayana play on Vibhishana's coronation after Rama's victory over Ravana, with scenes involving Ravana, Mandodari, Sita, and Hanuman, by Abbaraju Venkata Sivarao; confirmed from the scan's title page and preface (the author's name is moderately confirmed, as the scan is noisy). DLI's own metadata mislabels this item as 'Sri Sitarama Kalyanam' by a different author, Vedala Venkatappalacharya -- that title and name do not appear in the scan.",
+      "desc_te": "రావణుని ఓటమి తర్వాత విభీషణుని పట్టాభిషేకంపై అబ్బరాజు వేంకటశివరావు రచించిన తెలుగు రామాయణ నాటకం, రావణుడు, మండోదరి, సీత, హనుమంతుల సన్నివేశాలతో; ఇది స్కాన్ టైటిల్ పేజీ, ముందుమాట నుండి ధృవీకరించబడింది (స్కాన్ అస్పష్టంగా ఉన్నందున రచయిత పేరు మధ్యస్థ నమ్మకంతోనే). DLI స్వంత మెటాడేటా దీన్ని వేరే రచయిత వేదల వేంకటప్పలాచార్యచే రచించిన 'శ్రీ సీతారామ కళ్యాణం'గా తప్పుగా పేర్కొంది — ఆ శీర్షిక గానీ ఆ పేరు గానీ స్కాన్‌లో కనిపించలేదు.",
+      "publisher_en": "",
+      "rights_status": "link-only-unknown",
+      "provenance": {
+        "origin": "ai_generated",
+        "grounding": "partial_excerpt",
+        "human_reviewed": "none"
       }
     }
   }
