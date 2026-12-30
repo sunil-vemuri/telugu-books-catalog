@@ -11,7 +11,7 @@ tags:
 - metadata
 - literature
 size_categories:
-- 1K<n<10K
+- 10K<n<100K
 ---
 
 # Telugu Books Catalog — Bilingual Metadata
@@ -28,11 +28,23 @@ clean, well-documented, bilingual metadata resource available for Telugu NLP/AI 
 
 This dataset is **metadata only**: titles, authors, years, categories, and short
 original descriptions. It is **not** the underlying book/essay/poem text itself.
-The live catalog site only links out to externally-hosted sources (eemaata.com,
-the Internet Archive's Digital Library of India mirror, Telugu Wikisource, Project
+The live catalog site only links out to externally-hosted sources (Free Gurukul
+Education Foundation, eemaata.com, the Internet Archive's Digital Library of India
+mirror, maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource, Project
 Gutenberg) — it never rehosts content, and this dataset makes the same distinction.
 Copyright in the original works remains with their respective authors/publishers;
 nothing here grants rights to that underlying content.
+
+## Files
+
+- `build_dataset.py` — regenerates the two files below from the live catalog
+  sources (`telugu_books_catalog.json`, `book_descriptions.json`,
+  `external_books.json`). Run it after any catalog update.
+- `telugu_books_catalog_dataset.jsonl` — the dataset itself, one JSON object
+  per line, fields as described below.
+- `telugu_books_catalog_dataset.csv` — the same data with `provenance`
+  flattened into `provenance_*` columns, for spreadsheet use (not committed
+  to the repo — regenerate locally with `build_dataset.py`).
 
 ## Dataset structure
 
@@ -43,13 +55,17 @@ One row per catalog entry. Core fields:
 - `author_te`, `author_en` — author name in Telugu script and English
 - `year` — original publication year (distinct from `date_added`, when the catalog
   added the entry)
-- `desc_en`, `desc_te` — one-line descriptions in English and Telugu
-- `category` — subject category (one of 35)
+- `desc_en`, `desc_te` — one-line descriptions in English and Telugu (may be
+  empty — see Known limitations)
+- `category`, `category_en` — subject category (one of 71), in Telugu and English
 - `content_format` — `book` / `essay` / `audio` / `photo`
 - `source_label`, `source_type`, `external_url` — where the linked content lives
 - `rights_status` — rights status of the **underlying linked work** (separate from
-  this metadata's own license): `confirmed-open`, `link-only-unknown` (the default —
-  not individually cleared), or `restricted`
+  this metadata's own license): `confirmed-open` (independently verified public
+  domain or openly licensed), `link-only-unknown` (the default — not individually
+  cleared), `link-only-presumed-in-copyright` (computed from author death year or
+  clearly modern/recent publication), `link-only-in-copyright` (source itself
+  confirms), or `restricted` (source explicitly prohibits reuse)
 - `provenance` — see below
 
 ## Provenance & confidence (`provenance` field)
@@ -76,28 +92,42 @@ produced rather than trusting the whole dataset uniformly:
 - `human_reviewed` — `none`, `spot_checked`, or `fully_reviewed`
 - `reviewer`, `review_date` — set once a human (e.g. Prof. Rao Vemuri) reviews an entry
 
-**Current state (as of 2026-12-28):** `human_reviewed` is `none` for every row —
-no human has reviewed this content yet; that's the next planned step, likely via
-a lightweight curator review tool rather than ad hoc chat review. `grounding` for
-all 4,217 eemaata entries has been independently verified: every source page was
-re-fetched and its actual extractable text measured, rather than trusting the
-original generation pass's own self-report.
+**Current state (as of 2026-12-30):** `human_reviewed` is `none` for all but 151
+rows (a batch Prof. Rao Vemuri reviewed directly against the physical books,
+resolving duplicate-copy conflicts) — human review at scale is still the next
+planned step. `grounding` for all eemaata entries has been independently
+verified: every source page was re-fetched and its actual extractable text
+measured, rather than trusting the original generation pass's own self-report.
 
-## Source breakdown (4,635 entries with `provenance` populated)
+## Source breakdown (11,734 entries total)
 
 | Source | Count | `model` | `grounding` breakdown |
 |---|---|---|---|
-| eemaata.com | 4,217 | claude-opus-5-6 | 3,968 `full_text_read`; 249 `partial_excerpt` (verified by re-fetch: Scribd-blocked embeds, audio-caption-only, or very short/notice-only pages) |
-| Internet Archive (DLI) | 367 | unknown | `title_only` (descriptions are templated from catalog metadata, not body text) |
-| Telugu Wikisource | 45 | unknown | `unknown` (predates provenance tracking) |
-| Project Gutenberg | 6 | unknown | `unknown` (predates provenance tracking) |
+| eemaata.com | 4,432 | claude-opus-5-6 (mostly) | mostly `full_text_read`; some `partial_excerpt` (verified by re-fetch: Scribd-blocked embeds, audio-caption-only, or very short/notice-only pages) |
+| Free Gurukul Education Foundation | 3,438 | unknown | `full_text_read` (inferred — see Known limitations) |
+| Internet Archive (DLI) | 2,477 | unknown, mix of ai models this session | mostly `title_only`; a growing share `full_text_read`/`partial_excerpt` as items are individually researched from the actual scan; 183 rows still have no description at all (see Known limitations) |
+| maganti.org | 958 | unknown | `unknown` (short compiler/collection notes, not content summaries) |
+| koumudi.net | 258 | unknown | mixed |
+| Vanguri Foundation | 120 | unknown | mixed |
+| Telugu Wikisource | 45 | unknown | mostly `unknown` (predates provenance tracking); a few individually verified |
+| Project Gutenberg | 6 | unknown | `unknown`; all 6 currently flagged `restricted` on rights_status, which is unusual for this source and worth a second look |
+
+Catalog-wide `grounding` totals: 8,206 `full_text_read`, 2,384 `title_only`, 942
+`partial_excerpt`, 151 `title_and_metadata`, 51 `unknown`.
+
+Catalog-wide `rights_status` totals: 11,633 `link-only-unknown` (the default),
+39 `restricted`, 36 `confirmed-open`, 25 `link-only-presumed-in-copyright`, 1
+`link-only-in-copyright`. See `../AI_TRAINING_PERMISSIONS_TRACKER.md` in the
+repo root for a source-level rollup of what it would take to move more of
+these out of "unknown."
 
 ## Known limitations
 
-- **Coverage.** `provenance` is now populated for all 8,454 entries across every
-  source: the 4,635 in `external_books.json` (eemaata/DLI/Wikisource/Gutenberg),
-  the 3,438 base Free Gurukul catalog entries (`book_descriptions.json`), and the
-  381 maganti.org entries (`maganti_preview_books.json`).
+- **183 rows have no description at all.** A block of early Internet Archive/DLI
+  imports (catalog_no 9700-9892) only ever got a stub record (author, year,
+  publisher from DLI's own metadata) with no one having read the actual scan.
+  These are being resolved individually (reading the scan, not guessing) as of
+  2026-12-30 — check `desc_en` for emptiness before relying on this range.
 - **Base catalog (`book_descriptions.json`) grounding is inferred, not re-verified.**
   Marked `grounding: full_text_read` because the project's own README states these
   were "verified directly from PDF front matter," but `model` is `unknown` since
@@ -108,14 +138,15 @@ original generation pass's own self-report.
 - **eemaata `grounding` is independently verified** (re-fetched and measured, not
   self-reported), but `model`/`origin` still reflect the original batch pipeline's
   own record, which wasn't independently checked the same way.
-- **DLI/Wikisource/Gutenberg provenance predates this tracking.** `model` is
-  `unknown` for all 418 of these rows because the generation process wasn't
-  logged anywhere still accessible. `grounding: title_only` for DLI is based on
-  directly inspecting the description text (uniform digitization boilerplate with
-  no content-specific detail) rather than reconstructed process logs.
-- **No human review yet.** Every row reads `human_reviewed: none`. Treat
-  `ai_generated` rows, even `full_text_read` ones, as high-effort AI summaries,
-  not verified ground truth, until reviewed.
+- **DLI metadata is frequently unreliable.** Several DLI-reported titles,
+  authors, and dates have been found to directly contradict the actual scanned
+  content during manual research; where this project has caught and corrected
+  one, the description says so explicitly rather than silently overriding it.
+- **No human review at scale yet.** All but 151 rows read `human_reviewed: none`.
+  Treat `ai_generated` rows, even `full_text_read` ones, as high-effort AI
+  summaries, not verified ground truth, until reviewed. A stratified 200-item
+  accuracy audit of the largest AI-generated batch (eemaata) found a ~1-2% real
+  error rate.
 - **Author-name Romanization** was normalized by majority vote across same-author
   entries after generation, not individually verified against an authoritative
   spelling list.
