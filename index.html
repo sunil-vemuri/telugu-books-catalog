@@ -607,6 +607,13 @@
       line-height: 1;
     }
 
+    /* Spotlight tile reuses the small inline SPOTLIGHT_SVG (sized for card
+       badges) here, so it needs upsizing to match the other tiles' 48px art. */
+    .home-selector-icon svg {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+
     .home-selector-art {
       width: 48px;
       height: 48px;
@@ -1087,7 +1094,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      color: var(--gold);
       line-height: 1;
       cursor: help;
     }
@@ -3036,7 +3043,12 @@
 
       const BOOKMARK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
       const SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-      const ASK_AI_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 7l1.8 3.7L17.5 12l-3.7 1.3L12 17l-1.8-3.7L6.5 12l3.7-1.3z"/></svg>';
+      // Sparkle -- the now-common "AI" glyph convention (Gemini, Copilot, Notion AI);
+      // the spotlight badge used to use a sparkle emoji too, which read as the same
+      // "AI" cue on the wrong button, so it moved here and Spotlight got a ribbon.
+      const ASK_AI_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.9 3.6 2.1 5.4 5.4 6.6-3.3 1.2-4.5 3-5.4 6.6-.9-3.6-2.1-5.4-5.4-6.6C9.9 7.4 11.1 5.6 12 2z"/><path d="M19 15c.4 1.6 1 2.3 2.4 2.8-1.4.5-2 1.2-2.4 2.8-.4-1.6-1-2.3-2.4-2.8 1.4-.5 2-1.2 2.4-2.8z"/></svg>';
+      // Ribbon/medal -- reads as "editor's pick" without any AI connotation.
+      const SPOTLIGHT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/></svg>';
       const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 
       const COVER_ICONS = {
@@ -3493,7 +3505,7 @@
         spotlightTile.id = 'homeSelectorSpotlight';
         spotlightTile.className = 'home-selector-tile';
         spotlightTile.setAttribute('aria-pressed', 'false');
-        spotlightTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">✨</span><span class="home-selector-label">${t.spotlightHeading}</span>`;
+        spotlightTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">${SPOTLIGHT_SVG}</span><span class="home-selector-label">${t.spotlightHeading}</span>`;
         el.homeSelector.appendChild(spotlightTile);
 
         CATEGORY_GROUPS.forEach((g) => {
@@ -3700,7 +3712,7 @@
           spotBadge.className = 'spotlight-badge';
           spotBadge.setAttribute('aria-label', spotBlurb || t.spotlightBadgeAria);
           spotBadge.title = spotBlurb || t.spotlightBadgeAria;
-          spotBadge.textContent = '✨';
+          spotBadge.innerHTML = SPOTLIGHT_SVG;
           top.append(spotBadge);
         }
         const showsFormatOverlay = book.contentFormat === 'essay' || book.contentFormat === 'photo' || book.contentFormat === 'audio';
