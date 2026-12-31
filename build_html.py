@@ -654,7 +654,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       margin-bottom: 20px;
     }
 
-    /* One horizontal row merges Spotlight and the 8 collection shelves into
+    /* One horizontal row merges Spotlight and the 11 collection shelves into
        a single selector -- picking among them is one decision, not two
        separate systems (a home-tab choice, then an 8-card grid to scan).
        Fixed-width, icon-on-top tiles (rather than text-length-driven pills)
@@ -703,9 +703,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .home-selector-art {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
+      border: 1px solid var(--border);
       object-fit: cover;
       flex-shrink: 0;
       background: #faf6f0;
@@ -2088,6 +2089,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="chips-row">
           <div id="formatChips" class="chip-group" role="group" aria-label="Browse by format"></div>
         </div>
+        <div class="chips-row">
+          <div id="eraChips" class="chip-group" role="group" aria-label="Browse by era"></div>
+        </div>
       </div>
     </div>
   </search>
@@ -2370,6 +2374,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         photo: BOOKS.filter((b) => b.contentFormat === 'photo').length,
       };
 
+      // Era is a lightweight orthogonal filter over descriptions[].year (already
+      // parsed into yearNum above). Undated items (yearNum === 0) have no era and
+      // only show under "All Eras" -- they're excluded from classic/mid/modern.
+      const ERA_INFO = {
+        classic: { en: 'Classical & Pre-1950', te: 'ప్రాచీన & 1950 ముందు', matches: (y) => y > 0 && y < 1950 },
+        mid: { en: 'Mid-Century (1950\u201399)', te: '1950\u201399', matches: (y) => y >= 1950 && y < 2000 },
+        modern: { en: 'Contemporary (2000+)', te: 'సమకాలీన (2000+)', matches: (y) => y >= 2000 },
+      };
+      const ERA_COUNTS = {
+        classic: BOOKS.filter((b) => ERA_INFO.classic.matches(b.yearNum)).length,
+        mid: BOOKS.filter((b) => ERA_INFO.mid.matches(b.yearNum)).length,
+        modern: BOOKS.filter((b) => ERA_INFO.modern.matches(b.yearNum)).length,
+      };
+
       // The homepage lead strip used to be three separate sub-tabs (Editor's
       // Picks / Classics / What's New) a visitor had to pick between before
       // seeing anything. Now it's one small, always-visible blended set --
@@ -2573,6 +2591,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatEssay: 'Essay',
           formatAudio: 'Audio',
           formatPhoto: 'Photo',
+          allEras: 'All Eras',
           savedChip: (n) => `Saved (${n})`,
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
@@ -2679,6 +2698,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatEssay: 'వ్యాసం',
           formatAudio: 'ఆడియో',
           formatPhoto: 'ఫోటో',
+          allEras: 'అన్ని కాలాలు',
           savedChip: (n) => `సేవ్ చేసినవి (${n})`,
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
@@ -2796,14 +2816,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           id: 'stories',
           en: 'Stories, Novels & Humor',
           te: 'కథలు, నవలలు & హాస్యం',
-          art: 'collections/literature.jpg',
+          art: 'collections/fiction.jpg',
           cats: ['Stories', 'Novels', 'Humor & Satire'],
         },
         {
           id: 'children',
           en: 'Children & Young Readers',
           te: 'పిల్లలు & యువ పాఠకులు',
-          art: 'collections/society.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover (not society's globe/books)
+          art: 'collections/children.jpg',
           // Cross-cutting pick: age-appropriate items hand-picked from across many subject
           // categories (not just the "Children" category, which also holds parenting/child-
           // psychology titles written for adults) — selected by catalog_no, not by category,
@@ -2838,15 +2858,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           id: 'essays',
           en: 'Essays & Criticism',
           te: 'వ్యాసాలు & సమీక్షలు',
-          art: 'collections/literature.jpg',
+          art: 'collections/essays.jpg',
           cats: ['Essays & Criticism'],
         },
         {
           id: 'poetry',
           en: 'Poetry, Drama & Classics',
           te: 'కవిత్వం, నాటకం & కావ్యాలు',
-          art: 'collections/literature.jpg',
-          cats: ['Poetry & Classics (Kavyalu)', 'Shatakalu (Century Verses)', 'Dramas & Plays', 'Poets', 'Quotes & Aphorisms'],
+          art: 'collections/poetry.jpg',
+          cats: ['Modern Poetry', 'Classical Poetry (Kavyalu)', 'Shatakalu (Century Verses)', 'Dramas & Plays', 'Poets', 'Quotes & Aphorisms'],
         },
         {
           id: 'epics',
@@ -2881,24 +2901,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Music & Devotional Songs',
           te: 'సంగీతం & భక్తి గీతాలు',
           art: 'collections/literature.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover, reusing literature's for now
-          cats: ['Keerthanas (Devotional Songs)', 'Songs & Lyrics'],
+          cats: ['Devotional Songs & Keerthanas', 'Classical & Light Music'],
         },
         {
           id: 'recordings',
           en: 'Radio, Recordings & Performances',
           te: 'రేడియో, రికార్డింగులు & ప్రదర్శనలు',
-          art: 'collections/saints.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover (radio/stage themed)
+          art: 'collections/music.jpg',
           cats: [
-            'AIR songs / devotional & lalita geetalu', 'AIR radio dramas', 'AIR devotional programs',
-            'AIR classical (Carnatic) music broadcasts', 'AIR personality-profile/interview programs',
-            'AIR miscellaneous/literary programs', 'Stage-drama (rangasthalam) performer recordings',
-            'AIR musical/literary features (roopakam)', 'Classical (Carnatic) music recital collection',
-            'Lalita Sangeetam (light classical) songs - classic collection',
-            'Interview features (audio/video) with named individuals', 'Folk & Performing Arts',
-            "AIR children's programs", '78-rpm gramophone recordings', 'Harikatha (storytelling) performer archive',
-            'AIR harikatha (storytelling) broadcasts', 'Audiobook readings of literary works', 'AIR folk programs',
-            'Folk songs', "Children's story readings (audio)", 'Music', "AIR 'Sabdalaya' stage-drama recordings",
-            'Lalita Sangeetam (light classical) song collection', "Children's songs",
+            'AIR Radio Dramas & Features', 'Folk & Harikatha', 'Interviews & Profiles',
+            'Audiobooks', "Children's Audio & Programs",
           ],
         },
       ];
@@ -2955,7 +2967,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       }
 
       // Compute a diverse, curated Featured rank:
-      // 1) Books with real illustrated covers interleaved round-robin across the 6 collections
+      // 1) Books with real illustrated covers interleaved round-robin across the 11 collections
       // 2) Books with grounded author + year interleaved across collections
       // 3) Remaining books cleanly ordered
       const FEATURED_RANK = new Map();
@@ -3010,6 +3022,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         query: '',
         category: 'all',
         format: 'all',
+        era: 'all',
         savedOnly: false,
         sort: 'featured',
         visibleCount: PAGE_SIZE,
@@ -3043,6 +3056,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         clearSearchBtn: document.getElementById('clearSearchBtn'),
         sortSelect: document.getElementById('sortSelect'),
         formatChips: document.getElementById('formatChips'),
+        eraChips: document.getElementById('eraChips'),
         subChips: document.getElementById('subChips'),
         resultsCount: document.getElementById('resultsCount'),
         resetFiltersBtn: document.getElementById('resetFiltersBtn'),
@@ -3126,6 +3140,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Stories': ['#1b6066', '#0e393d', 'book'],
         'Essays & Criticism': ['#4b5c2e', '#2b351a', 'quill'],
         'Keerthanas (Devotional Songs)': ['#8c244c', '#57132d', 'music'],
+        'Devotional Songs & Keerthanas': ['#8c244c', '#57132d', 'music'],
+        'Classical & Light Music': ['#21557d', '#12334d', 'music'],
+        'AIR Radio Dramas & Features': ['#73203f', '#451024', 'pillar'],
+        'Folk & Harikatha': ['#2e593f', '#193625', 'leaf'],
+        'Interviews & Profiles': ['#1d515e', '#0f3038', 'compass'],
+        'Audiobooks': ['#4a2e70', '#2b1845', 'quill'],
+        "Children's Audio & Programs": ['#b56512', '#753e08', 'star'],
         'Biographies': ['#5c3c28', '#362114', 'star'],
         'Vedas': ['#915c10', '#593606', 'scroll'],
         'Social Awareness': ['#2d4f70', '#193047', 'globe'],
@@ -3148,7 +3169,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Raja Yoga': ['#1c4170', '#0f2645', 'lotus'],
         'Personality Development': ['#1f5e54', '#103832', 'compass'],
         'Children': ['#b56512', '#753e08', 'star'],
-        'Poetry & Classics (Kavyalu)': ['#692551', '#3d132f', 'quill'],
+        'Classical Poetry (Kavyalu)': ['#692551', '#3d132f', 'quill'],
+        'Modern Poetry': ['#1f5e8a', '#123c59', 'quill'],
         'Gitas': ['#945615', '#5c3309', 'sun'],
       };
 
@@ -3214,6 +3236,34 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           'Classical Telugu devotional compositions and Carnatic kritis by Annamacharya, Tyagaraja, Bhadrachala Ramadasu, and other saint-composers.',
           'అన్నమాచార్యులు, త్యాగరాజు, భద్రాచల రామదాసు మొదలైన వాగ్గేయకారుల సంకీర్తనలు మరియు భక్తి గీతాలు.',
         ],
+        'Devotional Songs & Keerthanas': [
+          'Classical Telugu devotional compositions, Carnatic kritis, and All India Radio devotional broadcasts.',
+          'వాగ్గేయకారుల సంకీర్తనలు, భక్తి గీతాలు మరియు ఆకాశవాణి భక్తి కార్యక్రమాలు.',
+        ],
+        'Classical & Light Music': [
+          'Carnatic recitals, lyrical songs, lalita sangeetam, and vintage radio music broadcasts and gramophone recordings.',
+          'శాస్త్రీయ సంగీత కచేరీలు, గేయాలు, లలిత సంగీతం మరియు ఆకాశవాణి సంగీత ప్రసారాలు, గ్రామఫోన్ రికార్డులు.',
+        ],
+        'AIR Radio Dramas & Features': [
+          'All India Radio dramas, literary features (roopakam), and stage-drama performance recordings.',
+          'ఆకాశవాణి నాటికలు, రూపకాలు మరియు రంగస్థల నాటక ప్రదర్శనల రికార్డింగులు.',
+        ],
+        'Folk & Harikatha': [
+          'Folk performance traditions and harikatha storytelling archives, including All India Radio broadcasts.',
+          'జానపద కళలు మరియు హరికథ కళాకారుల సంకలనం, ఆకాశవాణి ప్రసారాలతో సహా.',
+        ],
+        'Interviews & Profiles': [
+          'Audio and video interviews and personality profiles of notable individuals, including All India Radio broadcasts.',
+          'ప్రముఖుల ముఖాముఖి ఇంటర్వ్యూలు మరియు పరిచయ కార్యక్రమాలు, ఆకాశవాణి ప్రసారాలతో సహా.',
+        ],
+        'Audiobooks': [
+          'Audio readings of literary works, letting classic and contemporary Telugu writing be heard, not just read.',
+          'తెలుగు సాహిత్యాన్ని చదవడమే కాక వినిపించే ఆడియో పుస్తకాలు.',
+        ],
+        "Children's Audio & Programs": [
+          "Children's songs, stories, and All India Radio programs recorded for young listeners.",
+          'పిల్లల కోసం రికార్డ్ చేసిన పాటలు, కథలు మరియు ఆకాశవాణి బాలల కార్యక్రమాలు.',
+        ],
         'Mahabharata': [
           'Editions, abridgments, and literary studies of Vyasa’s epic and the celebrated Telugu Andhra Mahabharatam by Nannaya, Tikkana, and Errana (Kavitrayam).',
           'వ్యాస మహాభారతం మరియు కవిత్రయం (నన్నయ, తిక్కన, ఎర్రన) రచించిన ఆంధ్ర మహాభారత పర్వాలు, వచన రచనలు, విమర్శలు.',
@@ -3222,9 +3272,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           'Practical guides to self-confidence, goal-setting, time management, youth empowerment, and positive character building.',
           'ఆత్మవిశ్వాసం, లక్ష్యసాధన, సమయపాలన, యువత మార్గదర్శనం మరియు వ్యక్తిత్వ వికాసానికి తోడ్పడే పుస్తకాలు.',
         ],
-        'Poetry & Classics (Kavyalu)': [
+        'Classical Poetry (Kavyalu)': [
           'Celebrated Telugu prabandhas and classical poetic masterpieces — including works by Peddana, Chemakura Venkata Kavi, Kalidasa, Jashuva, and Puttaparthi.',
           'అల్లసాని పెద్దన, చేమకూర వేంకటకవి, కాళిదాసు, జాషువ, పుట్టపర్తి మొదలైన మహాకవుల ప్రసిద్ధ ప్రబంధాలు మరియు కావ్యాలు.',
+        ],
+        'Modern Poetry': [
+          'Contemporary free verse and short poems from eemaata and other webzines — a living, actively growing body of present-day Telugu poetry.',
+          'ఈమాట వంటి అంతర్జాల పత్రికల నుండి సేకరించిన ఆధునిక కవితలు — నిరంతరం విస్తరిస్తున్న నేటి తెలుగు కవిత్వ సంకలనం.',
         ],
         'Poets': [
           'Literary biographies, critical appraisals, and anthologies celebrating classical and modern Telugu poets from Nannaya and Potana to Viswanatha and Sri Sri.',
@@ -3459,6 +3513,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.formatChips.appendChild(allFormatChip);
         Object.keys(FORMAT_INFO).forEach((key) => {
           const info = FORMAT_INFO[key];
+          if (FORMAT_COUNTS[key] === 0) return;
           const chip = document.createElement('button');
           chip.type = 'button';
           chip.className = 'chip';
@@ -3469,7 +3524,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           el.formatChips.appendChild(chip);
         });
 
-        // One horizontal selector: Spotlight first, then the 8 collection
+        // Era chips (Classical & Pre-1950 / Mid-Century / Contemporary) — an
+        // orthogonal filter over publication year, independent of subject/format
+        el.eraChips.innerHTML = '';
+        const allEraChip = document.createElement('button');
+        allEraChip.type = 'button';
+        allEraChip.className = 'chip';
+        allEraChip.dataset.era = 'all';
+        allEraChip.textContent = t.allEras;
+        allEraChip.setAttribute('aria-pressed', String(state.era === 'all'));
+        el.eraChips.appendChild(allEraChip);
+        Object.keys(ERA_INFO).forEach((key) => {
+          const info = ERA_INFO[key];
+          if (ERA_COUNTS[key] === 0) return;
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.dataset.era = key;
+          const eraLabel = state.lang === 'te' ? info.te : info.en;
+          chip.textContent = `${eraLabel} (${ERA_COUNTS[key].toLocaleString()})`;
+          chip.setAttribute('aria-pressed', String(state.era === key));
+          el.eraChips.appendChild(chip);
+        });
+
+        // One horizontal selector: Spotlight first, then the 11 collection
         // shelves -- a single mechanism instead of a tab choice plus a
         // separate 8-card grid further down the page.
         el.homeSelector.innerHTML = '';
@@ -3492,8 +3570,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           img.className = 'home-selector-art';
           img.src = g.art;
           img.alt = '';
-          img.width = 40;
-          img.height = 40;
+          img.width = 48;
+          img.height = 48;
           img.decoding = 'async';
           const label = document.createElement('span');
           label.className = 'home-selector-label';
@@ -3543,6 +3621,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
+          if (state.era !== 'all' && !ERA_INFO[state.era].matches(b.yearNum)) return false;
           if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
           if (groupNoSet !== null && !groupNoSet.has(b.no)) return false;
           if (catFilter !== null && b.catIdx !== catFilter) return false;
@@ -3836,14 +3915,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         el.resultsCount.innerHTML = t.showingCount(shown, totalFiltered, BOOKS.length);
         const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all'
-          || state.format !== 'all';
+          || state.format !== 'all' || state.era !== 'all';
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
 
-        // Badge counts the facets tucked inside the Filters panel -- just
-        // Format now that category lives in the selector and Saved/Reset
-        // live outside the panel entirely.
-        const activeFilterCount = state.format !== 'all' ? 1 : 0;
+        // Badge counts the facets tucked inside the Filters panel -- Format and
+        // Era now that category lives in the selector and Saved/Reset live
+        // outside the panel entirely.
+        const activeFilterCount = (state.format !== 'all' ? 1 : 0) + (state.era !== 'all' ? 1 : 0);
         el.filtersActiveBadge.hidden = activeFilterCount === 0;
         el.filtersActiveBadge.textContent = String(activeFilterCount);
         el.filtersToggleBtn.setAttribute(
@@ -3867,6 +3946,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             : activeChildGroupId;
         el.formatChips.querySelectorAll('.chip[data-format]').forEach((chip) => {
           chip.setAttribute('aria-pressed', String(chip.dataset.format === state.format));
+        });
+        el.eraChips.querySelectorAll('.chip[data-era]').forEach((chip) => {
+          chip.setAttribute('aria-pressed', String(chip.dataset.era === state.era));
         });
 
         // One selector, one active choice: Spotlight when no shelf is picked
@@ -4512,7 +4594,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         handleSearchChange(false);
       });
 
-      // Home selector: Spotlight + 8 collection shelves, one merged row.
+      // Home selector: Spotlight + 11 collection shelves, one merged row.
       // Tiles are never rebuilt on click (only re-rendered on language
       // switch), so the browser keeps keyboard focus on whichever tile was
       // just activated -- no manual focus-restoration needed here.
@@ -4571,12 +4653,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         applyFilterAndSort(true, 'push');
       });
 
+      el.eraChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chip');
+        if (!chip) return;
+        state.era = chip.dataset.era;
+        applyFilterAndSort(true, 'push');
+      });
+
       // Reset filters
       el.resetFiltersBtn.addEventListener('click', () => {
         state.query = '';
         searchHasHistoryEntry = false;
         state.category = 'all';
         state.format = 'all';
+        state.era = 'all';
         state.savedOnly = false;
         el.searchInput.value = '';
         applyFilterAndSort(true, 'push');
