@@ -342,6 +342,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+      max-width: 100%;
     }
 
     /* Language & Text Size Toggles */
@@ -658,11 +659,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
        a single selector -- picking among them is one decision, not two
        separate systems (a home-tab choice, then an 8-card grid to scan).
        Fixed-width, icon-on-top tiles (rather than text-length-driven pills)
-       so more choices fit in the same horizontal space before scrolling. */
+       so more choices fit in the same horizontal space before scrolling.
+       Saved lives in the header now, so this strip is just Spotlight + 11
+       shelves (12 tiles); sized so all 12 fit inside the 1200px desktop
+       container (12*90 + 11*8 = 1168px) with zero horizontal cutoff, while
+       still scrolling smoothly on narrower/tablet/mobile screens. */
     .home-selector {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
       overflow-x: auto;
       padding: 2px 0 16px;
       scrollbar-width: thin;
@@ -671,7 +676,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .home-selector-tile {
       appearance: none;
       flex-shrink: 0;
-      width: 94px;
+      width: 90px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -719,35 +724,44 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-align: center;
     }
 
-    /* The 8 shelf tiles share one label height (tallest label's 3 lines)
+    /* The 11 shelf tiles share one label height (tallest label's 3 lines)
        so shorter two-line names don't leave their tile visibly shorter --
-       Spotlight and Saved are deliberately exempt, they're a different kind
-       of choice and reading shorter is fine. */
+       Spotlight is deliberately exempt, it's a different kind of choice
+       and reading shorter is fine. (Saved moved to the header, see
+       .saved-toggle-btn, so it's no longer part of this strip at all.) */
     .home-selector-tile[data-group-id] .home-selector-label {
       display: flex;
       align-items: center;
       min-height: 3.66em;
     }
 
-    .home-selector-divider {
-      width: 1px;
-      align-self: stretch;
-      background: var(--border);
+    /* Saved toggle lives in the header now (not the shelf strip) so it stays
+       visible on every screen without competing with shelf tiles for space. */
+    .saved-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-telugu);
+      font-size: calc(0.9rem * var(--text-scale));
+      font-weight: 600;
+      min-block-size: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
       flex-shrink: 0;
-      margin: 6px 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
-    .home-selector-tile-saved {
-      border-color: #e2cfa8;
-      background: var(--gold-soft);
+    .saved-toggle-btn:hover {
+      border-color: var(--gold);
       color: var(--gold);
     }
 
-    .home-selector-tile-saved:hover {
-      border-color: var(--gold);
-    }
-
-    .home-selector-tile-saved[aria-pressed="true"] {
+    .saved-toggle-btn[aria-pressed="true"] {
       background: var(--gold);
       border-color: var(--gold);
       color: #fff;
@@ -2040,6 +2054,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button type="button" class="lang-btn" id="langEnBtn" data-lang="en" lang="en" aria-pressed="true">English</button>
           <button type="button" class="lang-btn" id="langTeBtn" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
         </div>
+        <button type="button" id="savedChip" class="saved-toggle-btn" aria-pressed="false"></button>
       </div>
     </div>
     <div class="container">
@@ -2563,11 +2578,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         (label) => label !== 'Free Gurukul' && SOURCE_COUNTS.get(label) >= INTRO_CREDIT_THRESHOLD
       );
 
+      // Joins format parts "a, b & c" style, Oxford-comma-free, dropping any
+      // format whose count is 0 (e.g. "photo sets" before any photo archives exist).
+      function joinFormatParts(parts) {
+        if (parts.length === 0) return '';
+        if (parts.length === 1) return parts[0];
+        return parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1];
+      }
+
       const STRINGS = {
         en: {
           pageTitle: 'Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం',
           siteTitle: 'Free Telugu Library',
-          introSummaryLine: (c, cats) => `${c.book.toLocaleString()} free Telugu books, ${c.essay.toLocaleString()} essays & articles, ${c.audio.toLocaleString()} recordings & ${c.photo.toLocaleString()} photo sets across ${cats} categories — search, read, listen & view instantly in your browser`,
+          introSummaryLine: (c, cats) => `${joinFormatParts([
+            c.book ? `${c.book.toLocaleString()} free Telugu books` : null,
+            c.essay ? `${c.essay.toLocaleString()} essays & articles` : null,
+            c.audio ? `${c.audio.toLocaleString()} recordings` : null,
+            c.photo ? `${c.photo.toLocaleString()} photo sets` : null,
+          ].filter(Boolean))} across ${cats} categories — search, read, listen & view instantly in your browser`,
           introSummary: () =>
             `Every format, across every genre — epics &amp; scriptures (Ramayana, Mahabharata, Bhagavad Gita, Bhagavatam, Vedas, Upanishads, Puranas), yoga &amp; philosophy, classic poetry (Shatakalu, Kavyalu), biographies, history, science, children's books, and social awareness.`,
           introSource: (labels) => {
@@ -2674,7 +2702,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         te: {
           pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
           siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
-          introSummaryLine: (c, cats) => `${c.book.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు, ${c.essay.toLocaleString()} వ్యాసాలు, ${c.audio.toLocaleString()} ఆడియో రికార్డింగులు & ${c.photo.toLocaleString()} చిత్ర సంపద, ${cats} విభాగాలలో — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
+          introSummaryLine: (c, cats) => `${joinFormatParts([
+            c.book ? `${c.book.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు` : null,
+            c.essay ? `${c.essay.toLocaleString()} వ్యాసాలు` : null,
+            c.audio ? `${c.audio.toLocaleString()} ఆడియో రికార్డింగులు` : null,
+            c.photo ? `${c.photo.toLocaleString()} చిత్ర సంపద` : null,
+          ].filter(Boolean))}, ${cats} విభాగాలలో — వెదకండి, చదవండి, వినండి & చూడండి, నేరుగా బ్రౌజర్‌లోనే`,
           introSummary: () =>
             `ప్రతి రూపంలోనూ, ప్రతి ప్రక్రియలోనూ — రామాయణం, మహాభారతం, భగవద్గీత, భాగవతం, వేదాలు, ఉపనిషత్తులు, పురాణాలు, యోగం &amp; తత్త్వం, శతకాలు, కావ్యాలు, కథలు, జీవిత చరిత్రలు, చరిత్ర, విజ్ఞానం, పిల్లల పుస్తకాలు మరియు సామాజిక అవగాహన వంటి అంశాలను కలిగి ఉంది.`,
           introSource: (labels) => {
@@ -3057,6 +3090,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         sortSelect: document.getElementById('sortSelect'),
         formatChips: document.getElementById('formatChips'),
         eraChips: document.getElementById('eraChips'),
+        savedChip: document.getElementById('savedChip'),
         subChips: document.getElementById('subChips'),
         resultsCount: document.getElementById('resultsCount'),
         resetFiltersBtn: document.getElementById('resetFiltersBtn'),
@@ -3580,19 +3614,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           el.homeSelector.appendChild(tile);
         });
 
-        const savedDivider = document.createElement('span');
-        savedDivider.className = 'home-selector-divider';
-        savedDivider.setAttribute('aria-hidden', 'true');
-        el.homeSelector.appendChild(savedDivider);
-
-        const savedTile = document.createElement('button');
-        savedTile.type = 'button';
-        savedTile.id = 'savedChip';
-        savedTile.className = 'home-selector-tile home-selector-tile-saved';
-        savedTile.dataset.savedToggle = '1';
-        savedTile.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
-        savedTile.setAttribute('aria-pressed', String(state.savedOnly));
-        el.homeSelector.appendChild(savedTile);
+        el.savedChip.innerHTML = `<span aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        el.savedChip.setAttribute('aria-pressed', String(state.savedOnly));
 
         // Update open modal header if a book is currently open
         if (state.activeBook && el.previewDialog.open) {
@@ -3930,12 +3953,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           activeFilterCount > 0 ? `${t.filtersLabel} (${activeFilterCount})` : t.filtersLabel,
         );
 
-        // Sync saved tile label/pressed state
-        const savedChip = document.getElementById('savedChip');
-        if (savedChip) {
-          savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
-          savedChip.setAttribute('aria-pressed', String(state.savedOnly));
-        }
+        // Sync saved toggle label/pressed state
+        el.savedChip.innerHTML = `<span aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
+        el.savedChip.setAttribute('aria-pressed', String(state.savedOnly));
         const activeChildGroupId =
           !state.savedOnly && state.category !== 'all' && !state.category.startsWith('group:')
             ? CAT_TO_GROUP.get(Number(state.category))
@@ -4254,9 +4274,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         persistBookmarks();
 
-        // Update saved chip count
-        const savedChip = document.getElementById('savedChip');
-        if (savedChip) savedChip.innerHTML = `<span class="home-selector-icon" aria-hidden="true">★</span><span class="home-selector-label">${t.savedChip(state.bookmarks.size)}</span>`;
+        // Update saved toggle count
+        el.savedChip.innerHTML = `<span aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
 
         // Update modal bookmark button if open for this book
         if (state.activeBook && state.activeBook.no === bookNo && el.previewDialog.open) {
@@ -4606,19 +4625,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           applyFilterAndSort(true, 'push');
           return;
         }
-        const savedTile = e.target.closest('#savedChip');
-        if (savedTile) {
-          state.savedOnly = !state.savedOnly;
-          if (state.savedOnly) state.category = 'all';
-          applyFilterAndSort(true, 'push');
-          return;
-        }
         const tile = e.target.closest('.home-selector-tile[data-cat]');
         if (!tile) return;
         const targetCat = tile.dataset.cat;
         const alreadyActive = !state.savedOnly && state.category === targetCat;
         state.savedOnly = false;
         state.category = alreadyActive ? 'all' : targetCat;
+        applyFilterAndSort(true, 'push');
+      });
+
+      // Saved toggle now lives in the header, not the shelf strip
+      el.savedChip.addEventListener('click', () => {
+        state.savedOnly = !state.savedOnly;
+        if (state.savedOnly) state.category = 'all';
         applyFilterAndSort(true, 'push');
       });
 
