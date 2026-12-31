@@ -105,29 +105,31 @@ measured, rather than trusting the original generation pass's own self-report.
 |---|---|---|---|
 | eemaata.com | 4,432 | claude-opus-5-6 (mostly) | mostly `full_text_read`; some `partial_excerpt` (verified by re-fetch: Scribd-blocked embeds, audio-caption-only, or very short/notice-only pages) |
 | Free Gurukul Education Foundation | 3,438 | unknown | `full_text_read` (inferred — see Known limitations) |
-| Internet Archive (DLI) | 2,477 | unknown, mix of ai models this session | mostly `title_only`; a growing share `full_text_read`/`partial_excerpt` as items are individually researched from the actual scan; 183 rows still have no description at all (see Known limitations) |
+| Internet Archive (DLI) | 2,477 | unknown, mix of ai models this session | mix of `title_only` (templated from catalog metadata), `full_text_read`/`partial_excerpt` for individually researched items; every row now has a description |
 | maganti.org | 958 | unknown | `unknown` (short compiler/collection notes, not content summaries) |
 | koumudi.net | 258 | unknown | mixed |
 | Vanguri Foundation | 120 | unknown | mixed |
 | Telugu Wikisource | 45 | unknown | mostly `unknown` (predates provenance tracking); a few individually verified |
-| Project Gutenberg | 6 | unknown | `unknown`; all 6 currently flagged `restricted` on rights_status, which is unusual for this source and worth a second look |
+| Project Gutenberg | 6 | unknown | `unknown`; all 6 confirmed `confirmed-open` on rights_status (Gutenberg's own page states "Public domain in the USA" for each) |
 
-Catalog-wide `grounding` totals: 8,206 `full_text_read`, 2,384 `title_only`, 942
-`partial_excerpt`, 151 `title_and_metadata`, 51 `unknown`.
+Catalog-wide `grounding` totals: 8,289 `full_text_read`, 2,203 `title_only`,
+1,040 `partial_excerpt`, 151 `title_and_metadata`, 51 `unknown`.
 
 Catalog-wide `rights_status` totals: 11,633 `link-only-unknown` (the default),
-39 `restricted`, 36 `confirmed-open`, 25 `link-only-presumed-in-copyright`, 1
+42 `confirmed-open`, 33 `restricted`, 25 `link-only-presumed-in-copyright`, 1
 `link-only-in-copyright`. See `../AI_TRAINING_PERMISSIONS_TRACKER.md` in the
 repo root for a source-level rollup of what it would take to move more of
 these out of "unknown."
 
 ## Known limitations
 
-- **183 rows have no description at all.** A block of early Internet Archive/DLI
-  imports (catalog_no 9700-9892) only ever got a stub record (author, year,
-  publisher from DLI's own metadata) with no one having read the actual scan.
-  These are being resolved individually (reading the scan, not guessing) as of
-  2026-12-30 — check `desc_en` for emptiness before relying on this range.
+- **Description coverage is complete except 8 rows.** The only rows with an
+  empty `desc_en` are 8 base-catalog entries with dead Google Drive links,
+  already excluded from the live site's book count. A prior block of 183
+  Internet Archive/DLI stub imports (catalog_no 9700-9892) that had no
+  description at all was resolved on 2026-12-30 by reading each item's actual
+  scan rather than guessing; 3 of those (9845, 9880, 9888) remain explicitly
+  flagged as unresolved because the scan itself is empty or unreadably garbled.
 - **Base catalog (`book_descriptions.json`) grounding is inferred, not re-verified.**
   Marked `grounding: full_text_read` because the project's own README states these
   were "verified directly from PDF front matter," but `model` is `unknown` since
