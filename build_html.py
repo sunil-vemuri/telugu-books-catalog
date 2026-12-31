@@ -76,12 +76,12 @@ def build_compact_payload(
     desc_compact = {}
     for no_str, d in descriptions.items():
         desc_compact[str(no_str)] = [
-            d.get("author_en", ""),
-            d.get("author_te", ""),
-            d.get("year", ""),
-            d.get("desc_en", ""),
-            d.get("desc_te", ""),
-            d.get("publisher_en", ""),
+            d.get("author_en") or "",
+            d.get("author_te") or "",
+            str(d.get("year")) if d.get("year") is not None else "",
+            d.get("desc_en") or "",
+            d.get("desc_te") or "",
+            d.get("publisher_en") or "",
         ]
     return {
         "total": len(books),
@@ -194,6 +194,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     html {
       scroll-behavior: smooth;
       -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
     }
 
     body {
@@ -206,6 +207,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
     body[data-text-scale="lg"] {
@@ -2224,7 +2226,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const meta = DESCRIPTIONS[String(no)] || null;
         const authorEn = meta ? meta[0] : '';
         const authorTe = meta ? meta[1] : '';
-        const year = meta ? meta[2] : '';
+        const year = meta && meta[2] != null ? String(meta[2]) : '';
         const descEn = meta ? meta[3] : '';
         const descTe = meta ? meta[4] : '';
         const publisherEn = meta && meta[5] ? meta[5] : '';
