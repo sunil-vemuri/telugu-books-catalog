@@ -1431,38 +1431,37 @@
       border-top: 1px solid var(--bg-subtle);
     }
 
+    /* Source pill + page count / file size now share one row -- a reader
+       browsing the grid rarely needs the source name at a glance, so it no
+       longer claims its own line (the icon+pill still carries it, truncated,
+       with the full name in a tooltip). */
     .book-stats {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       font-size: 0.83rem;
       color: var(--text-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Page count / file size share a row -- they're both short and always present
-       together, so they stay compact instead of each claiming their own line. */
-    .stat-format-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
     .stat-item {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
-    /* Source attribution gets its own row and a distinct pill shape -- the same
-       treatment for every source (internal or external) regardless of how long
-       its full name is, so it never has to compete with other stats for space. */
+    /* Distinct pill shape for every source regardless of how long its full
+       name is; min-width: 0 lets it actually shrink (and ellipsis-truncate)
+       when it shares the row with the page/size stats instead of overflowing. */
     .stat-source {
-      max-width: 100%;
+      min-width: 0;
+      flex: 0 1 auto;
+      max-width: 55%;
       background: var(--bg-subtle);
       border-radius: 999px;
-      padding: 3px 10px 3px 6px;
+      padding: 3px 7px 3px 6px;
     }
 
     .stat-source-label {
@@ -3791,10 +3790,8 @@
         stats.innerHTML = book.sourceType === 'external'
           ? sourceBadgeHtml(book.sourceLabel)
           : sourceBadgeHtml('Free Gurukul') +
-            `<div class="stat-format-row">` +
             `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>` +
-            `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>` +
-            `</div>`;
+            `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>${t.sizeLabel(book.sizeMb)}</span>`;
 
         const actions = document.createElement('div');
         actions.className = 'card-actions';
