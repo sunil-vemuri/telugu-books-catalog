@@ -32,8 +32,9 @@ The live catalog site only links out to externally-hosted sources (Free Gurukul
 Education Foundation, eemaata.com, the Internet Archive's Digital Library of India
 mirror, maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource,
 StoryWeaver/Pratham Books, Project Gutenberg, Library of Congress, Internet
-Archive (Bharati and Pre-1924 collections), Vihanga, and Saaranga) — it never
-rehosts content, and this dataset makes the same distinction.
+Archive (Bharati and Pre-1924 collections), Vihanga, Saaranga, and the British
+Library's Endangered Archives Programme) — it never rehosts content, and this
+dataset makes the same distinction.
 Copyright in the original works remains with their respective authors/publishers;
 nothing here grants rights to that underlying content.
 
@@ -59,14 +60,17 @@ One row per catalog entry. Core fields:
   added the entry)
 - `desc_en`, `desc_te` — one-line descriptions in English and Telugu (may be
   empty — see Known limitations)
-- `category`, `category_en` — subject category (one of 71), in Telugu and English
+- `category`, `category_en` — subject category (one of 55), in Telugu and English
 - `content_format` — `book` / `essay` / `audio` / `photo`
 - `source_label`, `source_type`, `external_url` — where the linked content lives
 - `rights_status` — rights status of the **underlying linked work** (separate from
   this metadata's own license): `confirmed-open` (independently verified public
-  domain or openly licensed), `ai-training-permitted` (rightsholder explicitly
-  granted permission for AI-training use specifically, not a general open
-  license — see `RIGHTSHOLDER_PERMISSIONS_LEDGER.md`), `link-only-unknown` (the
+  domain or openly licensed), `confirmed-open-noncommercial` (openly viewable/
+  linkable under an explicit license, but that license is non-commercial-only —
+  e.g. CC BY-NC — so not equivalent to `confirmed-open` for AI-training/commercial
+  use), `ai-training-permitted` (rightsholder explicitly granted permission for
+  AI-training use specifically, not a general open license — see
+  `RIGHTSHOLDER_PERMISSIONS_LEDGER.md`), `link-only-unknown` (the
   default — not individually cleared), `link-only-presumed-in-copyright`
   (computed from author death year or clearly modern/recent publication),
   `link-only-in-copyright` (source itself confirms), or `restricted` (source
@@ -111,7 +115,7 @@ planned step. `grounding` for all eemaata entries has been independently
 verified: every source page was re-fetched and its actual extractable text
 measured, rather than trusting the original generation pass's own self-report.
 
-## Source breakdown (21,122 entries total)
+## Source breakdown (21,133 entries total)
 
 | Source | Count | `model` | `grounding` breakdown |
 |---|---|---|---|
@@ -129,15 +133,20 @@ measured, rather than trusting the original generation pass's own self-report.
 | Vanguri Foundation | 120 | claude-opus-5-6 | mix of `title_only` and `partial_excerpt` |
 | Library of Congress | 93 | gemini-flash | `title_and_metadata`; mostly pre-1924 grammars/dictionaries/historical works |
 | Project Gutenberg | 6 | unknown | `unknown`; all 6 confirmed `confirmed-open` on rights_status (Gutenberg's own page states "Public domain in the USA" for each) |
+| Endangered Archives Programme (EAP038) | 11 | claude-sonnet-5-6 | `title_and_metadata`; 2 *Navasakthi* (1937-39) + 9 *Prajasakthi* (1942-47) historical Telugu newspaper volumes, British Library; all `restricted` — the source's own collection page states "Access is for research purposes only" |
 
 Catalog-wide `grounding` totals: 8,324 `partial_excerpt`, 8,289 `full_text_read`,
-2,203 `title_only`, 1,561 `title_and_metadata`, 686 `original_story_api`,
+2,203 `title_only`, 1,572 `title_and_metadata`, 686 `original_story_api`,
 59 `unknown`.
 
 Catalog-wide `rights_status` totals: 17,356 `link-only-unknown` (the default),
-3,707 `confirmed-open`, 33 `restricted`, 25 `link-only-presumed-in-copyright`,
+3,707 `confirmed-open`, 44 `restricted`, 25 `link-only-presumed-in-copyright`,
 1 `link-only-in-copyright`, 0 `ai-training-permitted` (defined, not yet used —
-see `../RIGHTSHOLDER_PERMISSIONS_LEDGER.md`). See
+see `../RIGHTSHOLDER_PERMISSIONS_LEDGER.md`), 0 `confirmed-open-noncommercial`
+(defined, not yet used — no source has qualified yet; EAP038 was evaluated for
+this status but turned out to need the plain `restricted` tag instead, since its
+collection page states an explicit research-only access restriction beyond a
+simple non-commercial license). See
 `../AI_TRAINING_PERMISSIONS_TRACKER.md` in the repo root for a source-level
 rollup of what it would take to move more of these out of "unknown" — as of
 2026-12-31, DLI's 2,477 items are now 2,438 `confirmed-open` (via archive.org

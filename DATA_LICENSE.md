@@ -53,6 +53,11 @@ CC BY 4.0 license described above. Values:
   contexts. Each grant is individually tracked in `RIGHTSHOLDER_PERMISSIONS_LEDGER.md`
   (who granted it, for which works, and when), with the underlying correspondence kept
   privately rather than in this repo.
+- **`confirmed-open-noncommercial`** — The underlying book is independently verified as
+  openly viewable/linkable under an explicit license, but that license carries a
+  non-commercial restriction (e.g. CC BY-NC from the rightsholder). Safe to catalog, link
+  to, and describe; **not** equivalent to `confirmed-open` for AI-training or other
+  commercial use — respect the NC term.
 - **`link-only-unknown`** — The default for most books in this catalog today. We link to
   the original source, but make **no claim** about that specific book's copyright status
   — it may be public domain, author-permitted, or still under copyright. Treat as **not
