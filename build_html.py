@@ -2973,7 +2973,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           id: 'music',
           en: 'Music & Devotional Songs',
           te: 'సంగీతం & భక్తి గీతాలు',
-          art: 'collections/literature.jpg', // TODO(Gemini art): needs its own bespoke illustrated cover, reusing literature's for now
+          art: 'collections/devotional_music.jpg',
           cats: ['Devotional Songs & Keerthanas', 'Classical & Light Music'],
         },
         {
