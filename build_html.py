@@ -2535,6 +2535,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Vihanga': { en: 'Vihanga', te: 'విహంగ', url: 'https://www.vihanga.com/' },
         'Saaranga': { en: 'Saaranga', te: 'సారంగ', url: 'https://saaranga.app/' },
         'Endangered Archives Programme (EAP038)': { en: 'Endangered Archives Programme (British Library)', te: 'ఎండేంజర్డ్ ఆర్కైవ్స్ ప్రోగ్రామ్ (బ్రిటిష్ లైబ్రరీ)', url: 'https://eap.bl.uk/' },
+        'andhrabharati.com': { en: 'andhrabharati.com', te: 'ఆంధ్రభారతి', url: 'https://andhrabharati.com' },
       };
 
       function sourceIconHtml(label) {
