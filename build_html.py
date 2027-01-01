@@ -1870,6 +1870,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: rgba(255, 255, 255, 0.24);
     }
 
+    .modal-source-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .modal-source-row a {
+      margin-top: 0;
+    }
+
     .spinner {
       width: 32px;
       height: 32px;
@@ -2692,12 +2704,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           iosPreviewHint: "iPhone/iPad Safari can sometimes show this preview blank — if nothing appears above, use the link below.",
           modalHint: 'Reading inside your browser — no download required.',
           modalHintExternal: 'Hosted on another site — opens in a new tab.',
+          modalHintExternalMulti: 'Hosted on more than one site — pick whichever you prefer.',
           modalHintAudio: (label) => `Listening inline — the original is hosted on ${label}.`,
           modalHintPhoto: (label) => `Viewing inline — the original is hosted on ${label}.`,
           modalFallback: 'Trouble viewing? Open directly in Google Drive ↗',
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `Listen on ${label} ↗` : fmt === 'photo' ? `View on ${label} ↗` : `Read the full text on ${label} ↗`,
           altSourcesLabel: 'Also available on:',
+          chooseSourceLabel: 'This book is available from more than one source — no in-browser preview, choose where to read it:',
           closeLabel: 'Close preview',
           footerCreator: '<strong>Web Catalog &amp; Curation:</strong> Created by <strong>Dr. Sunil Vemuri &amp; Prof. Rao Vemuri</strong>. Site code licensed under <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>; curated bilingual descriptions &amp; metadata under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.',
           footerSources: (labels) => {
@@ -2804,12 +2818,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           iosPreviewHint: 'iPhone/iPad Safariలో ఈ ప్రివ్యూ ఖాళీగా కనిపించవచ్చు — పైన ఏమీ కనిపించకపోతే, కింద ఉన్న లింక్ వాడండి.',
           modalHint: 'డౌన్‌లోడ్ అవసరం లేకుండా నేరుగా బ్రౌజర్‌లో చదవండి.',
           modalHintExternal: 'ఇది వేరొక సైట్‌లో లభ్యం — కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది.',
+          modalHintExternalMulti: 'ఇది ఒకటి కంటే ఎక్కువ సైట్లలో లభ్యం — మీకు నచ్చినది ఎంచుకోండి.',
           modalHintAudio: (label) => `ఇక్కడే వినవచ్చు — అసలు మూలం ${label}లో ఉంది.`,
           modalHintPhoto: (label) => `ఇక్కడే చూడవచ్చు — అసలు మూలం ${label}లో ఉంది.`,
           modalFallback: 'కనిపించకపోతే Google Drive లో నేరుగా తెరవండి ↗',
           modalFallbackExternal: (label, fmt) =>
             fmt === 'audio' ? `${label}లో వినండి ↗` : fmt === 'photo' ? `${label}లో చూడండి ↗` : `పూర్తి పాఠ్యం ${label}లో చదవండి ↗`,
           altSourcesLabel: 'ఇక్కడ కూడా లభ్యం:',
+          chooseSourceLabel: 'ఈ పుస్తకం ఒకటి కంటే ఎక్కువ మూలాల్లో లభ్యం — బ్రౌజర్‌లో ప్రివ్యూ లేదు, మీరు చదవాలనుకునే మూలాన్ని ఎంచుకోండి:',
           closeLabel: 'మూసివేయి',
           footerCreator: '<strong>వెబ్ సూచిక &amp; కూర్పు:</strong> <strong>డా. సునీల్ వేమూరి &amp; ప్రొఫెసర్ రావు వేమూరి</strong>. వెబ్ కోడ్ <a href="https://github.com/sunil-vemuri/telugu-books-catalog/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a> లైసెన్స్ క్రింద, తెలుగు/ఆంగ్ల పుస్తక వివరణలు <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> క్రింద అందుబాటులో ఉన్నాయి.',
           footerSources: (labels) => {
@@ -4198,19 +4214,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         if (el.previewIframe) {
           el.previewIframe.title = t.previewIframeTitle(state.lang === 'te' ? book.te : book.enDisplay);
         }
+        // When a book is hosted by more than one equally-valid source, don't let
+        // whichever one happens to be in externalUrl read as "the" source and the
+        // rest as afterthoughts -- show every source as an equally-weighted button
+        // and skip naming any one of them in the header/footer shortcut links.
+        const allSources = isExternal
+          ? [{ url: book.externalUrl, label: book.sourceLabel }, ...(book.altSources || [])]
+          : [];
+        const hasMultipleSources = allSources.length > 1;
+
         if (isExternal) {
           el.previewSpinner.style.display = 'none';
           el.previewLoadingText.textContent = '';
-          el.previewExternalHint.querySelectorAll('a').forEach((a) => a.remove());
-          el.previewExternalHint.textContent = `${t.noPreviewAvailable(book.sourceLabel)} `;
-          const link = document.createElement('a');
-          link.href = book.externalUrl;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.textContent = t.openExternal(book.sourceLabel);
-          el.previewExternalHint.appendChild(link);
+          el.previewExternalHint.querySelectorAll('a, div').forEach((node) => node.remove());
+          el.previewExternalHint.textContent = '';
+          if (hasMultipleSources) {
+            const label = document.createElement('span');
+            label.textContent = t.chooseSourceLabel;
+            const row = document.createElement('div');
+            row.className = 'modal-source-row';
+            allSources.forEach((src) => {
+              const a = document.createElement('a');
+              a.href = src.url;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              a.innerHTML = `${sourceIconHtml(src.label)}${src.label} ↗`;
+              row.appendChild(a);
+            });
+            el.previewExternalHint.append(label, row);
+          } else {
+            el.previewExternalHint.textContent = `${t.noPreviewAvailable(book.sourceLabel)} `;
+            const link = document.createElement('a');
+            link.href = book.externalUrl;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = t.openExternal(book.sourceLabel);
+            el.previewExternalHint.appendChild(link);
+          }
           el.previewExternalHint.hidden = false;
-          el.modalHint.textContent = t.modalHintExternal;
+          el.modalHint.textContent = hasMultipleSources ? t.modalHintExternalMulti : t.modalHintExternal;
         } else {
           el.previewSpinner.style.display = '';
           el.previewLoadingText.textContent = t.loadingPreview;
@@ -4220,16 +4262,29 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
         el.modalDriveLink.href = driveViewUrl;
         el.modalFooterDriveLink.href = driveViewUrl;
-        if (isExternal) {
-          el.modalDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.openExternal(book.sourceLabel)}`;
-          el.modalFooterDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.modalFallbackExternal(book.sourceLabel, book.contentFormat)}`;
+        if (hasMultipleSources) {
+          // The unified row above already covers every source equally --
+          // a single-source header/footer shortcut would undo that parity.
+          el.modalDriveLink.style.display = 'none';
+          el.modalFooterDriveLink.style.display = 'none';
         } else {
-          el.modalDriveLink.textContent = t.openInDrive;
-          el.modalFooterDriveLink.textContent = t.modalFallback;
+          el.modalDriveLink.style.display = '';
+          el.modalFooterDriveLink.style.display = '';
+          if (isExternal) {
+            el.modalDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.openExternal(book.sourceLabel)}`;
+            el.modalFooterDriveLink.innerHTML = `${sourceIconHtml(book.sourceLabel)}${t.modalFallbackExternal(book.sourceLabel, book.contentFormat)}`;
+          } else {
+            el.modalDriveLink.textContent = t.openInDrive;
+            el.modalFooterDriveLink.textContent = t.modalFallback;
+          }
         }
 
         el.modalAltSources.querySelectorAll('a').forEach((a) => a.remove());
-        if (book.altSources && book.altSources.length) {
+        if (!hasMultipleSources && book.altSources && book.altSources.length) {
+          // Only reachable for a non-external (Drive-hosted) book with alt sources --
+          // no such book exists today, but keep this path working if one ever does,
+          // since the in-browser Drive preview is a genuine reader benefit that
+          // justifies keeping it as the default pane while still listing alternates.
           el.modalAltSourcesLabel.textContent = t.altSourcesLabel;
           book.altSources.forEach((src) => {
             const a = document.createElement('a');
