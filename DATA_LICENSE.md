@@ -46,11 +46,22 @@ CC BY 4.0 license described above. Values:
   independently verified as public domain, or carries an explicit open license (e.g. CC
   BY-SA) from its original source. Safe to treat as usable, subject to that work's own
   license terms.
-- **`link-only-unknown`** — The default for nearly all 3,438 books in this catalog today.
-  We link to a Google Drive-hosted PDF compiled by Free Gurukul Education Foundation, but
-  make **no claim** about that specific book's copyright status — it may be public domain,
-  author-permitted, or still under copyright. Treat as **not cleared** for reuse or AI
-  training until individually verified.
+- **`ai-training-permitted`** — The rightsholder has explicitly granted permission for
+  this specific work to be included in an AI-training dataset, but has **not** granted a
+  general open license — don't treat this the same as `confirmed-open`, and don't imply
+  any right to redistribute, republish, or otherwise reuse the work outside AI-training
+  contexts. Each grant is individually tracked in `RIGHTSHOLDER_PERMISSIONS_LEDGER.md`
+  (who granted it, for which works, and when), with the underlying correspondence kept
+  privately rather than in this repo.
+- **`link-only-unknown`** — The default for most books in this catalog today. We link to
+  the original source, but make **no claim** about that specific book's copyright status
+  — it may be public domain, author-permitted, or still under copyright. Treat as **not
+  cleared** for reuse or AI training until individually verified.
+- **`link-only-presumed-in-copyright`** — Computed from the author's death year or a
+  clearly modern/recent publication date; not an explicit confirmation, but a reasoned
+  default against openness.
+- **`link-only-in-copyright`** — The source itself explicitly confirms the work is still
+  under copyright.
 - **`restricted`** — The source explicitly prohibits reuse, scraping, or AI/ML ingestion
   beyond personal reading (e.g. some third-party devotional-text archives we evaluated but
   did not include). Reserved for any such source added for discoverability purposes only.

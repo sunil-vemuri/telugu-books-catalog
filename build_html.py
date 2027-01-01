@@ -2512,6 +2512,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Vanguri Foundation': { en: 'Vanguri Foundation', te: 'వంగూరి ఫౌండేషన్', url: 'https://www.vangurifoundation.org' },
         'koumudi.net': { en: 'koumudi.net', te: 'కౌముది', url: 'https://www.koumudi.net' },
         'StoryWeaver': { en: 'StoryWeaver (Pratham Books)', te: 'స్టోరీవీవర్ (ప్రథమ్ బుక్స్)', url: 'https://storyweaver.org.in' },
+        'Library of Congress': { en: 'Library of Congress', te: 'లైబ్రరీ ఆఫ్ కాంగ్రెస్', url: 'https://www.loc.gov/books/?q=telugu' },
+        'Internet Archive (Bharati)': { en: 'Internet Archive (Bharati)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (భారతి)', url: 'https://archive.org/search?query=Bharati+Telugu' },
+        'Internet Archive (Pre-1924)': { en: 'Internet Archive (Pre-1924)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (1924కు ముందు)', url: 'https://archive.org/search?query=telugu' },
+        'Vihanga': { en: 'Vihanga', te: 'విహంగ', url: 'https://www.vihanga.com/' },
+        'Saaranga': { en: 'Saaranga', te: 'సారంగ', url: 'https://saaranga.app/' },
       };
 
       function sourceIconHtml(label) {
@@ -2895,14 +2900,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Society, History & Learning',
           te: 'సమాజం, చరిత్ర & విజ్ఞానం',
           art: 'collections/society.jpg',
-          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Magazines & Periodicals', 'Art & Illustration', 'Travel Writing', 'Cooking', 'Conference Proceedings', 'Children'],
+          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Magazines & Periodicals', 'Art & Illustration', 'Travel Writing', 'Cooking', 'Conference Proceedings', 'Children', 'Pamphlets & Ephemera', 'Language & Grammar', 'Language & Proverbs'],
         },
         {
           id: 'essays',
-          en: 'Essays & Criticism',
-          te: 'వ్యాసాలు & సమీక్షలు',
+          en: 'Essays, Criticism & Interviews',
+          te: 'వ్యాసాలు, సమీక్షలు & ముఖాముఖీలు',
           art: 'collections/essays.jpg',
-          cats: ['Essays & Criticism'],
+          cats: ['Essays & Criticism', 'Interviews & Profiles'],
         },
         {
           id: 'poetry',
@@ -2930,7 +2935,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Vedas & Classical Knowledge',
           te: 'వేదాలు & శాస్త్రాలు',
           art: 'collections/vedas.jpg',
-          cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma', 'Language & Proverbs', 'Language & Grammar'],
+          cats: ['Vedas', 'Upanishads', 'Vedangas', 'Upavedangas', 'Upavedas', 'Dharma'],
         },
         {
           id: 'yoga',
@@ -2952,7 +2957,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           te: 'రేడియో, రికార్డింగులు & ప్రదర్శనలు',
           art: 'collections/music.jpg',
           cats: [
-            'AIR Radio Dramas & Features', 'Folk & Harikatha', 'Interviews & Profiles',
+            'AIR Radio Dramas & Features', 'Folk & Harikatha',
             'Audiobooks', "Children's Audio & Programs",
           ],
         },
