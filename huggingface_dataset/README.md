@@ -33,7 +33,7 @@ Education Foundation, eemaata.com, the Internet Archive's Digital Library of Ind
 mirror, maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource,
 StoryWeaver/Pratham Books, Project Gutenberg, Library of Congress, Internet
 Archive (Bharati and Pre-1924 collections), Vihanga, Saaranga, and the British
-Library's Endangered Archives Programme) — it never rehosts content, and this
+Library's Endangered Archives Programme, and Bloom Library) — it never rehosts content, and this
 dataset makes the same distinction.
 Copyright in the original works remains with their respective authors/publishers;
 nothing here grants rights to that underlying content.
@@ -115,7 +115,7 @@ planned step. `grounding` for all eemaata entries has been independently
 verified: every source page was re-fetched and its actual extractable text
 measured, rather than trusting the original generation pass's own self-report.
 
-## Source breakdown (21,133 entries total)
+## Source breakdown (21,134 entries total)
 
 | Source | Count | `model` | `grounding` breakdown |
 |---|---|---|---|
@@ -134,13 +134,14 @@ measured, rather than trusting the original generation pass's own self-report.
 | Library of Congress | 93 | gemini-flash | `title_and_metadata`; mostly pre-1924 grammars/dictionaries/historical works |
 | Project Gutenberg | 6 | unknown | `unknown`; all 6 confirmed `confirmed-open` on rights_status (Gutenberg's own page states "Public domain in the USA" for each) |
 | Endangered Archives Programme (EAP038) | 11 | claude-sonnet-5-6 | `title_and_metadata`; 2 *Navasakthi* (1937-39) + 9 *Prajasakthi* (1942-47) historical Telugu newspaper volumes, British Library; all `restricted` — the source's own collection page states "Access is for research purposes only" |
+| Bloom Library | 1 | claude-sonnet-5-6 | `title_only`; a single net-new CC0 4.0 Telugu children's picture book ("The Helpful Hen," 2025) |
 
 Catalog-wide `grounding` totals: 8,324 `partial_excerpt`, 8,289 `full_text_read`,
-2,203 `title_only`, 1,572 `title_and_metadata`, 686 `original_story_api`,
+2,204 `title_only`, 1,572 `title_and_metadata`, 686 `original_story_api`,
 59 `unknown`.
 
 Catalog-wide `rights_status` totals: 17,356 `link-only-unknown` (the default),
-3,707 `confirmed-open`, 44 `restricted`, 25 `link-only-presumed-in-copyright`,
+3,708 `confirmed-open`, 44 `restricted`, 25 `link-only-presumed-in-copyright`,
 1 `link-only-in-copyright`, 0 `ai-training-permitted` (defined, not yet used —
 see `../RIGHTSHOLDER_PERMISSIONS_LEDGER.md`), 0 `confirmed-open-noncommercial`
 (defined, not yet used — no source has qualified yet; EAP038 was evaluated for

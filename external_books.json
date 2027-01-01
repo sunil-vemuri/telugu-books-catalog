@@ -276711,6 +276711,21 @@
    "source_label": "Endangered Archives Programme (EAP038)",
    "date_added": "2026-12-31",
    "source_id": "eap038:EAP038-6-2-9"
+  },
+  {
+   "catalog_no": 27182,
+   "category": "చిన్నారుల చిత్ర పుస్తకాలు",
+   "category_en": "Children's Picture Books",
+   "telugu_title": "సహాయించే కోడి",
+   "english_title": "The Helpful Hen",
+   "pages": 16,
+   "size_mb": 0,
+   "drive_id": "",
+   "source_type": "external",
+   "external_url": "https://bloomlibrary.org/language:te/book/BxwMSKZ2uh?lang=te",
+   "source_label": "Bloom Library",
+   "date_added": "2026-12-31",
+   "source_id": "bloom:BxwMSKZ2uh"
   }
  ],
  "descriptions": {
@@ -583019,6 +583034,24 @@
     "origin": "ai_generated",
     "model": "claude-sonnet-5-6",
     "grounding": "title_and_metadata",
+    "human_reviewed": "none",
+    "reviewer": null,
+    "review_date": null
+   }
+  },
+  "27182": {
+   "author_en": "Sharon Mary Rajan",
+   "author_te": "",
+   "year": "2025",
+   "desc_en": "A 16-page illustrated Telugu children's picture book about a helpful hen, published on Bloom Library under CC0 4.0.",
+   "desc_te": "సహాయం చేసే కోడి గురించి 16 పేజీల చిత్రసహిత తెలుగు పిల్లల కథ పుస్తకం, బ్లూమ్ లైబ్రరీలో CC0 4.0 లైసెన్స్‌తో ప్రచురితం.",
+   "publisher_en": "Bloom Library",
+   "rights_status": "confirmed-open",
+   "rights_note": "bloom_library_cc0_4.0_public_domain_dedication",
+   "provenance": {
+    "origin": "ai_generated",
+    "model": "claude-sonnet-5-6",
+    "grounding": "title_only",
     "human_reviewed": "none",
     "reviewer": null,
     "review_date": null

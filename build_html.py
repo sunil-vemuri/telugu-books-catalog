@@ -2512,6 +2512,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Vanguri Foundation': { en: 'Vanguri Foundation', te: 'వంగూరి ఫౌండేషన్', url: 'https://www.vangurifoundation.org' },
         'koumudi.net': { en: 'koumudi.net', te: 'కౌముది', url: 'https://www.koumudi.net' },
         'StoryWeaver': { en: 'StoryWeaver (Pratham Books)', te: 'స్టోరీవీవర్ (ప్రథమ్ బుక్స్)', url: 'https://storyweaver.org.in' },
+        'Bloom Library': { en: 'Bloom Library', te: 'బ్లూమ్ లైబ్రరీ', url: 'https://bloomlibrary.org' },
         'Library of Congress': { en: 'Library of Congress', te: 'లైబ్రరీ ఆఫ్ కాంగ్రెస్', url: 'https://www.loc.gov/books/?q=telugu' },
         'Internet Archive (Bharati)': { en: 'Internet Archive (Bharati)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (భారతి)', url: 'https://archive.org/search?query=Bharati+Telugu' },
         'Internet Archive (Pre-1924)': { en: 'Internet Archive (Pre-1924)', te: 'ఇంటర్నెట్ ఆర్కైవ్ (1924కు ముందు)', url: 'https://archive.org/search?query=telugu' },
