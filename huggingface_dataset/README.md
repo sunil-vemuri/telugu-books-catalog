@@ -148,7 +148,7 @@ see `../RIGHTSHOLDER_PERMISSIONS_LEDGER.md`), 0 `confirmed-open-noncommercial`
 this status but turned out to need the plain `restricted` tag instead, since its
 collection page states an explicit research-only access restriction beyond a
 simple non-commercial license). See
-`../AI_TRAINING_PERMISSIONS_TRACKER.md` in the repo root for a source-level
+`../SOURCE_DECISIONS.md` in the repo root for a source-level
 rollup of what it would take to move more of these out of "unknown" — as of
 2026-12-31, DLI's 2,477 items are now 2,438 `confirmed-open` (via archive.org
 publication-date metadata, all landing in 1821-1923) rather than the handful

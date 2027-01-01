@@ -1,6 +1,6 @@
 # Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా
 
-A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **21,126 free Telugu
+A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **21,125 free Telugu
 books, essays, poems, newspapers, and audio pieces** across **55 categories** (organized
 into 11 thematic shelves), aggregated from **15 sources** — Free Gurukul Education
 Foundation, eemaata.com, the Internet Archive (Digital Library of India, Bharati literary
@@ -29,8 +29,9 @@ external link everywhere else.
 The project's own bilingual metadata (titles, authors, years, categories, descriptions — not
 the underlying books) is packaged as a CC BY 4.0 dataset for Telugu NLP/AI work. See
 `huggingface_dataset/README.md` for the full schema, source breakdown, and current stats; see
-`AI_TRAINING_PERMISSIONS_TRACKER.md` for the per-source legal/permissions status of the
-underlying works themselves (a separate question from the metadata's own license).
+`SOURCE_DECISIONS.md` for the per-source site-inclusion and AI-training legal/permissions
+status of the underlying works themselves (a separate question from the metadata's own
+license).
 
 ## Project Structure
 
@@ -41,7 +42,7 @@ underlying works themselves (a separate question from the metadata's own license
 - `collections/` — bespoke vintage Indian bookplate illustrations for the top-level shelves.
 - `og-card.png` — 1200×630 bilingual Open Graph social preview card for link sharing.
 - `huggingface_dataset/` — The regenerable CC BY 4.0 metadata export (JSONL/CSV) and its own README/dataset card.
-- `AI_TRAINING_PERMISSIONS_TRACKER.md` — Source-level rollup of AI-training legal/permission status.
+- `SOURCE_DECISIONS.md` — Source-level rollup of site-inclusion and AI-training legal/permission status, including evaluated-but-not-included candidates.
 - `RIGHTSHOLDER_PERMISSIONS_LEDGER.md` — Per-rightsholder permission-grant tracking and outreach templates.
 - `index.html` — Ready-to-host static site for GitHub Pages.
 - `LICENSE` & `DATA_LICENSE.md` — Dual licensing details (MIT for code, CC BY 4.0 for curated descriptions/metadata).
