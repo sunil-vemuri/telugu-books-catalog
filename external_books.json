@@ -170179,21 +170179,6 @@
    "source_id": "manjarimadhukari00ramasher"
   },
   {
-   "catalog_no": 19800,
-   "category": "వ్యాసాలు & సమీక్షలు",
-   "category_en": "Essays & Criticism",
-   "telugu_title": "Trois maîtres",
-   "english_title": "Trois maîtres (Three Masters)",
-   "pages": 0,
-   "size_mb": 0,
-   "drive_id": "",
-   "source_type": "external",
-   "external_url": "https://archive.org/details/troismatres00dumagoog",
-   "source_label": "Internet Archive (Pre-1924)",
-   "date_added": "2026-12-31",
-   "source_id": "troismatres00dumagoog"
-  },
-  {
    "catalog_no": 19801,
    "category": "భక్తి గీతాలు & కీర్తనలు",
    "category_en": "Devotional Songs & Keerthanas",
@@ -455613,24 +455598,6 @@
    "desc_te": "కోరాడ రామచంద్రశాస్త్రి రచించిన 'మంజరీ మధుకరీయము' నాటకం 1908 నాటి ప్రచురణ; బ్రిటిష్ లైబ్రరీ తెలుగు సేకరణలోనిది.",
    "publisher_en": "",
    "rights_status": "confirmed-open",
-   "rights_note": "pre_1924_ia_candidate_pd_pending_author_check",
-   "provenance": {
-    "origin": "ai_generated",
-    "model": "gemini-flash",
-    "grounding": "title_and_metadata",
-    "human_reviewed": "none",
-    "reviewer": null,
-    "review_date": null
-   }
-  },
-  "19800": {
-   "author_en": "Alexandre Dumas",
-   "author_te": "అలెగ్జాండర్ డ్యూమా",
-   "year": "1872",
-   "desc_en": "An 1872 French work titled Trois maîtres by Alexandre Dumas, digitized from the University of Michigan library.",
-   "desc_te": "అలెగ్జాండర్ డ్యూమా రచించిన 1872 నాటి ఫ్రెంచ్ గ్రంథం 'Trois maîtres'; మిషిగన్ విశ్వవిద్యాలయ గ్రంథాలయం నుండి డిజిటలైజ్ చేయబడింది.",
-   "publisher_en": "",
-   "rights_status": "link-only-unknown",
    "rights_note": "pre_1924_ia_candidate_pd_pending_author_check",
    "provenance": {
     "origin": "ai_generated",
