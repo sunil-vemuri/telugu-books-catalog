@@ -1,7 +1,7 @@
 # Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా
 
 A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **21,114 free Telugu
-books, essays, poems, and audio pieces** across **53 categories** (organized into 11 thematic
+books, essays, poems, and audio pieces** across **55 categories** (organized into 11 thematic
 shelves), aggregated from **13 sources** — Free Gurukul Education Foundation, eemaata.com,
 the Internet Archive (Digital Library of India, Bharati literary monthly, and Pre-1924
 classics), maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource, StoryWeaver
@@ -15,7 +15,7 @@ everywhere else.
 
 - **Bilingual UI toggle** (`English` / `తెలుగు`) rendered with `Noto Sans Telugu`, plus an in-page **Text Size toggle** (`A` / `A+` / `A++`) and OS text-scale / WCAG AA+ accessibility support, light and dark mode (follows `prefers-color-scheme`)
 - **Instant search** across Telugu titles, spaced English titles, grounded authors (clickable to filter by author), publishers, descriptions, years, categories, source, and catalog numbers
-- **11 illustrated library shelves** (Stories/Novels/Humor, Children & Young Readers, Society/History/Learning, Essays/Criticism/Interviews, Poetry/Drama/Classics, Epics & Scriptures, Saints/Deities/Biographies, Vedas & Classical Knowledge, Yoga & Spiritual Paths, Music & Devotional Songs, Radio/Recordings/Performances) across 53 sub-categories, plus a cross-cutting **Era filter** and reader-focused sorting (`Featured`, `Title A–Z / అ–హ`, `Author A–Z / అ–హ`, `Year Newest / Oldest`)
+- **11 illustrated library shelves** (Stories/Novels/Humor, Children & Young Readers, Society/History/Learning, Essays/Criticism/Interviews, Poetry/Drama/Classics, Epics & Scriptures, Saints/Deities/Biographies, Vedas & Classical Knowledge, Yoga & Spiritual Paths, Music & Devotional Songs, Radio/Recordings/Performances) across 55 sub-categories, plus a cross-cutting **Era filter** and reader-focused sorting (`Featured`, `Title A–Z / అ–హ`, `Author A–Z / అ–హ`, `Year Newest / Oldest`)
 - **Grounded bibliographic metadata & bilingual descriptions** for every entry, with per-row AI-origin/confidence (`provenance`) and a rights-status field tracked separately from the reader-facing UI — see `DATA_LICENSE.md`
 - **Hybrid book covers:** 10,144 real covers (local thumbnails and remote-hosted where a source permits hotlinking) alongside themed shelf miniatures for everything else, with lazy loading
 - **In-browser PDF preview modal** for Google Drive-hosted books, with a clean external-link fallback (Open in Drive / visit source ↗) for everything hosted elsewhere

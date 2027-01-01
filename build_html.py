@@ -2869,10 +2869,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Children & Young Readers',
           te: 'పిల్లలు & యువ పాఠకులు',
           art: 'collections/children.jpg',
-          // Cross-cutting pick: age-appropriate items hand-picked from across many subject
-          // categories (not just the "Children" category, which also holds parenting/child-
-          // psychology titles written for adults) — selected by catalog_no, not by category,
-          // so each book still files under its real subject category too.
+          // Combines two whole categories of genuine children's reading material (cats)
+          // with a hand-picked, cross-cutting set of age-appropriate items from OTHER
+          // subject categories (catalogNos) -- those books still file under (and are
+          // findable via) their own real subject category too. Parenting/child-development
+          // titles written for adults live in their own separate category under Society,
+          // not here.
+          cats: ["Children's Picture Books", "Children's Stories & Folk Tales"],
           catalogNos: [
             858, 860, 873, 877, 981, 1041, 1160, 1174, 1260, 1329, 1516, 1775,
             1878, 1895, 1917, 1927, 1934, 1935, 1975, 1976,
@@ -2900,7 +2903,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           en: 'Society, History & Learning',
           te: 'సమాజం, చరిత్ర & విజ్ఞానం',
           art: 'collections/society.jpg',
-          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Magazines & Periodicals', 'Art & Illustration', 'Travel Writing', 'Cooking', 'Conference Proceedings', 'Children', 'Pamphlets & Ephemera', 'Language & Grammar', 'Language & Proverbs'],
+          cats: ['Social Awareness', 'Science & Knowledge', 'Women', 'History', 'Personality Development', 'Magazines & Periodicals', 'Art & Illustration', 'Travel Writing', 'Cooking', 'Conference Proceedings', 'Parenting & Child Development', 'Pamphlets & Ephemera', 'Language & Grammar', 'Language & Proverbs'],
         },
         {
           id: 'essays',
@@ -2966,30 +2969,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const GROUP_BY_ID = new Map();
       const CAT_TO_GROUP = new Map();
       CATEGORY_GROUPS.forEach((g) => {
-        if (g.catalogNos) {
-          // Cross-cutting group: membership is a hand-picked set of catalog numbers
-          // spanning many categories, not a partition of whole categories — so books
-          // in it stay filed under (and findable via) their own real subject category.
-          g.indices = [];
-          g.indexSet = new Set();
-          g.noSet = new Set(g.catalogNos);
-          g.count = g.catalogNos.length;
-          GROUP_BY_ID.set(g.id, g);
-          return;
-        }
+        // A group can combine a whole-category partition (cats, each book still files
+        // under its own real subject category via CAT_TO_GROUP) with a hand-picked,
+        // cross-cutting set of catalog numbers from other categories (catalogNos) —
+        // membership in the group is the union of both.
         const indices = [];
-        let total = 0;
-        g.cats.forEach((name) => {
+        (g.cats || []).forEach((name) => {
           const idx = CATEGORIES.findIndex((c) => c.en === name);
           if (idx !== -1) {
             indices.push(idx);
-            total += CATEGORIES[idx].count;
             CAT_TO_GROUP.set(idx, g.id);
           }
         });
         g.indices = indices;
         g.indexSet = new Set(indices);
-        g.count = total;
+        g.noSet = new Set(g.catalogNos || []);
+        g.count = BOOKS.reduce((n, b) => n + ((g.indexSet.has(b.catIdx) || g.noSet.has(b.no)) ? 1 : 0), 0);
         GROUP_BY_ID.set(g.id, g);
       });
 
@@ -3222,7 +3217,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Karma Yoga': ['#914319', '#59260b', 'wheel'],
         'Raja Yoga': ['#1c4170', '#0f2645', 'lotus'],
         'Personality Development': ['#1f5e54', '#103832', 'compass'],
-        'Children': ['#b56512', '#753e08', 'star'],
+        "Children's Picture Books": ['#b56512', '#753e08', 'star'],
+        "Children's Stories & Folk Tales": ['#9c5a1a', '#623809', 'scroll'],
+        'Parenting & Child Development': ['#1f5e54', '#103832', 'leaf'],
         'Classical Poetry (Kavyalu)': ['#692551', '#3d132f', 'quill'],
         'Modern Poetry': ['#1f5e8a', '#123c59', 'quill'],
         'Gitas': ['#945615', '#5c3309', 'sun'],
@@ -3246,7 +3243,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           'Life stories of inspiring Indian leaders, freedom fighters, reformers, scholars, and legendary figures from ancient and modern history.',
           'స్వాతంత్ర్య సమరయోధులు, సంఘసంస్కర్తలు, పండితులు, పురాణ-చారిత్రక మహనీయుల స్ఫూర్తిదాయక జీవిత చరిత్రలు.',
         ],
-        'Children': [
+        "Children's Picture Books": [
+          'Short, illustrated early-reader picture books from Pratham Books\' StoryWeaver, openly licensed for young children to read themselves.',
+          'చిన్నపిల్లలు స్వయంగా చదువుకునేందుకు ప్రథమ్ బుక్స్ స్టోరీవీవర్ నుండి వచ్చిన చిత్రసహిత చిన్న కథల పుస్తకాలు.',
+        ],
+        "Children's Stories & Folk Tales": [
           'Illustrated fables, moral tales, Panchatantra, Chandamama-style stories, and playful learning books crafted for young readers.',
           'బాలల కోసం నీతికథలు, పంచతంత్రం, వినోద-విజ్ఞాన కథలు మరియు సరళమైన తెలుగు బాలసాహిత్య పుస్తకాలు.',
         ],
@@ -3325,6 +3326,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'Personality Development': [
           'Practical guides to self-confidence, goal-setting, time management, youth empowerment, and positive character building.',
           'ఆత్మవిశ్వాసం, లక్ష్యసాధన, సమయపాలన, యువత మార్గదర్శనం మరియు వ్యక్తిత్వ వికాసానికి తోడ్పడే పుస్తకాలు.',
+        ],
+        'Parenting & Child Development': [
+          'Practical guides for parents on raising, educating, and nurturing children -- not children\'s reading material itself.',
+          'పిల్లలను పెంచడం, చదివించడం గురించి తల్లిదండ్రుల కోసం రాసిన ఆచరణాత్మక మార్గదర్శక పుస్తకాలు -- ఇవి పిల్లలు చదివే పుస్తకాలు కావు.',
         ],
         'Classical Poetry (Kavyalu)': [
           'Celebrated Telugu prabandhas and classical poetic masterpieces — including works by Peddana, Chemakura Venkata Kavi, Kalidasa, Jashuva, and Puttaparthi.',
@@ -3653,8 +3658,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (state.category.startsWith('group:')) {
             const g = GROUP_BY_ID.get(state.category.slice(6));
             if (g) {
-              if (g.noSet) groupNoSet = g.noSet;
-              else groupFilterSet = g.indexSet;
+              groupFilterSet = g.indexSet;
+              groupNoSet = g.noSet;
             }
           } else {
             catFilter = Number(state.category);
@@ -3665,8 +3670,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (state.era !== 'all' && !ERA_INFO[state.era].matches(b.yearNum)) return false;
-          if (groupFilterSet !== null && !groupFilterSet.has(b.catIdx)) return false;
-          if (groupNoSet !== null && !groupNoSet.has(b.no)) return false;
+          if (groupFilterSet !== null && !(groupFilterSet.has(b.catIdx) || groupNoSet.has(b.no))) return false;
           if (catFilter !== null && b.catIdx !== catFilter) return false;
           if (tokens.length > 0) {
             for (let i = 0; i < tokens.length; i++) {
