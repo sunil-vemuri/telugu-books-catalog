@@ -1879,6 +1879,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .modal-source-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
       margin-top: 0;
     }
 
