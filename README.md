@@ -1,4 +1,4 @@
-# Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా
+# Telugu Literary Commons — తెలుగు సాహిత్య సంపద
 
 A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **22,094 free Telugu
 books, essays, poems, newspapers, and audio pieces** across **55 categories** (organized

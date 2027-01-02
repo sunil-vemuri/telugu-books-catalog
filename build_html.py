@@ -72,9 +72,13 @@ def build_compact_payload(
         for b in books
     ]
     # Compact map of grounded descriptions keyed by catalog_no:
-    # [author_en, author_te, year, desc_en, desc_te, publisher_en]
+    # [author_en, author_te, year, desc_en, desc_te, publisher_en, rights_status,
+    #  provenance_origin, human_reviewed]
+    # The last three drive the rights/provenance badges -- empty strings for
+    # Free Gurukul's own native catalog, which carries neither field.
     desc_compact = {}
     for no_str, d in descriptions.items():
+        provenance = d.get("provenance") or {}
         desc_compact[str(no_str)] = [
             d.get("author_en") or "",
             d.get("author_te") or "",
@@ -82,6 +86,9 @@ def build_compact_payload(
             d.get("desc_en") or "",
             d.get("desc_te") or "",
             d.get("publisher_en") or "",
+            d.get("rights_status") or "",
+            provenance.get("origin") or "",
+            provenance.get("human_reviewed") or "",
         ]
     return {
         "total": len(books),
@@ -104,83 +111,148 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="text-scale" content="scale">
-  <title>Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం</title>
-  <meta name="description" content="A free, bilingual home for Telugu culture — thousands of books, essays, devotional & folk music, and photo archives, readable, listenable, and viewable instantly in your browser.">
-  <meta name="theme-color" content="#a63a17">
+  <title>Telugu Literary Commons — తెలుగు సాహిత్య సంపద</title>
+  <meta name="description" content="తెలుగు సాహిత్య సంపద · Telugu Literary Commons — a free, bilingual discovery index for Telugu culture: thousands of books, essays, devotional & folk music, and photo archives, readable, listenable, and viewable instantly in your browser.">
+  <meta name="theme-color" content="#B84A39">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23b8431b'/%3E%3Cstop offset='1' stop-color='%237e260b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23fff8ef'%3E%E0%B0%A4%E0%B1%86%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Free Telugu Library">
-  <meta property="og:title" content="Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం">
-  <meta property="og:description" content="Explore thousands of free Telugu books, essays, devotional & folk music, and photo archives — epics, scriptures, philosophy, poetry, biographies, and more. Read and listen directly in your browser.">
+  <meta property="og:site_name" content="Telugu Literary Commons">
+  <meta property="og:title" content="Telugu Literary Commons — తెలుగు సాహిత్య సంపద">
+  <meta property="og:description" content="తెలుగు సాహిత్య సంపద · A free, bilingual discovery index linking out to thousands of Telugu books, essays, devotional & folk music, and photo archives across public archives — epics, scriptures, philosophy, poetry, biographies, and more. Read and listen directly in your browser.">
   <meta property="og:url" content="https://sunil-vemuri.github.io/telugu-books-catalog/">
   <meta property="og:image" content="https://sunil-vemuri.github.io/telugu-books-catalog/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Free Telugu Library — thousands of free Telugu books, essays, music & photo archives in English and Telugu">
+  <meta property="og:image:alt" content="Telugu Literary Commons — తెలుగు సాహిత్య సంపద — thousands of free Telugu books, essays, music & photo archives in English and Telugu">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం">
-  <meta name="twitter:description" content="A free, bilingual home for Telugu culture — books, essays, music, and photo archives, readable and listenable instantly in your browser.">
+  <meta name="twitter:title" content="Telugu Literary Commons — తెలుగు సాహిత్య సంపద">
+  <meta name="twitter:description" content="తెలుగు సాహిత్య సంపద · A free, bilingual Telugu literary discovery index — books, essays, music, and photo archives, readable and listenable instantly in your browser.">
   <meta name="twitter:image" content="https://sunil-vemuri.github.io/telugu-books-catalog/og-card.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:wght@500;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    // Applied before first paint to avoid a flash of the wrong theme: prefers a
+    // stored choice, falls back to the OS preference on a first visit.
+    (() => {
+      try {
+        const stored = localStorage.getItem('telugu_catalog_theme');
+        const theme = stored === 'light' || stored === 'dark'
+          ? stored
+          : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <style>
-    :root {
-      --bg: #faf6f0;
-      --bg-subtle: #f3ece2;
+    /* Warm Parchment & Deep Forest (light) -- the default until a visitor's OS
+       preference or a saved choice says otherwise; see the early <head> script
+       that sets data-theme before first paint. */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #faf7f2;
+      --bg-subtle: #f1ece1;
       --surface: #ffffff;
-      --surface-hover: #fffcf8;
+      --surface-hover: #fffcf7;
       --surface-warm: #fffdf9;
-      --controls-bg: rgba(250, 246, 240, 0.94);
-      --border: #e6dacb;
-      --border-strong: #d4c3ae;
-      --text: #1f1915;
-      --text-muted: #5c5047;
-      --text-soft: #62564c;
+      --header-surface: #ffffff;
+      --controls-bg: rgba(255, 255, 255, 0.94);
+      --border: #e6dec9;
+      --border-strong: #d4c8a8;
+      --text: #1b2a26;
+      --text-muted: #5e6b66;
+      --text-soft: #44524d;
       --text-scale: 1;
-      --accent: #a63a17;
-      --accent-hover: #892e10;
-      --accent-soft: #fdf0ea;
-      --accent-border: #f0c9b8;
-      --gold: #8c5a12;
-      --gold-soft: #fbf4e4;
-      --focus: #a63a17;
-      --shadow-sm: 0 1px 2px rgba(31, 25, 21, 0.05);
-      --shadow-md: 0 6px 20px rgba(31, 25, 21, 0.08);
-      --shadow-lg: 0 24px 64px rgba(20, 14, 10, 0.28);
+      --accent: #1b3b33;
+      --accent-hover: #2a4f44;
+      --accent-soft: #e7eeec;
+      --accent-border: #bfd3cc;
+      --gold: #c7922e;
+      --gold-soft: #fbf1df;
+      --terracotta: #b84a39;
+      --terracotta-soft: #fbeae7;
+      --focus: #1b3b33;
+      --monogram-bg: #1b3b33;
+      --monogram-text: #e3b85b;
+      --shadow-sm: 0 1px 2px rgba(27, 42, 38, 0.06);
+      --shadow-md: 0 6px 20px rgba(27, 42, 38, 0.09);
+      --shadow-lg: 0 24px 64px rgba(20, 30, 26, 0.28);
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
-      --font-telugu: 'Noto Sans Telugu', 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-display: 'Noto Serif Telugu', 'Plus Jakarta Sans', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+      --font-telugu: 'Noto Sans Telugu', 'Inter', system-ui, sans-serif;
+      --font-display: 'Newsreader', 'Noto Serif Telugu', Georgia, serif;
+      --rights-open-bg: #e7f4ea;
+      --rights-open-border: #9fd1aa;
+      --rights-open-text: #1a6b2f;
+      --rights-linkonly-bg: #efece6;
+      --rights-linkonly-border: transparent;
+      --rights-linkonly-text: #525b57;
+      --rights-restricted-bg: #fbeae7;
+      --rights-restricted-border: #e7b8ad;
+      --rights-restricted-text: #9a3b27;
+      --prov-human-bg: #e8f0fe;
+      --prov-human-border: transparent;
+      --prov-human-text: #2255a4;
+      --prov-sourceapi-bg: #efece6;
+      --prov-sourceapi-border: transparent;
+      --prov-sourceapi-text: #525b57;
+      --prov-ai-bg: #fbf1df;
+      --prov-ai-border: transparent;
+      --prov-ai-text: #8a5e14;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        color-scheme: dark;
-        --bg: #1b1613;
-        --bg-subtle: #221b17;
-        --surface: #241e1a;
-        --surface-hover: #2b2420;
-        --surface-warm: #2a221d;
-        --controls-bg: rgba(27, 22, 19, 0.92);
-        --border: #3a2f28;
-        --border-strong: #4a3c32;
-        --text: #f3ece2;
-        --text-muted: #c9bcae;
-        --text-soft: #b3a596;
-        --accent: #e8824f;
-        --accent-hover: #f29a70;
-        --accent-soft: #3a2117;
-        --accent-border: #5c2f1c;
-        --gold: #d9a74a;
-        --gold-soft: #332816;
-        --focus: #f0a06b;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-        --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
-        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
-      }
+    /* Warm Archival Indigo (dark) */
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #12151e;
+      --bg-subtle: #171b27;
+      --surface: #1c2232;
+      --surface-hover: #222940;
+      --surface-warm: #1f2536;
+      --header-surface: #161b28;
+      --controls-bg: rgba(22, 27, 40, 0.92);
+      --border: #2a3248;
+      --border-strong: #3b4560;
+      --text: #f5f2eb;
+      --text-muted: #a5aebf;
+      --text-soft: #bec5d2;
+      --accent: #d4a146;
+      --accent-hover: #e6b768;
+      --accent-soft: #332a17;
+      --accent-border: #5c4a24;
+      --gold: #d4a146;
+      --gold-soft: #332a17;
+      --terracotta: #b84a39;
+      --terracotta-soft: #3a2117;
+      --focus: #d4a146;
+      --monogram-bg: #b84a39;
+      --monogram-text: #fff8f5;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6);
+      --rights-open-bg: rgba(46, 160, 67, 0.16);
+      --rights-open-border: rgba(63, 185, 80, 0.45);
+      --rights-open-text: #7ce38b;
+      --rights-linkonly-bg: rgba(165, 174, 191, 0.14);
+      --rights-linkonly-border: transparent;
+      --rights-linkonly-text: #cbd2df;
+      --rights-restricted-bg: rgba(184, 74, 57, 0.18);
+      --rights-restricted-border: rgba(184, 74, 57, 0.4);
+      --rights-restricted-text: #f3a08f;
+      --prov-human-bg: rgba(88, 150, 255, 0.16);
+      --prov-human-border: transparent;
+      --prov-human-text: #9fc4ff;
+      --prov-sourceapi-bg: rgba(165, 174, 191, 0.14);
+      --prov-sourceapi-border: transparent;
+      --prov-sourceapi-text: #cbd2df;
+      --prov-ai-bg: rgba(212, 161, 70, 0.16);
+      --prov-ai-border: transparent;
+      --prov-ai-text: #ecc878;
     }
 
     *, *::before, *::after {
@@ -246,7 +318,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     html[lang="te"] body {
       font-family: var(--font-telugu);
-      line-height: 1.65;
+      /* Telugu conjuncts (ottulu) need a touch more size+leading than Latin text
+         to stay crisp at the same visual weight; the A/A+/A++ --text-scale
+         multiplier still applies on top of this 10% bump. */
+      font-size: calc(1.1rem * var(--text-scale));
+      line-height: 1.7;
     }
 
     a {
@@ -273,7 +349,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     /* Header */
     .site-header {
-      background: linear-gradient(180deg, var(--surface-warm) 0%, var(--bg) 100%);
+      background: var(--header-surface);
       border-bottom: 1px solid var(--border);
       padding: 20px 0 18px;
     }
@@ -304,8 +380,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .brand:hover .brand-mark {
-      background: var(--accent-hover);
       transform: translateY(-1px);
+      filter: brightness(1.08);
     }
 
     .brand:hover #siteTitle {
@@ -316,15 +392,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       width: 46px;
       height: 46px;
       border-radius: 12px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--monogram-bg);
+      color: var(--monogram-text);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-size: 22px;
       font-weight: 700;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(166, 58, 23, 0.25);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     #siteTitle {
@@ -334,6 +414,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       line-height: 1.3;
       color: var(--text);
       font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #siteSubtitle {
+      margin: 2px 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 640px) {
+      #siteSubtitle { display: none; }
     }
 
     .header-controls {
@@ -774,6 +872,63 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       color: #fff;
     }
 
+    .theme-toggle-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      min-inline-size: 36px;
+      min-block-size: 36px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .theme-toggle-btn svg {
+      display: block;
+    }
+
+    .theme-toggle-btn .icon-sun { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-moon { display: none; }
+    [data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
+
+    .confirmed-open-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      appearance: none;
+      border: 1px solid var(--rights-open-border);
+      background: var(--rights-open-bg);
+      color: var(--rights-open-text);
+      font-family: var(--font-sans);
+      font-size: calc(0.82rem * var(--text-scale));
+      font-weight: 600;
+      min-block-size: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: filter 0.15s ease, outline-color 0.15s ease;
+    }
+
+    .confirmed-open-chip:hover {
+      filter: brightness(1.08);
+    }
+
+    .confirmed-open-chip[aria-pressed="true"] {
+      outline: 2px solid var(--rights-open-text);
+      outline-offset: 1px;
+    }
+
     .sub-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1185,10 +1340,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .format-badge-essay { background: #eaeef8; color: #33488f; border-color: #c9d3f0; }
     .format-badge-audio { background: #fdf0ea; color: var(--accent); border-color: var(--accent-border); }
     .format-badge-photo { background: #e9f1ea; color: #2e6b3a; border-color: #bfe0c6; }
-    @media (prefers-color-scheme: dark) {
-      .format-badge-essay { background: #202a44; color: #9bb0ea; border-color: #35406b; }
-      .format-badge-photo { background: #1f3322; color: #7fcf8f; border-color: #2d4a32; }
-    }
+    [data-theme="dark"] .format-badge-essay { background: #202a44; color: #9bb0ea; border-color: #35406b; }
+    [data-theme="dark"] .format-badge-photo { background: #1f3322; color: #7fcf8f; border-color: #2d4a32; }
 
     .spotlight-badge {
       display: inline-flex;
@@ -1558,6 +1711,38 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       align-items: center;
       gap: 4px;
     }
+
+    /* Rights/provenance pills live in their own flex-wrap row with a fixed gap
+       (never space-between) so a variable number of pills across different
+       cards never shifts any other element's position. */
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .rights-pill,
+    .prov-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .rights-pill--open { background: var(--rights-open-bg); border-color: var(--rights-open-border); color: var(--rights-open-text); }
+    .rights-pill--link-only { background: var(--rights-linkonly-bg); border-color: var(--rights-linkonly-border); color: var(--rights-linkonly-text); }
+    .rights-pill--restricted { background: var(--rights-restricted-bg); border-color: var(--rights-restricted-border); color: var(--rights-restricted-text); }
+    .prov-pill--human { background: var(--prov-human-bg); border-color: var(--prov-human-border); color: var(--prov-human-text); }
+    .prov-pill--source-api { background: var(--prov-sourceapi-bg); border-color: var(--prov-sourceapi-border); color: var(--prov-sourceapi-text); }
+    .prov-pill--ai { background: var(--prov-ai-bg); border-color: var(--prov-ai-border); color: var(--prov-ai-text); }
 
     /* Distinct pill shape for every source regardless of how long its full
        name is; min-width: 0 lets it actually shrink (and ellipsis-truncate)
@@ -1973,6 +2158,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .filters-toggle-btn {
         padding: 10px 12px;
       }
+      .controls-grid {
+        flex-wrap: wrap;
+      }
+      .controls-grid .search-wrap {
+        flex-basis: 100%;
+      }
+      .confirmed-open-chip {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
       .results-sort {
         width: 100%;
       }
@@ -2062,9 +2257,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="./" id="brandHomeLink" class="brand" aria-label="Free Telugu Library — Home (view full catalog)">
+      <a href="./" id="brandHomeLink" class="brand" aria-label="Telugu Literary Commons — Home (view full catalog)">
         <div class="brand-mark" aria-hidden="true">తె</div>
-        <h1 id="siteTitle">Free Telugu Library</h1>
+        <div class="brand-text">
+          <h1 id="siteTitle">Telugu Literary Commons</h1>
+          <p id="siteSubtitle"></p>
+        </div>
       </a>
       <div class="header-controls">
         <div class="size-toggle" id="textSizeGroup" role="group" aria-label="Text size">
@@ -2076,6 +2274,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <button type="button" class="lang-btn" id="langEnBtn" data-lang="en" lang="en" aria-pressed="true">English</button>
           <button type="button" class="lang-btn" id="langTeBtn" data-lang="te" lang="te" aria-pressed="false">తెలుగు</button>
         </div>
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-pressed="false">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
         <button type="button" id="savedChip" class="saved-toggle-btn" aria-pressed="false"></button>
       </div>
     </div>
@@ -2118,6 +2320,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <span id="filtersToggleLabel"></span>
           <span id="filtersActiveBadge" class="filters-active-badge" hidden>0</span>
         </button>
+
+        <button type="button" id="confirmedOpenChip" class="confirmed-open-chip" aria-pressed="false"></button>
 
         <button type="button" id="resetFiltersBtn" class="reset-filters-btn"></button>
       </div>
@@ -2177,6 +2381,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="modal-title-group">
         <h1 id="previewTitle">Book Preview</h1>
         <div id="previewMeta" class="modal-subtitle"></div>
+        <div id="previewBadges" class="card-badges" hidden></div>
         <p id="previewDesc" class="modal-desc" hidden></p>
       </div>
       <div class="modal-actions">
@@ -2271,6 +2476,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const descEn = meta ? meta[3] : '';
         const descTe = meta ? meta[4] : '';
         const publisherEn = meta && meta[5] ? meta[5] : '';
+        const rightsStatus = meta && meta[6] ? meta[6] : '';
+        const provenanceOrigin = meta && meta[7] ? meta[7] : '';
+        const humanReviewed = meta && meta[8] ? meta[8] : '';
         const yearMatch = year.match(/\b(1[89]\d{2}|20[0-2]\d)\b/);
         const yearNum = yearMatch ? Number(yearMatch[1]) : 0;
         const enDisplay = formatEnglishTitle(en);
@@ -2300,9 +2508,35 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           publisherEn,
           descEn,
           descTe,
+          rightsStatus,
+          provenanceOrigin,
+          humanReviewed,
           searchBlob,
         };
       });
+
+      // Real rights_status values seen in the data (2027-01-01): link-only-unknown,
+      // confirmed-open, restricted, link-only-presumed-in-copyright, and
+      // link-only-in-copyright. Only "confirmed-open" gets the green pill; the two
+      // rare in-copyright variants render as "Restricted" (same as "restricted"
+      // itself) since all three mean "known not to be freely licensed," as opposed
+      // to link-only-unknown's "we just don't know."
+      function rightsPillKind(rightsStatus) {
+        if (rightsStatus === 'confirmed-open') return 'open';
+        if (rightsStatus === 'link-only-unknown') return 'link-only';
+        if (rightsStatus) return 'restricted';
+        return null;
+      }
+      // provenance.human_reviewed is free text in this data ("none", or a string
+      // describing a partial review), not a strict "verified" enum -- any non-
+      // "none" value counts as human-reviewed.
+      function provPillKind(book) {
+        if (book.humanReviewed && book.humanReviewed !== 'none') return 'human';
+        if (book.provenanceOrigin === 'source_human_metadata') return 'source-api';
+        if (book.provenanceOrigin === 'ai_generated') return 'ai';
+        return null;
+      }
+      const CONFIRMED_OPEN_COUNT = BOOKS.filter((b) => b.rightsStatus === 'confirmed-open').length;
 
       // "Spotlight" is a thin curatorial overlay (library staff-picks model) — it
       // never removes or filters anything, it just flags specific existing
@@ -2560,6 +2794,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const fullName = info ? info[state.lang] || info.en : label;
         return `<span class="stat-item stat-source" title="${escAttr(fullName)}">${sourceIconHtml(label)}<span class="stat-source-label">${label}</span></span>`;
       }
+      // Rights/provenance pills, shared by the card grid and the preview modal.
+      // Free Gurukul's own native catalog has neither field -- rightsPillKind/
+      // provPillKind both return null for it, so no badge renders rather than
+      // fabricating one from data that doesn't exist.
+      function rightsProvBadgesHtml(book) {
+        const t = STRINGS[state.lang];
+        const rKind = rightsPillKind(book.rightsStatus);
+        const pKind = provPillKind(book);
+        const parts = [];
+        if (rKind) parts.push(`<span class="rights-pill rights-pill--${rKind}">${t.rightsPillLabel[rKind]}</span>`);
+        if (pKind) parts.push(`<span class="prov-pill prov-pill--${pKind}">${t.provPillLabel[pKind]}</span>`);
+        return parts.join('');
+      }
       // One-click "Ask ChatGPT" deep link (https://chatgpt.com/?q=) -- prefills a
       // bilingual question grounded in our own title/author/description, with a
       // link to the source, so it works even when ChatGPT can't fetch/read a
@@ -2624,8 +2871,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       const STRINGS = {
         en: {
-          pageTitle: 'Free Telugu Library — ఉచిత తెలుగు గ్రంథాలయం',
-          siteTitle: 'Free Telugu Library',
+          pageTitle: 'Telugu Literary Commons — తెలుగు సాహిత్య సంపద',
+          siteTitle: 'Telugu Literary Commons',
+          siteSubtitle: (total, archives) =>
+            `తెలుగు సాహిత్య సంపద · ${total.toLocaleString()} works across ${archives.toLocaleString()} public archives`,
           introSummaryLine: (c, cats) => `${joinFormatParts([
             c.book ? `${c.book.toLocaleString()} free Telugu books` : null,
             c.essay ? `${c.essay.toLocaleString()} essays & articles` : null,
@@ -2644,7 +2893,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             return `Content is curated from multiple free, publicly-available sources, including the <em>3500 Free Telugu Books (V5.0)</em> catalog from <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">Free Gurukul Education Foundation</a>${extra ? `, and ${extra}` : ''}.`;
           },
           skipToBooks: 'Skip to results',
-          homeLinkAria: 'Free Telugu Library — Home (reset all filters)',
+          homeLinkAria: 'Telugu Literary Commons — Home (reset all filters)',
           booksHeading: 'Catalog Results',
           textSizeLabel: 'Text size',
           searchLabel: 'Search by title, author, publisher, or topic',
@@ -2657,6 +2906,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatPhoto: 'Photo',
           allEras: 'All Eras',
           savedChip: (n) => `Saved (${n})`,
+          confirmedOpenChip: (n) => `✓ Confirmed Open (${n.toLocaleString()})`,
+          confirmedOpenChipTitle: 'Show only works with a confirmed open license',
+          themeToggleToLight: 'Switch to light theme',
+          themeToggleToDark: 'Switch to dark theme',
+          rightsPillLabel: { open: '✓ Confirmed Open', 'link-only': 'Link-Only', restricted: 'Restricted' },
+          provPillLabel: { human: '★ Human Verified', 'source-api': 'Source API', ai: 'AI-Assisted' },
           spotlightSub: 'A hand-picked look at notable works and creators in the collection',
           spotlightBadgeAria: 'Spotlighted pick',
           spotlightEmptyFormat: 'No spotlighted works in this format right now — try "All Formats".',
@@ -2738,8 +2993,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           footerDisclaimer: 'No files are hosted on this site. Everything links out directly to its original source; copyrights to the underlying works and cover artwork remain strictly with their respective authors, translators, publishers, performers, or the public domain. For corrections or removal requests, please open an issue on <a href="https://github.com/sunil-vemuri/telugu-books-catalog/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.',
         },
         te: {
-          pageTitle: 'ఉచిత తెలుగు గ్రంథాలయం — Free Telugu Library',
-          siteTitle: 'ఉచిత తెలుగు గ్రంథాలయం',
+          pageTitle: 'తెలుగు సాహిత్య సంపద — Telugu Literary Commons',
+          siteTitle: 'తెలుగు సాహిత్య సంపద',
+          siteSubtitle: (total, archives) =>
+            `Telugu Literary Commons · ${archives.toLocaleString()} ఆర్కైవ్‌లలో ${total.toLocaleString()} రచనలు`,
           introSummaryLine: (c, cats) => `${joinFormatParts([
             c.book ? `${c.book.toLocaleString()} ఉచిత తెలుగు పుస్తకాలు` : null,
             c.essay ? `${c.essay.toLocaleString()} వ్యాసాలు` : null,
@@ -2758,7 +3015,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             return `ఈ కంటెంట్ పలు ఉచిత, బహిరంగంగా అందుబాటులో ఉన్న మూలాల నుండి — <a href="https://www.freegurukul.org" target="_blank" rel="noopener noreferrer">ఉచిత గురుకుల విద్యా ఫౌండేషన్</a> వారి <em>3500 ఉచిత తెలుగు పుస్తకాల (V5.0)</em> జాబితాతో సహా${extra ? `, మరియు ${extra}` : ''} — సేకరించబడింది.`;
           },
           skipToBooks: 'ఫలితాలకు వెళ్ళండి',
-          homeLinkAria: 'ఉచిత తెలుగు గ్రంథాలయం — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
+          homeLinkAria: 'తెలుగు సాహిత్య సంపద — హోమ్ (అన్ని ఫిల్టర్లు తొలగించు)',
           booksHeading: 'జాబితా ఫలితాలు',
           textSizeLabel: 'అక్షరాల పరిమాణం',
           searchLabel: 'పేరు, రచయిత, ప్రచురణకర్త లేదా అంశం వెదకండి',
@@ -2771,6 +3028,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           formatPhoto: 'ఫోటో',
           allEras: 'అన్ని కాలాలు',
           savedChip: (n) => `సేవ్ చేసినవి (${n})`,
+          confirmedOpenChip: (n) => `✓ ఓపెన్ లైసెన్స్ (${n.toLocaleString()})`,
+          confirmedOpenChipTitle: 'నిర్ధారిత ఓపెన్ లైసెన్స్ ఉన్న రచనలు మాత్రమే చూపించు',
+          themeToggleToLight: 'లైట్ థీమ్‌కు మార్చు',
+          themeToggleToDark: 'డార్క్ థీమ్‌కు మార్చు',
+          rightsPillLabel: { open: '✓ ఓపెన్ లైసెన్స్', 'link-only': 'లింక్ మాత్రమే', restricted: 'పరిమితం' },
+          provPillLabel: { human: '★ పండిత పరిశీలన', 'source-api': 'మూల ఆర్కైవ్', ai: 'AI-సహాయం' },
           spotlightSub: 'ఈ సేకరణలోని విశిష్ట రచనలు, రచయితలపై ఎంపిక చేసిన ప్రత్యేక వీక్షణం',
           spotlightBadgeAria: 'ప్రత్యేక ఎంపిక',
           spotlightEmptyFormat: 'ప్రస్తుతం ఈ ఫార్మాట్‌లో ప్రత్యేక వీక్షణ రచనలు లేవు — "అన్ని ఫార్మాట్‌లు" ఎంచుకోండి.',
@@ -3095,6 +3358,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         format: 'all',
         era: 'all',
         savedOnly: false,
+        confirmedOpenOnly: false,
+        theme: document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
         sort: 'featured',
         visibleCount: PAGE_SIZE,
         filtered: BOOKS,
@@ -3116,6 +3381,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         booksHeading: document.getElementById('booksHeading'),
         textSizeGroup: document.getElementById('textSizeGroup'),
         siteTitle: document.getElementById('siteTitle'),
+        siteSubtitle: document.getElementById('siteSubtitle'),
+        themeToggleBtn: document.getElementById('themeToggleBtn'),
+        confirmedOpenChip: document.getElementById('confirmedOpenChip'),
         introSummary: document.getElementById('introSummary'),
         introSource: document.getElementById('introSource'),
         introSummaryLine: document.getElementById('introSummaryLine'),
@@ -3146,6 +3414,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         previewDialog: document.getElementById('previewDialog'),
         previewTitle: document.getElementById('previewTitle'),
         previewMeta: document.getElementById('previewMeta'),
+        previewBadges: document.getElementById('previewBadges'),
         previewDesc: document.getElementById('previewDesc'),
         modalBookmarkBtn: document.getElementById('modalBookmarkBtn'),
         modalShareBtn: document.getElementById('modalShareBtn'),
@@ -3471,6 +3740,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           u.search = '';
           if (state.lang === 'te') u.searchParams.set('lang', 'te');
           if (state.savedOnly) u.searchParams.set('saved', '1');
+          if (state.confirmedOpenOnly) u.searchParams.set('open', '1');
           if (state.category !== 'all') {
             if (state.category.startsWith('group:')) {
               u.searchParams.set('cat', state.category.slice(6));
@@ -3553,7 +3823,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         el.sortLabel.textContent = t.sortLabel;
         el.subChips.setAttribute('aria-label', t.subCatsLabel);
         el.siteTitle.textContent = t.siteTitle;
+        el.siteSubtitle.textContent = t.siteSubtitle(BOOKS.length, ALL_SOURCE_LABELS_BY_CONTRIBUTION.length);
         el.introSummaryLine.textContent = t.introSummaryLine(FORMAT_COUNTS, CATEGORIES.length);
+        el.themeToggleBtn.setAttribute('aria-label', state.theme === 'dark' ? t.themeToggleToLight : t.themeToggleToDark);
+        el.themeToggleBtn.title = state.theme === 'dark' ? t.themeToggleToLight : t.themeToggleToDark;
+        el.themeToggleBtn.setAttribute('aria-pressed', String(state.theme === 'light'));
+        el.confirmedOpenChip.innerHTML = t.confirmedOpenChip(CONFIRMED_OPEN_COUNT);
+        el.confirmedOpenChip.title = t.confirmedOpenChipTitle;
+        el.confirmedOpenChip.setAttribute('aria-pressed', String(state.confirmedOpenOnly));
         el.introSummary.innerHTML = t.introSummary();
         el.introSource.innerHTML = t.introSource(CREDITED_SOURCE_LABELS);
         el.searchInput.placeholder = t.searchPlaceholder;
@@ -3696,6 +3973,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         let list = BOOKS.filter((b) => {
           if (state.savedOnly && !state.bookmarks.has(b.no)) return false;
+          if (state.confirmedOpenOnly && b.rightsStatus !== 'confirmed-open') return false;
           if (state.format !== 'all' && !FORMAT_INFO[state.format].matches(b.contentFormat)) return false;
           if (state.era !== 'all' && !ERA_INFO[state.era].matches(b.yearNum)) return false;
           if (groupFilterSet !== null && !(groupFilterSet.has(b.catIdx) || groupNoSet.has(b.no))) return false;
@@ -3955,6 +4233,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             ? `<span class="stat-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${t.pagesLabel(book.pages)}</span>`
             : '');
 
+        // Own flex-wrap row, separate from .card-top -- see the comment on
+        // .card-badges: never add these as siblings of the bookmark button.
+        const badgesHtml = rightsProvBadgesHtml(book);
+        let badges = null;
+        if (badgesHtml) {
+          badges = document.createElement('div');
+          badges.className = 'card-badges';
+          badges.innerHTML = badgesHtml;
+        }
+
         const actions = document.createElement('div');
         actions.className = 'card-actions';
 
@@ -3985,6 +4273,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         actions.append(readBtn, askAiBtn, shareBtn);
         footer.append(actions);
         content.append(top, titles, stats);
+        if (badges) content.append(badges);
 
         const body = document.createElement('div');
         body.className = 'card-body';
@@ -4000,7 +4289,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         const shown = Math.min(state.visibleCount, totalFiltered);
 
         el.resultsCount.innerHTML = t.showingCount(shown, totalFiltered, BOOKS.length);
-        const hasFilters = state.savedOnly || state.query.trim() !== '' || state.category !== 'all'
+        const hasFilters = state.savedOnly || state.confirmedOpenOnly || state.query.trim() !== '' || state.category !== 'all'
           || state.format !== 'all' || state.era !== 'all';
         el.resetFiltersBtn.classList.toggle('visible', hasFilters);
         el.clearSearchBtn.classList.toggle('visible', state.query !== '');
@@ -4019,6 +4308,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         // Sync saved toggle label/pressed state
         el.savedChip.innerHTML = `<span aria-hidden="true">★</span><span>${t.savedChip(state.bookmarks.size)}</span>`;
         el.savedChip.setAttribute('aria-pressed', String(state.savedOnly));
+        el.confirmedOpenChip.setAttribute('aria-pressed', String(state.confirmedOpenOnly));
         const activeChildGroupId =
           !state.savedOnly && state.category !== 'all' && !state.category.startsWith('group:')
             ? CAT_TO_GROUP.get(Number(state.category))
@@ -4230,6 +4520,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           ...(!isExternal ? [t.sizeLabel(book.sizeMb)] : []),
         ];
         el.previewMeta.textContent = metaParts.join('  •  ');
+        const modalBadgesHtml = rightsProvBadgesHtml(book);
+        el.previewBadges.innerHTML = modalBadgesHtml;
+        el.previewBadges.hidden = !modalBadgesHtml;
         const descIsTe = state.lang === 'te' ? Boolean(book.descTe) : !book.descEn;
         const descText = state.lang === 'te' ? (book.descTe || book.descEn) : (book.descEn || book.descTe);
         if (descText) {
@@ -4795,8 +5088,27 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         state.format = 'all';
         state.era = 'all';
         state.savedOnly = false;
+        state.confirmedOpenOnly = false;
         el.searchInput.value = '';
         applyFilterAndSort(true, 'push');
+      });
+
+      el.confirmedOpenChip.addEventListener('click', () => {
+        state.confirmedOpenOnly = !state.confirmedOpenOnly;
+        applyFilterAndSort(true, 'push');
+      });
+
+      const STORAGE_THEME_KEY = 'telugu_catalog_theme';
+      el.themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (_) {}
+        const t = STRINGS[state.lang];
+        el.themeToggleBtn.setAttribute('aria-label', state.theme === 'dark' ? t.themeToggleToLight : t.themeToggleToDark);
+        el.themeToggleBtn.title = state.theme === 'dark' ? t.themeToggleToLight : t.themeToggleToDark;
+        el.themeToggleBtn.setAttribute('aria-pressed', String(state.theme === 'light'));
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#B84A39' : '#1B3B33');
       });
 
       function setFiltersPanelOpen(open) {
@@ -4857,6 +5169,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             state.lang = langParam;
           }
           state.savedOnly = params.get('saved') === '1';
+          state.confirmedOpenOnly = params.get('open') === '1';
           const catParam = params.get('cat');
           state.category = catParam ? resolveCategoryParam(catParam) : 'all';
           const qParam = params.get('q') || '';
