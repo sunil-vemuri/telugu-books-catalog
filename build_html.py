@@ -2538,6 +2538,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'andhrabharati.com': { en: 'andhrabharati.com', te: 'ఆంధ్రభారతి', url: 'https://andhrabharati.com' },
         'telugubhagavatam.org': { en: 'telugubhagavatam.org', te: 'తెలుగుభాగవతం.org', url: 'https://telugubhagavatam.org' },
         'teluguramayanah.com': { en: 'teluguramayanah.com', te: 'తెలుగురామాయణం.com', url: 'https://teluguramayanah.com' },
+        'ebooks.tirumala.org': { en: 'TTD ePublications', te: 'టిటిడి ఇ-పబ్లికేషన్స్', url: 'https://ebooks.tirumala.org' },
         'kathanilayam.com': { en: 'Katha Nilayam', te: 'కథానిలయం', url: 'https://kathanilayam.com' },
         'sanchika.com': { en: 'Sanchika', te: 'సంచిక', url: 'https://sanchika.com' },
       };
@@ -3833,14 +3834,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         bmBtn.title = isSaved ? t.savedBook : t.saveBook;
         bmBtn.innerHTML = BOOKMARK_SVG;
 
-        top.append(catBtn, bmBtn);
+        // Everything right of the category badge lives in one fixed-gap group so
+        // justify-content:space-between on .card-top always has exactly two
+        // children -- otherwise an extra format/spotlight badge becomes a third
+        // flex item and space-between spreads it away from the bookmark button,
+        // pulling the bookmark off the right edge toward the middle.
+        const topRight = document.createElement('div');
+        topRight.className = 'card-top-right';
 
         if (book.contentFormat === 'essay' || book.contentFormat === 'audio' || book.contentFormat === 'photo') {
           const fmtBadge = document.createElement('span');
           fmtBadge.className = `format-badge format-badge-${book.contentFormat}`;
           const fmtLabel = { essay: t.formatEssay, audio: t.formatAudio, photo: t.formatPhoto }[book.contentFormat];
           fmtBadge.textContent = fmtLabel;
-          top.append(fmtBadge);
+          topRight.append(fmtBadge);
         }
         if (book.spotlighted || spotlightReason) {
           const spotBlurb = spotlightReason || getSpotlightBlurb(book, state.lang);
@@ -3849,8 +3856,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           spotBadge.setAttribute('aria-label', spotBlurb || t.spotlightBadgeAria);
           spotBadge.title = spotBlurb || t.spotlightBadgeAria;
           spotBadge.innerHTML = SPOTLIGHT_SVG;
-          top.append(spotBadge);
+          topRight.append(spotBadge);
         }
+        topRight.append(bmBtn);
+
+        top.append(catBtn, topRight);
         const showsFormatOverlay = book.contentFormat === 'essay' || book.contentFormat === 'photo' || book.contentFormat === 'audio';
         if (showsFormatOverlay) {
           const formatOverlay = document.createElement('span');

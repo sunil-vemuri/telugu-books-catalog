@@ -1,8 +1,8 @@
 # Free Telugu Books Catalog — ఉచిత తెలుగు పుస్తకాల జాబితా
 
-A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **21,297 free Telugu
+A fast, self-contained, bilingual (**English / తెలుగు**) web catalog of **22,094 free Telugu
 books, essays, poems, newspapers, and audio pieces** across **55 categories** (organized
-into 11 thematic shelves), aggregated from **20 sources** — Free Gurukul Education
+into 11 thematic shelves), aggregated from **21 sources** — Free Gurukul Education
 Foundation, eemaata.com, the Internet Archive (Digital Library of India, Bharati literary
 monthly, and Pre-1924 classics), maganti.org, koumudi.net, the Vanguri Foundation, Telugu
 Wikisource, StoryWeaver (Pratham Books), Project Gutenberg, Library of Congress, Vihanga,
@@ -70,7 +70,7 @@ python3 -m venv .venv
 - **Web Catalog & Curation:** Created and curated by **Sunil Vemuri & Prof. Rao Vemuri**.
   - **Code & build scripts:** [MIT License](LICENSE)
   - **Curated bilingual descriptions & metadata** (`book_descriptions.json`): [CC BY 4.0](DATA_LICENSE.md)
-- **Source Catalogs:** This project is an independent, searchable web index aggregating content from 20 sources, starting with the *3500 Free Telugu Books (V5.0)* catalog compiled and freely shared by **Free Gurukul Education Foundation** ([www.freegurukul.org](https://www.freegurukul.org), NGO Regd. No: 315/2018), and now also including eemaata.com, the Internet Archive, maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource, StoryWeaver/Pratham Books, Project Gutenberg, the Library of Congress, Vihanga, Saaranga, the British Library's Endangered Archives Programme, Bloom Library, andhrabharati.com, telugubhagavatam.org, teluguramayanah.com, kathanilayam.com, and sanchika.com.
+- **Source Catalogs:** This project is an independent, searchable web index aggregating content from 21 sources, starting with the *3500 Free Telugu Books (V5.0)* catalog compiled and freely shared by **Free Gurukul Education Foundation** ([www.freegurukul.org](https://www.freegurukul.org), NGO Regd. No: 315/2018), and now also including eemaata.com, the Internet Archive, maganti.org, koumudi.net, the Vanguri Foundation, Telugu Wikisource, StoryWeaver/Pratham Books, Project Gutenberg, the Library of Congress, Vihanga, Saaranga, the British Library's Endangered Archives Programme, Bloom Library, andhrabharati.com, telugubhagavatam.org, teluguramayanah.com, kathanilayam.com, sanchika.com, and ebooks.tirumala.org (Tirumala Tirupati Devasthanams ePublications).
 - **Underlying Books & Covers:** **No PDF files or full text are hosted in this repository or on the website.** Free Gurukul's books open directly on Google Drive; everything else links out to its own original source. Copyrights to the underlying books and cover artwork remain strictly with their respective authors, translators, publishers, or the public domain — see `DATA_LICENSE.md` for the per-source/per-item `rights_status` this project tracks.
 
 ## Corrections & Copyright Notices
