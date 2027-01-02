@@ -4039,10 +4039,10 @@
   },
   {
    "catalog_no": 9728,
-   "category": "కావ్యాలు",
-   "category_en": "Classical Poetry (Kavyalu)",
-   "telugu_title": "భావనాఋషి మాహాత్మ్యమ్",
-   "english_title": "Padmashaalikula Puraand-amagu Shrii Bhaavanaarxshhi Maahaatmyam",
+   "category": "నాటకాలు",
+   "category_en": "Dramas & Plays",
+   "telugu_title": "మల్లికామారుత ప్రకరణము",
+   "english_title": "Mallikamaruta Prakaranamu",
    "pages": 658,
    "size_mb": 0,
    "drive_id": "",
@@ -289190,7 +289190,7 @@
    "rights_note": "archive_org_metadata_year_1893_pre_1966"
   },
   "9728": {
-   "author_te": "జనమంచి శేషాద్రిశర్మ",
+   "author_te": "వడ్డాది సుబ్బారాయకవి (అనువాదం) — మూలం: ఉద్దండ మహాకవి (సంస్కృతం)",
    "year": "1893",
    "publisher_en": "Bahauttama Pablikeishhans",
    "provenance": {
@@ -289202,8 +289202,8 @@
     "review_date": null
    },
    "rights_status": "confirmed-open",
-   "desc_en": "IMPORTANT MISMATCH: the scan's actual content does not match DLI's stub. The title page and opening scenes clearly identify this as a Telugu translation (by Vaddadi Subbarayakavi) of the Sanskrit play 'Mallikamaruta Prakaranam' by the medieval poet Uddanda Mahakavi, used as a university textbook at the Rajahmundry government college (for M.A. 1912 and B.A. 1920 exams) — it is a royal-court drama, not the Puranic 'Bhavanarshi Mahatmyam' (the legend of the patron sage of the Padmasale weaver caste) that DLI's title, author (Janamanchi Seshadri Sarma) and 'Puranas' category describe. The 'Puranas' category should likely be 'Poetry & Classics (Kavyalu)' (or a drama/nataka category if one exists); title and author appear to need correction to reflect the Mallikamaruta translation, pending further verification.",
-   "desc_te": "ముఖ్యమైన అసమానత: ఈ స్కాన్ వాస్తవ విషయం DLI స్టబ్‌తో సరిపోలడం లేదు. టైటిల్ పేజీ, ప్రారంభ దృశ్యాలు దీన్ని మధ్యయుగ కవి ఉద్దండ మహాకవి రచించిన సంస్కృత నాటకం 'మల్లికామారుత ప్రకరణము'కు వడ్డాది సుబ్బారాయకవి చేసిన తెలుగు అనువాదంగా స్పష్టంగా చూపిస్తున్నాయి — ఇది రాజమహేంద్రవరం ప్రభుత్వ కళాశాలలో విశ్వవిద్యాలయ పాఠ్యగ్రంథంగా (M.A. 1912, B.A. 1920 పరీక్షలకు) వాడబడింది. ఇది ఒక రాజాస్థాన నాటకమే తప్ప, DLI శీర్షిక, రచయిత (జనమంచి శేషాద్రిశర్మ), 'పురాణాలు' వర్గం సూచించే పద్మశాలి కుల పురాణ కథ 'భావనార్షి మాహాత్మ్యం' కాదు. 'పురాణాలు' వర్గానికి బదులు 'కావ్యాలు (కవిత్వం & సాంప్రదాయ గ్రంథాలు)' (లేదా నాటక వర్గం ఉంటే అది) సరైనది కావచ్చు; శీర్షిక, రచయిత వివరాలను మల్లికామారుత అనువాదానికి అనుగుణంగా సరిదిద్దాల్సిన అవసరం ఉందని కనిపిస్తోంది, మరింత నిర్ధారణ అవసరం.",
+   "desc_en": "A Telugu translation by Vaddadi Subbarayakavi of 'Mallikamaruta Prakaranam,' a Sanskrit royal-court drama by the medieval poet Uddanda Mahakavi, used as a university textbook at the Rajahmundry government college (for M.A. 1912 and B.A. 1920 exams). Correction note: DLI's original catalog record mislabeled this scan as 'Bhavanarshi Mahatmyam' by Janamanchi Seshadri Sarma (a Puranic legend of the Padmasale weaver caste's patron sage) under the 'Puranas' category — the actual scanned text is the Mallikamaruta drama translation, confirmed by reading the title page and opening scenes.",
+   "desc_te": "మధ్యయుగ కవి ఉద్దండ మహాకవి రచించిన సంస్కృత రాజాస్థాన నాటకం 'మల్లికామారుత ప్రకరణము'కు వడ్డాది సుబ్బారాయకవి చేసిన తెలుగు అనువాదం — రాజమహేంద్రవరం ప్రభుత్వ కళాశాలలో M.A. 1912, B.A. 1920 పరీక్షలకు పాఠ్యపుస్తకంగా వాడబడింది. సవరణ గమనిక: DLI మూల రికార్డు ఈ స్కాన్‌ను జనమంచి శేషాద్రిశర్మ రచించిన 'భావనాఋషి మాహాత్మ్యమ్' (పద్మశాలీల కులదైవం గురించిన పురాణగాథ) అని 'పురాణాలు' విభాగంలో తప్పుగా గుర్తించింది — టైటిల్ పేజీ, ప్రారంభ దృశ్యాలు చదివి నిర్ధారించగా వాస్తవ విషయం మల్లికామారుత నాటక అనువాదమే.",
    "rights_note": "archive_org_metadata_year_1893_pre_1966"
   },
   "9729": {
