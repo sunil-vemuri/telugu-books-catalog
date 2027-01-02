@@ -284721,6 +284721,36 @@
    "source_label": "teluguramayanah.com",
    "date_added": "2027-01-01",
    "source_id": "tera"
+  },
+  {
+   "catalog_no": 27353,
+   "category": "కథలు",
+   "category_en": "Stories",
+   "telugu_title": "కథానిలయం",
+   "english_title": "Katha Nilayam (short-story archive gateway)",
+   "pages": 0,
+   "size_mb": 0,
+   "drive_id": "",
+   "source_type": "external",
+   "external_url": "https://kathanilayam.com/",
+   "source_label": "kathanilayam.com",
+   "date_added": "2027-01-01",
+   "source_id": "kathanilayam-gateway"
+  },
+  {
+   "catalog_no": 27354,
+   "category": "పత్రికలు",
+   "category_en": "Magazines & Periodicals",
+   "telugu_title": "సంచిక",
+   "english_title": "Sanchika (Telugu literary magazine, gateway)",
+   "pages": 0,
+   "size_mb": 0,
+   "drive_id": "",
+   "source_type": "external",
+   "external_url": "https://sanchika.com/",
+   "source_label": "sanchika.com",
+   "date_added": "2027-01-01",
+   "source_id": "sanchika-gateway"
   }
  ],
  "descriptions": {
@@ -593923,6 +593953,36 @@
     "reviewer": null,
     "review_date": null
    }
+  },
+  "27353": {
+   "author_te": "",
+   "year": "",
+   "provenance": {
+    "origin": "ai_generated",
+    "model": "claude-sonnet-5",
+    "grounding": "title_and_metadata",
+    "human_reviewed": "none",
+    "reviewer": null,
+    "review_date": null
+   },
+   "rights_status": "link-only-unknown",
+   "desc_en": "A gateway entry, not one story: Katha Nilayam (కథానిలయం) is a serious institutional Telugu short-story research archive based in Srikakulam, founded in 1996 by the noted writer Kalipatnam Rama Rao and now run by Manasu Foundation, digitizing scanned full-text PDFs of individual short stories from its physical collection. Site pagination suggests roughly 90,000-110,000+ individual story records, with press coverage describing a long-term goal of digitizing about 1.7 lakh (170,000) stories -- far larger than this catalog's normal per-source scale, so it is linked here as a single browse-externally entry rather than catalogued story-by-story pending a decision on how (or whether) to catalog it at full scale.",
+   "desc_te": "ఒకే కథ కాదు, ఇది ఒక ముఖద్వార ప్రవేశం మాత్రమే: కథానిలయం శ్రీకాకుళంలో ఉన్న ఒక ప్రముఖ తెలుగు కథా పరిశోధనా కేంద్రం, 1996లో ప్రఖ్యాత రచయిత కాళీపట్నం రామారావు స్థాపించారు, ప్రస్తుతం మనసు ఫౌండేషన్ నిర్వహిస్తోంది. వేలాది తెలుగు కథల పూర్తి పాఠ్య స్కాన్‌లను డిజిటలైజ్ చేస్తోంది -- సుమారు 90,000-110,000+ కథలు ఉన్నట్లు అంచనా, భవిష్యత్ లక్ష్యం 1.7 లక్షల కథలు. ఈ కేటలాగ్ సాధారణ స్థాయి కంటే చాలా పెద్దది కాబట్టి, పూర్తి స్థాయిలో చేర్చే నిర్ణయం పెండింగ్‌లో ఉన్నందున, ఇక్కడ ఒకే బాహ్య-లింక్ ఎంట్రీగా మాత్రమే చేర్చబడింది."
+  },
+  "27354": {
+   "author_te": "",
+   "year": "",
+   "provenance": {
+    "origin": "ai_generated",
+    "model": "claude-sonnet-5",
+    "grounding": "title_and_metadata",
+    "human_reviewed": "none",
+    "reviewer": null,
+    "review_date": null
+   },
+   "rights_status": "link-only-unknown",
+   "desc_en": "A gateway entry, not one issue: Sanchika (సంచిక, 'Telugu Sahitya Vedika') is an active Telugu literary webzine publishing short stories, serials, essays, poetry, cinema reviews, children's writing, travel writing, interviews, and book reviews, with monthly archives going back to 2018 and ongoing posts. Its own sitemap lists roughly 20,000+ individual posts -- well beyond this catalog's normal per-source scale, so it is linked here as a single browse-externally entry rather than catalogued post-by-post pending a decision on how (or whether) to catalog it at full scale.",
+   "desc_te": "ఒకే సంచిక కాదు, ఇది ఒక ముఖద్వార ప్రవేశం మాత్రమే: సంచిక (తెలుగు సాహిత్య వేదిక) అనేది కథలు, ధారావాహికలు, వ్యాసాలు, కవితలు, సినిమా సమీక్షలు, బాలల రచనలు, యాత్రా కథనాలు, ఇంటర్వ్యూలు, పుస్తక సమీక్షలు ప్రచురించే చురుకైన తెలుగు సాహిత్య పత్రిక, 2018 నుండి నెలవారీ ఆర్కైవ్‌లతో. దీని సైట్‌మ్యాప్‌లో సుమారు 20,000+ పోస్ట్‌లు ఉన్నాయి -- ఈ కేటలాగ్ సాధారణ స్థాయి కంటే చాలా పెద్దది. పూర్తి స్థాయిలో చేర్చే నిర్ణయం పెండింగ్‌లో ఉన్నందున, ఇక్కడ ఒకే బాహ్య-లింక్ ఎంట్రీగా మాత్రమే చేర్చబడింది."
   }
  }
 }

@@ -2538,6 +2538,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         'andhrabharati.com': { en: 'andhrabharati.com', te: 'ఆంధ్రభారతి', url: 'https://andhrabharati.com' },
         'telugubhagavatam.org': { en: 'telugubhagavatam.org', te: 'తెలుగుభాగవతం.org', url: 'https://telugubhagavatam.org' },
         'teluguramayanah.com': { en: 'teluguramayanah.com', te: 'తెలుగురామాయణం.com', url: 'https://teluguramayanah.com' },
+        'kathanilayam.com': { en: 'Katha Nilayam', te: 'కథానిలయం', url: 'https://kathanilayam.com' },
+        'sanchika.com': { en: 'Sanchika', te: 'సంచిక', url: 'https://sanchika.com' },
       };
 
       function sourceIconHtml(label) {
